@@ -120,6 +120,9 @@ export const ApCalcApp: React.FC<ApCalcAppProps> = ({
           onCompleteDrill={markDrillComplete}
           onResetElectronic={resetElectronicProgress}
           getUnitCount={getUnitElectronicCount}
+          bankResults={bankState.results}
+          bankStreak={bankState.streak}
+          onRecordBankAnswer={recordBankAnswer}
           onOpenToolkit={openToolkit}
           onNavigate={navigate}
         />

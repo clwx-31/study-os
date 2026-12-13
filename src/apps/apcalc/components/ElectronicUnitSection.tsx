@@ -388,7 +388,7 @@ export const ElectronicUnitSection: React.FC<ElectronicUnitSectionProps> = ({
   return (
     <section
       id={`electronic-${moduleId}`}
-      className="space-y-4 rounded-3xl border-2 border-cyan-200/90 bg-cyan-50/30 p-5 sm:p-6 dark:border-cyan-900/60 dark:bg-cyan-950/15"
+      className="space-y-4 rounded-3xl border border-slate-200/90 bg-white/90 p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#0d1017]/90"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">

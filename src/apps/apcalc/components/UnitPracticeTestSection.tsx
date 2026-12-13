@@ -175,7 +175,7 @@ export const UnitPracticeTestSection: React.FC<UnitPracticeTestSectionProps> = (
     <section
       ref={sectionRef}
       id={`unit-test-${moduleId}`}
-      className="space-y-5 rounded-3xl border-2 border-emerald-200/90 bg-emerald-50/30 p-5 sm:p-6 dark:border-emerald-900/60 dark:bg-emerald-950/15"
+      className="space-y-5 rounded-3xl border border-slate-200/90 bg-white/90 p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#0d1017]/90"
     >
       {/* SETUP PHASE */}
       {phase === 'setup' && (
@@ -373,7 +373,7 @@ export const UnitPracticeTestSection: React.FC<UnitPracticeTestSectionProps> = (
       {/* ACTIVE TEST PHASE */}
       {phase === 'active' && (
         <div className="space-y-4">
-          <div className="sticky top-28 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-md dark:border-emerald-800 dark:bg-slate-900/95">
+          <div className="sticky top-15 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-md dark:border-white/[0.10] dark:bg-[#0d1017]/95">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-serif text-sm font-bold text-slate-900 sm:text-base dark:text-white">
                 Unit {moduleNumber} Timed Test

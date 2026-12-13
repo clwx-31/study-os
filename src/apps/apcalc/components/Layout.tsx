@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Award,
-  BookOpen,
   Calculator,
   Compass,
   Download,
@@ -9,9 +8,9 @@ import {
   FunctionSquare,
   Laptop,
   Menu,
-  Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Sparkles,
-  Sun,
   X,
 } from 'lucide-react';
 import type { ModuleId, ModuleMeta, RouteId } from '../types/study';
@@ -35,13 +34,12 @@ export const Layout: React.FC<LayoutProps> = ({
   modules,
   getMasteryPercent,
   packetCompletedCount,
-  dark,
-  onToggleTheme,
   onOpenFormulaModal,
   onOpenToolkit,
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [railCollapsed, setRailCollapsed] = useState(false);
 
   const pdfUrl = `${import.meta.env.BASE_URL}AP-Calculus-Semester-1-Review-Packet.pdf`;
 
@@ -51,108 +49,110 @@ export const Layout: React.FC<LayoutProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navItemClass = (active: boolean) =>
+    `flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-[13px] font-medium transition ${
+      active
+        ? 'bg-slate-900 text-white dark:bg-white/[0.12] dark:text-white'
+        : 'text-slate-600 hover:bg-slate-900/[0.04] hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white'
+    }`;
+
   const sidebarContent = (
     <div className="flex h-full flex-col">
-      {/* Brand */}
-      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+      {/* Rail Header */}
+      <div className="flex items-center justify-between border-b border-slate-200/70 px-4 py-3 dark:border-white/[0.07]">
         <button
           type="button"
           onClick={() => go('overview')}
-          className="flex items-center gap-2.5 text-left"
+          className="flex cursor-pointer items-center gap-2 text-left"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-700 font-serif text-lg font-bold text-white shadow-xs dark:bg-blue-600">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-500/15 font-serif text-sm font-bold text-blue-600 ring-1 ring-blue-500/25 dark:text-blue-400">
             ∫
-          </div>
-          <div>
-            <div className="font-serif text-sm font-bold leading-tight text-slate-900 dark:text-white">
-              AP Calculus AB
-            </div>
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Semester 1 Final Guide
-            </div>
-          </div>
+          </span>
+          <span className="text-xs font-semibold tracking-tight text-slate-900 dark:text-white">
+            AP Calculus AB
+          </span>
         </button>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(false)}
-          className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 lg:hidden dark:hover:bg-slate-800"
-          aria-label="Close navigation"
-        >
-          <X className="h-5 w-5" />
-        </button>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setRailCollapsed(true)}
+            className="hidden cursor-pointer rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 lg:inline-flex dark:hover:bg-white/[0.06] dark:hover:text-white"
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+          >
+            <PanelLeftClose className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-white/[0.06]"
+            aria-label="Close navigation"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
-        <div className="space-y-1">
+      {/* Navigation Groups */}
+      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-3.5">
+        <div className="space-y-0.5">
           <button
             type="button"
             onClick={() => go('overview')}
-            className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
-              activeRoute === 'overview'
-                ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
-            }`}
+            className={navItemClass(activeRoute === 'overview')}
           >
-            <Compass className="h-4 w-4" />
-            Study Dashboard
+            <span className="flex items-center gap-2">
+              <Compass className="h-3.5 w-3.5 opacity-75" />
+              Overview
+            </span>
           </button>
 
           <button
             type="button"
             onClick={() => go('computer-only')}
-            className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
-              activeRoute === 'computer-only'
-                ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                : 'border border-cyan-300/80 bg-cyan-50/70 text-cyan-950 hover:bg-cyan-100/80 dark:border-cyan-800/70 dark:bg-cyan-950/35 dark:text-cyan-200 dark:hover:bg-cyan-950/55'
-            }`}
+            className={navItemClass(activeRoute === 'computer-only')}
           >
             <span className="flex items-center gap-2">
-              <Laptop className="h-4 w-4 shrink-0" />
+              <Laptop className="h-3.5 w-3.5 opacity-75" />
               Computer-Only Mode
             </span>
             <span
-              className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+              className={`rounded px-1.5 py-0.2 font-mono text-[9px] font-semibold uppercase ${
                 activeRoute === 'computer-only'
                   ? 'bg-white/20 text-white'
-                  : 'bg-cyan-200/80 text-cyan-900 dark:bg-cyan-900/60 dark:text-cyan-200'
+                  : 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
               }`}
             >
-              No Paper
+              All 6
             </span>
           </button>
 
           <button
             type="button"
-            onClick={() => go('unit-5-prep')}
-            className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
-              activeRoute === 'unit-5-prep'
-                ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                : 'border border-amber-300/80 bg-amber-50/70 text-amber-950 hover:bg-amber-100/80 dark:border-amber-800/70 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-950/50'
-            }`}
+            onClick={() => go('final-exam')}
+            className={navItemClass(activeRoute === 'final-exam')}
           >
             <span className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 shrink-0" />
-              Unit 5 Test Prep
+              <Award className="h-3.5 w-3.5 opacity-75" />
+              Semester Exam
             </span>
             <span
-              className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
-                activeRoute === 'unit-5-prep'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-amber-200/80 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200'
+              className={`font-mono text-[10px] ${
+                activeRoute === 'final-exam' ? 'text-white/75' : 'text-slate-400'
               }`}
             >
-              Ch. 5
+              30–45m
             </span>
           </button>
         </div>
 
-        {/* 6 Modules */}
+        {/* 6 Units */}
         <div>
-          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            Curriculum Modules
+          <div className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            Units
           </div>
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             {modules.map((mod) => {
               const pct = getMasteryPercent(mod.id);
               const active = activeRoute === mod.id;
@@ -161,73 +161,51 @@ export const Layout: React.FC<LayoutProps> = ({
                   key={mod.id}
                   type="button"
                   onClick={() => go(mod.id)}
-                  className={`group flex w-full flex-col gap-1.5 rounded-xl px-3 py-2 text-left transition ${
-                    active
-                      ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
-                  }`}
+                  className={navItemClass(active)}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-sm font-medium">
-                      <span
-                        className={`mr-1.5 font-mono text-xs ${
-                          active ? 'text-blue-200' : 'text-slate-400 dark:text-slate-500'
-                        }`}
-                      >
-                        0{mod.number}
-                      </span>
-                      {mod.shortTitle}
-                    </span>
+                  <span className="flex min-w-0 items-center gap-2">
                     <span
-                      className={`shrink-0 font-mono text-[11px] tabular-nums ${
-                        active ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'
+                      className={`font-mono text-[10px] ${
+                        active ? 'text-white/70' : 'text-slate-400 dark:text-slate-500'
+                      }`}
+                    >
+                      0{mod.number}
+                    </span>
+                    <span className="truncate">{mod.shortTitle}</span>
+                  </span>
+                  {pct > 0 && (
+                    <span
+                      className={`shrink-0 font-mono text-[10px] tabular-nums ${
+                        active ? 'text-white/75' : 'text-slate-400 dark:text-slate-500'
                       }`}
                     >
                       {pct}%
                     </span>
-                  </div>
-                  <div
-                    className={`h-1 w-full overflow-hidden rounded-full ${
-                      active ? 'bg-white/25' : 'bg-slate-200 dark:bg-slate-800'
-                    }`}
-                  >
-                    <div
-                      className={`h-full rounded-full transition-all duration-300 ${
-                        active ? 'bg-white' : 'bg-navy-600 dark:bg-blue-500'
-                      }`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
+                  )}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Practice & Reference */}
+        {/* Reference & Extra Prep */}
         <div>
-          <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            Review &amp; Exam Prep
+          <div className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            Reference
           </div>
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <button
               type="button"
               onClick={() => go('review-packet')}
-              className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition ${
-                activeRoute === 'review-packet'
-                  ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
-              }`}
+              className={navItemClass(activeRoute === 'review-packet')}
             >
-              <span className="flex items-center gap-2.5">
-                <FileText className="h-4 w-4" />
-                Review Packet (29)
+              <span className="flex items-center gap-2">
+                <FileText className="h-3.5 w-3.5 opacity-75" />
+                Review Packet
               </span>
               <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  activeRoute === 'review-packet'
-                    ? 'text-blue-100'
-                    : 'text-slate-400 dark:text-slate-500'
+                className={`font-mono text-[10px] tabular-nums ${
+                  activeRoute === 'review-packet' ? 'text-white/75' : 'text-slate-400'
                 }`}
               >
                 {packetCompletedCount}/29
@@ -236,120 +214,132 @@ export const Layout: React.FC<LayoutProps> = ({
 
             <button
               type="button"
-              onClick={() => go('formula-sheet')}
-              className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
-                activeRoute === 'formula-sheet'
-                  ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
-              }`}
+              onClick={() => go('unit-5-prep')}
+              className={navItemClass(activeRoute === 'unit-5-prep')}
             >
-              <FunctionSquare className="h-4 w-4" />
-              Formula Sheet
+              <span className="flex items-center gap-2">
+                <Sparkles className="h-3.5 w-3.5 opacity-75" />
+                Unit 5 Deep Prep
+              </span>
             </button>
 
             <button
               type="button"
-              onClick={() => go('final-exam')}
-              className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
-                activeRoute === 'final-exam'
-                  ? 'bg-navy-700 text-white shadow-xs dark:bg-blue-600'
-                  : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
-              }`}
+              onClick={() => go('formula-sheet')}
+              className={navItemClass(activeRoute === 'formula-sheet')}
             >
-              <Award className="h-4 w-4" />
-              Final Exam Mode
+              <span className="flex items-center gap-2">
+                <FunctionSquare className="h-3.5 w-3.5 opacity-75" />
+                Formula Sheet
+              </span>
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Footer PDF download */}
-      <div className="border-t border-slate-200 p-3 dark:border-slate-800">
+      {/* Compact Utility Dock */}
+      <div className="space-y-1.5 border-t border-slate-200/70 p-3 dark:border-white/[0.07]">
+        <div className="grid grid-cols-2 gap-1.5">
+          <button
+            type="button"
+            onClick={() => onOpenToolkit('calc')}
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-950 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
+          >
+            <Calculator className="h-3.5 w-3.5 text-blue-500" />
+            Calc &amp; Pad
+          </button>
+          <button
+            type="button"
+            onClick={onOpenFormulaModal}
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-950 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
+          >
+            <FunctionSquare className="h-3.5 w-3.5 text-slate-400" />
+            Formulas
+          </button>
+        </div>
         <a
           href={pdfUrl}
           download="AP-Calculus-Semester-1-Review-Packet.pdf"
-          className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-navy-300 hover:text-navy-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-blue-500/60"
+          className="flex items-center justify-center gap-1.5 rounded-xl px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
         >
-          <Download className="h-3.5 w-3.5" />
-          Download Packet PDF
+          <Download className="h-3 w-3" />
+          Download Review Packet PDF
         </a>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-[calc(100vh-3.25rem)] bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-[calc(100vh-3.25rem)] bg-[#fbfbfd] text-slate-900 dark:bg-[#07080b] dark:text-slate-100">
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-x-0 top-13 bottom-0 z-30 bg-slate-950/50 backdrop-blur-xs lg:hidden"
+          className="fixed inset-x-0 top-13 bottom-0 z-30 bg-black/50 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Desktop + Mobile Sidebar */}
+      {/* Sleek Collapsible Left Rail */}
       <aside
-        className={`fixed top-13 bottom-0 left-0 z-30 w-72 border-r border-slate-200 bg-white transition-transform duration-200 lg:translate-x-0 print:hidden dark:border-slate-800 dark:bg-slate-900 ${
+        className={`fixed top-13 bottom-0 left-0 z-30 w-60 border-r border-slate-200/80 bg-white/95 backdrop-blur-xl transition-transform duration-200 print:hidden dark:border-white/[0.07] dark:bg-[#0a0c12]/95 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        } ${railCollapsed ? 'lg:-translate-x-full' : 'lg:translate-x-0'}`}
       >
         {sidebarContent}
       </aside>
 
-      {/* Main Content Wrapper */}
-      <div className="flex min-h-[calc(100vh-3.25rem)] flex-col lg:pl-72 print:pl-0">
-        {/* Sticky Top Header */}
-        <header className="sticky top-13 z-20 flex h-14 items-center justify-between border-b border-slate-200/90 bg-white/85 px-4 backdrop-blur-md sm:px-6 print:hidden dark:border-slate-800/90 dark:bg-slate-950/85">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
-              aria-label="Open navigation"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-              <BookOpen className="h-4 w-4 text-navy-700 dark:text-blue-400" />
-              <span className="hidden sm:inline">AP Calculus AB — Semester 1 Interactive Study Suite</span>
-              <span className="sm:hidden font-semibold text-slate-800 dark:text-slate-200">AP Calc AB</span>
-            </div>
-          </div>
-
+      {/* Main Content Area — No Duplicate Header! */}
+      <div
+        className={`flex min-h-[calc(100vh-3.25rem)] flex-col transition-[padding] duration-200 print:pl-0 ${
+          railCollapsed ? 'lg:pl-0' : 'lg:pl-60'
+        }`}
+      >
+        {/* Minimal Utility Strip (only shows rail reopen + quick tools) */}
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 pt-4 sm:px-6 lg:px-8 print:hidden">
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => onOpenToolkit('calc')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-300 bg-cyan-50/70 px-3 py-1.5 text-xs font-semibold text-cyan-900 transition hover:bg-cyan-100 dark:border-cyan-800 dark:bg-cyan-950/50 dark:text-cyan-200 dark:hover:bg-cyan-950"
-              title="Open built-in Electronic Calculator & Digital Scratchpad"
+              onClick={() => setMobileOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 lg:hidden dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200"
             >
-              <Calculator className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Calc &amp; Pad</span>
-              <span className="sm:hidden">Calc</span>
+              <Menu className="h-3.5 w-3.5" />
+              AP Calc Menu
+            </button>
+
+            {railCollapsed && (
+              <button
+                type="button"
+                onClick={() => setRailCollapsed(false)}
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-2xs transition hover:border-slate-300 hover:text-slate-950 lg:inline-flex dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white"
+              >
+                <PanelLeftOpen className="h-3.5 w-3.5" />
+                Show Sidebar
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onOpenToolkit('calc')}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:text-slate-950 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
+            >
+              <Calculator className="h-3.5 w-3.5 text-blue-500" />
+              <span>Calc &amp; Pad</span>
             </button>
             <button
               type="button"
               onClick={onOpenFormulaModal}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-navy-300 hover:text-navy-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-500/60"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs transition hover:border-slate-300 hover:text-slate-950 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08]"
             >
-              <FunctionSquare className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Quick Formulas</span>
-              <span className="sm:hidden">Formulas</span>
-            </button>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-navy-300 hover:text-navy-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-500/60"
-              aria-label="Toggle dark mode"
-              title={dark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              <FunctionSquare className="h-3.5 w-3.5 text-slate-400" />
+              <span className="hidden sm:inline">Formulas</span>
             </button>
           </div>
-        </header>
+        </div>
 
-        {/* Page Container */}
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-7 sm:px-6 lg:px-8">
+        {/* Clean Centered Reading/Study Container */}
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-14 sm:px-6 lg:px-8">
           {children}
         </main>
       </div>

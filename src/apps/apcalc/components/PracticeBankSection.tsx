@@ -396,7 +396,7 @@ export const PracticeBankSection: React.FC<PracticeBankSectionProps> = ({
   return (
     <section
       id={`practice-bank-${moduleId}`}
-      className="space-y-5 rounded-3xl border-2 border-indigo-200/90 bg-indigo-50/30 p-5 sm:p-6 dark:border-indigo-900/60 dark:bg-indigo-950/15"
+      className="space-y-5 rounded-3xl border border-slate-200/90 bg-white/90 p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#0d1017]/90"
     >
       {/* Header Banner */}
       <div className="flex flex-wrap items-start justify-between gap-4">

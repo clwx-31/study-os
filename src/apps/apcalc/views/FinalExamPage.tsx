@@ -498,7 +498,7 @@ export const FinalExamPage: React.FC<FinalExamPageProps> = ({
   // ACTIVE EXAM SCREEN
   return (
     <div className="space-y-6">
-      <div className="sticky top-28 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 px-5 py-3 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+      <div className="sticky top-15 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-3 shadow-sm backdrop-blur-md dark:border-white/[0.10] dark:bg-[#0d1017]/95">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-serif text-base font-bold text-slate-900 dark:text-white">
             Semester 1 Exam

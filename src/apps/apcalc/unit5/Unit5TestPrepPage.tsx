@@ -67,7 +67,7 @@ export const Unit5TestPrepPage: React.FC = () => {
       {/* Persistent Internal 10-Section Sub-Navigation */}
       <nav
         aria-label="Chapter 5 sections"
-        className="sticky top-28 z-10 -mx-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xs backdrop-blur-md print:hidden dark:border-slate-800 dark:bg-slate-900/95"
+        className="sticky top-15 z-20 -mx-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-xs backdrop-blur-md print:hidden dark:border-white/[0.10] dark:bg-[#0d1017]/95"
       >
         <div className="flex flex-wrap gap-1.5">
           {SECTIONS.map((sec) => {
