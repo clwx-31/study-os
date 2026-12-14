@@ -96,9 +96,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Apply sum, product, power, and root limit laws directly since every constituent limit exists.',
     steps: [
       {
-        label: 'Apply Limit Laws',
+        label: 'Part (a): Sum Limit Law',
         content:
-          '(a) $\\lim_{x\\to 2} f(x) + \\lim_{x\\to 2} g(x) = 2 + 0 = 2$.\n(b) $(\\lim_{x\\to 2} x^3)(\\lim_{x\\to 2} f(x)) = 2^3 \\cdot 2 = 8 \\cdot 2 = 16$.\n(c) $\\sqrt{3 + \\lim_{x\\to 1} f(x)} = \\sqrt{3 + 1} = \\sqrt{4} = 2$.',
+          'Because both $\\lim_{x\\to 2} f(x) = 2$ and $\\lim_{x\\to 2} g(x) = 0$ exist, split the sum:\n$$\\lim_{x\\to 2}[f(x) + g(x)] = \\lim_{x\\to 2} f(x) + \\lim_{x\\to 2} g(x) = 2 + 0 = 2$$',
+      },
+      {
+        label: 'Part (b): Product & Power Limit Laws',
+        content:
+          'Split the product and substitute $x = 2$ into the polynomial factor $x^3$:\n$$\\lim_{x\\to 2} x^3 f(x) = \\left(\\lim_{x\\to 2} x^3\\right)\\left(\\lim_{x\\to 2} f(x)\\right) = 2^3 \\cdot 2 = 8 \\cdot 2 = 16$$',
+      },
+      {
+        label: 'Part (c): Root Limit Law',
+        content:
+          'Bring the limit inside the square root since $3 + \\lim_{x\\to 1} f(x) = 4 > 0$:\n$$\\lim_{x\\to 1}\\sqrt{3 + f(x)} = \\sqrt{3 + \\lim_{x\\to 1} f(x)} = \\sqrt{3 + 1} = \\sqrt{4} = 2$$',
       },
     ],
     finalAnswer: '(a) $2$; (b) $16$; (c) $2$.',
@@ -365,9 +375,14 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: '$h\'(1) = f\'(g(1))\\cdot g\'(1)$ and $H\'(1) = g\'(f(1))\\cdot f\'(1)$.',
     steps: [
       {
-        label: 'Evaluate Both Compositions',
+        label: "Apply Chain Rule to h(x) = f(g(x)) at x = 1",
         content:
-          '• $h\'(1) = f\'(g(1))\\cdot g\'(1) = f\'(2)\\cdot 6 = 5 \\cdot 6 = 30$\n• $H\'(1) = g\'(f(1))\\cdot f\'(1) = g\'(3)\\cdot 4 = 9 \\cdot 4 = 36$',
+          'Write $h\'(1) = f\'(g(1)) \\cdot g\'(1)$. From row $x = 1$, read $g(1) = 2$ and $g\'(1) = 6$. Then from row $x = 2$, read $f\'(2) = 5$:\n$$h\'(1) = f\'(2) \\cdot 6 = 5 \\cdot 6 = 30$$',
+      },
+      {
+        label: "Apply Chain Rule to H(x) = g(f(x)) at x = 1",
+        content:
+          'Write $H\'(1) = g\'(f(1)) \\cdot f\'(1)$. From row $x = 1$, read $f(1) = 3$ and $f\'(1) = 4$. Then from row $x = 3$, read $g\'(3) = 9$:\n$$H\'(1) = g\'(3) \\cdot 4 = 9 \\cdot 4 = 36$$',
       },
     ],
     finalAnswer: "$h'(1) = 30$, $H'(1) = 36$.",
@@ -463,9 +478,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Differentiate $S = \\pi D^2$ w.r.t. $t$ and remember "decreases" means $\\frac{dS}{dt} = -1$.',
     steps: [
       {
-        label: 'Differentiate & Solve',
+        label: 'Identify Knowns & Relate Variables',
         content:
-          '$$\\frac{dS}{dt} = 2\\pi D\\frac{dD}{dt} \\implies -1 = 2\\pi(10)\\frac{dD}{dt} \\implies \\frac{dD}{dt} = \\frac{-1}{20\\pi}\\text{ cm/min}$$',
+          'We are given $S = \\pi D^2$ and $\\frac{dS}{dt} = -1\\text{ cm}^2/\\text{min}$ (negative because surface area is decreasing). We want $\\frac{dD}{dt}$ at the snapshot $D = 10\\text{ cm}$.',
+      },
+      {
+        label: 'Differentiate Implicitly with Respect to Time t',
+        content:
+          'Apply the Chain Rule to $S = \\pi D^2$:\n$$\\frac{dS}{dt} = 2\\pi D \\frac{dD}{dt}$$',
+      },
+      {
+        label: 'Substitute Snapshot Values & Solve',
+        content:
+          'Plug in $\\frac{dS}{dt} = -1$ and $D = 10$:\n$$-1 = 2\\pi(10)\\frac{dD}{dt} \\implies \\frac{dD}{dt} = \\frac{-1}{20\\pi}\\text{ cm/min}$$',
       },
     ],
     finalAnswer: '$\\frac{dD}{dt} = \\frac{-1}{20\\pi}\\text{ cm/min}$ (decreasing at $\\frac{1}{20\\pi}\\text{ cm/min}$).',
@@ -481,9 +506,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Set up similar right triangles: $\\frac{s}{6} = \\frac{x + s}{15}$.',
     steps: [
       {
-        label: 'Similar Triangles & Differentiate',
+        label: 'Relate Distance x and Shadow Length s via Similar Triangles',
         content:
-          '$$\\frac{s}{6} = \\frac{x+s}{15} \\implies 15s = 6x + 6s \\implies 9s = 6x \\implies s = \\frac{2}{3}x$$ Differentiating w.r.t. $t$: $\\frac{ds}{dt} = \\frac{2}{3}\\frac{dx}{dt} = \\frac{2}{3}(5) = \\frac{10}{3}\\text{ ft/s}$. (Independent of the $40\\text{ ft}$ distance!)',
+          'Let $x$ be the person’s distance from the pole and $s$ be the shadow length. The small triangle (person + shadow) is similar to the large triangle (pole + full distance $x + s$):\n$$\\frac{s}{6} = \\frac{x + s}{15}$$',
+      },
+      {
+        label: 'Solve Explicitly for s in Terms of x',
+        content:
+          'Cross-multiply and isolate $s$:\n$$15s = 6x + 6s \\implies 9s = 6x \\implies s = \\frac{2}{3}x$$',
+      },
+      {
+        label: 'Differentiate with Respect to t & Substitute dx/dt = 5',
+        content:
+          'Differentiating both sides gives a constant ratio independent of the $40\\text{ ft}$ snapshot:\n$$\\frac{ds}{dt} = \\frac{2}{3}\\frac{dx}{dt} = \\frac{2}{3}(5) = \\frac{10}{3}\\text{ ft/s} \\approx 3.333\\text{ ft/s}$$',
       },
     ],
     finalAnswer: '$\\frac{10}{3}\\text{ ft/s} \\approx 3.333\\text{ ft/s}$.',
@@ -521,9 +556,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Solve $f\'(x) = 3x^2 - 3 = 0$, keep critical numbers in $[0, 3]$, and compare $f(0), f(1), f(3)$.',
     steps: [
       {
-        label: 'Candidates Test',
+        label: 'Find Critical Numbers Inside [0, 3]',
         content:
-          '$f\'(x) = 3(x-1)(x+1) = 0 \\implies x = 1 \\in [0, 3]$ (discard $x = -1$).\n$f(0) = 1$, $f(1) = -1$, $f(3) = 27 - 9 + 1 = 19$.',
+          'Differentiate and factor:\n$$f\'(x) = 3x^2 - 3 = 3(x - 1)(x + 1) = 0 \\implies x = 1 \\text{ or } x = -1$$\nOnly $x = 1$ lies inside $[0, 3]$; discard $x = -1$.',
+      },
+      {
+        label: 'Evaluate f at Endpoints and Interior Critical Number',
+        content:
+          '• $f(0) = 0^3 - 3(0) + 1 = 1$\n• $f(1) = 1^3 - 3(1) + 1 = -1$\n• $f(3) = 3^3 - 3(3) + 1 = 27 - 9 + 1 = 19$',
+      },
+      {
+        label: 'Identify Absolute Max and Min',
+        content:
+          'Comparing $\\{1, -1, 19\\}$: the absolute maximum value is $19$ (at $x = 3$) and the absolute minimum value is $-1$ (at $x = 1$).',
       },
     ],
     finalAnswer: 'Abs max $= 19$ (at $x = 3$); Abs min $= -1$ (at $x = 1$).',
@@ -539,9 +584,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Compute $\\frac{f(2)-f(0)}{2-0} = 5$ and solve $f\'(c) = 3c^2 + 1 = 5$.',
     steps: [
       {
-        label: 'Hypotheses & Calculation',
+        label: 'Verify MVT Hypotheses',
         content:
-          '$f$ is a polynomial $\\implies$ continuous on $[0,2]$ and differentiable on $(0,2)$.\nAverage rate: $\\frac{f(2)-f(0)}{2-0} = \\frac{9 - (-1)}{2} = 5$.\n$3c^2 + 1 = 5 \\implies c^2 = \\frac{4}{3} \\implies c = \\frac{2\\sqrt{3}}{3} \\in (0, 2)$.',
+          'Since $f(x) = x^3 + x - 1$ is a polynomial, it is continuous on the closed interval $[0, 2]$ and differentiable on the open interval $(0, 2)$. Therefore MVT applies.',
+      },
+      {
+        label: 'Compute Average Rate of Change on [0, 2]',
+        content:
+          'Evaluate endpoints: $f(0) = -1$ and $f(2) = 8 + 2 - 1 = 9$.\n$$\\frac{f(2) - f(0)}{2 - 0} = \\frac{9 - (-1)}{2} = \\frac{10}{2} = 5$$',
+      },
+      {
+        label: "Solve f'(c) = 5 for c in (0, 2)",
+        content:
+          'Since $f\'(x) = 3x^2 + 1$, set $3c^2 + 1 = 5 \\implies 3c^2 = 4 \\implies c = \\pm\\frac{2}{\\sqrt{3}} = \\pm\\frac{2\\sqrt{3}}{3}$. Only the positive root $c = \\frac{2\\sqrt{3}}{3} \\approx 1.155$ lies in $(0, 2)$.',
       },
     ],
     finalAnswer: '$c = \\frac{2\\sqrt{3}}{3} \\approx 1.155$.',
@@ -557,9 +612,24 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Compare degrees in (a); watch $\\sqrt{x^2}=-x$ for $x<0$ in (b); use L’Hôpital in (c); use Squeeze Theorem in (d).',
     steps: [
       {
-        label: 'Evaluate All Four Parts',
+        label: 'Part (a): Rational Degree Comparison',
         content:
-          '• (a) Denominator degree ($5$) $>$ numerator degree ($4$) $\\implies 0$.\n• (b) For $x<0$, $\\frac{-x\\sqrt{1+4/x}}{x(4+1/x)} \\to -\\frac{1}{4}$.\n• (c) Form $0/0$: by L’Hôpital, $\\lim_{x\\to\\pi}\\frac{\\cos x}{2x} = -\\frac{1}{2\\pi}$.\n• (d) $-e^{-x} \\le e^{-x}\\sin x \\le e^{-x}$ and $\\lim_{x\\to\\infty} \\pm e^{-x} = 0 \\implies 0$ by Squeeze Theorem.',
+          'Divide top and bottom by $x^5$: denominator degree ($5$) strictly exceeds numerator degree ($4$), so every numerator term tends to $0$ while the denominator approaches $1$, giving $0$.',
+      },
+      {
+        label: 'Part (b): Negative-Infinity Radical Sign Flip',
+        content:
+          'For $x < 0$, $\\sqrt{x^2} = |x| = -x$. Factor out $x$:\n$$\\lim_{x\\to -\\infty}\\frac{-x\\sqrt{1 + 4/x}}{x(4 + 1/x)} = \\lim_{x\\to -\\infty}\\frac{-\\sqrt{1 + 4/x}}{4 + 1/x} = -\\frac{1}{4}$$',
+      },
+      {
+        label: "Part (c): L'Hôpital's Rule on 0/0",
+        content:
+          'Check $\\lim_{x\\to\\pi}\\sin x = 0$ and $\\lim_{x\\to\\pi}(x^2 - \\pi^2) = 0$. Differentiate top and bottom separately:\n$$\\lim_{x\\to\\pi}\\frac{\\cos x}{2x} = \\frac{\\cos\\pi}{2\\pi} = -\\frac{1}{2\\pi}$$',
+      },
+      {
+        label: 'Part (d): Squeeze Theorem',
+        content:
+          'Since $-1 \\le \\sin x \\le 1$ and $e^{-x} > 0$, we have $-e^{-x} \\le e^{-x}\\sin x \\le e^{-x}$. Both outer bounds approach $0$ as $x \\to \\infty$, so the limit is $0$.',
       },
     ],
     finalAnswer: '(a) $0$; (b) $-\\frac{1}{4}$; (c) $-\\frac{1}{2\\pi}$; (d) $0$.',
@@ -575,9 +645,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Minimize $S(x) = x^2 + 4xh$ subject to $x^2 h = 32{,}000$.',
     steps: [
       {
-        label: 'Objective, Derivative & Verification',
+        label: 'Write Objective & Eliminate h Using Volume Constraint',
         content:
-          '$h = \\frac{32{,}000}{x^2} \\implies S(x) = x^2 + \\frac{128{,}000}{x}$.\n$S\'(x) = 2x - \\frac{128{,}000}{x^2} = 0 \\implies x^3 = 64{,}000 \\implies x = 40\\text{ cm}$, $h = \\frac{32{,}000}{1600} = 20\\text{ cm}$.\nSince $S\'\'(x) = 2 + \\frac{256{,}000}{x^3} > 0$ for all $x>0$, this is the absolute minimum.',
+          'Open-top surface area is $S = x^2 + 4xh$ with volume $x^2 h = 32{,}000 \\implies h = \\frac{32{,}000}{x^2}$ ($x > 0$). Substitute into $S$:\n$$S(x) = x^2 + 4x\\left(\\frac{32{,}000}{x^2}\\right) = x^2 + \\frac{128{,}000}{x}$$',
+      },
+      {
+        label: "Solve S'(x) = 0 for Optimal Base x and Height h",
+        content:
+          '$$S\'(x) = 2x - \\frac{128{,}000}{x^2} = 0 \\implies 2x^3 = 128{,}000 \\implies x^3 = 64{,}000 \\implies x = 40\\text{ cm}$$\nThen $h = \\frac{32{,}000}{40^2} = \\frac{32{,}000}{1600} = 20\\text{ cm}$.',
+      },
+      {
+        label: 'Verify Global Minimum via Second Derivative',
+        content:
+          'Compute $S\'\'(x) = 2 + \\frac{256{,}000}{x^3}$. Since $S\'\'(x) > 0$ for all $x > 0$, $S$ is strictly concave up on $(0, \\infty)$, confirming $40\\text{ cm} \\times 40\\text{ cm} \\times 20\\text{ cm}$ gives the global minimum surface area.',
       },
     ],
     finalAnswer: '$40\\text{ cm} \\times 40\\text{ cm} \\times 20\\text{ cm}$.',
@@ -593,9 +673,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Maximize $A(w) = (w-2)(h-3)$ where $h = 180/w$.',
     steps: [
       {
-        label: 'Objective, Derivative & Verification',
+        label: 'Express Printed Area in One Variable w',
         content:
-          '$A(w) = (w-2)(\\frac{180}{w}-3) = 186 - 3w - \\frac{360}{w}$.\n$A\'(w) = -3 + \\frac{360}{w^2} = 0 \\implies w^2 = 120 \\implies w = 2\\sqrt{30} \\approx 10.95\\text{ in}$.\n$h = \\frac{180}{2\\sqrt{30}} = 3\\sqrt{30} \\approx 16.43\\text{ in}$. Since $A\'\'(w) = -\\frac{720}{w^3} < 0$, this maximizes printed area.',
+          'Total area $wh = 180 \\implies h = \\frac{180}{w}$. Subtract $1 + 1 = 2\\text{ in}$ horizontally and $2 + 1 = 3\\text{ in}$ vertically (feasible domain $2 < w < 60$):\n$$A(w) = (w - 2)\\left(\\frac{180}{w} - 3\\right) = 186 - 3w - \\frac{360}{w}$$',
+      },
+      {
+        label: "Solve A'(w) = 0 for Width w and Height h",
+        content:
+          '$$A\'(w) = -3 + \\frac{360}{w^2} = 0 \\implies w^2 = 120 \\implies w = 2\\sqrt{30} \\approx 10.95\\text{ in}$$\nThen $h = \\frac{180}{2\\sqrt{30}} = \\frac{90}{\\sqrt{30}} = 3\\sqrt{30} \\approx 16.43\\text{ in}$.',
+      },
+      {
+        label: 'Verify Global Maximum via Second Derivative',
+        content:
+          'Compute $A\'\'(w) = -\\frac{720}{w^3} < 0$ on $(2, 60)$. Strictly concave down guarantees $2\\sqrt{30}\\text{ in} \\times 3\\sqrt{30}\\text{ in}$ maximizes the printed area.',
       },
     ],
     finalAnswer: '$2\\sqrt{30}\\text{ in} \\times 3\\sqrt{30}\\text{ in} \\approx 10.95\\text{ in} \\times 16.43\\text{ in}$.',
@@ -615,8 +705,14 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Use additivity: $\\int_0^4 f = \\int_0^1 f + \\int_1^3 f + \\int_3^4 f$.',
     steps: [
       {
-        label: 'Solve for Missing Interval',
-        content: '$-6 = 2 + \\int_1^3 f(t)\\,dt + 1 \\implies \\int_1^3 f(t)\\,dt = -9$.',
+        label: 'Decompose [0, 4] via Interval Additivity',
+        content:
+          'Split the integral over $[0, 4]$ at the interior points $t = 1$ and $t = 3$:\n$$\\int_0^4 f(t)\\,dt = \\int_0^1 f(t)\\,dt + \\int_1^3 f(t)\\,dt + \\int_3^4 f(t)\\,dt$$',
+      },
+      {
+        label: 'Substitute Given Values & Solve',
+        content:
+          'Plug in $\\int_0^4 f = -6$, $\\int_0^1 f = 2$, and $\\int_3^4 f = 1$:\n$$-6 = 2 + \\int_1^3 f(t)\\,dt + 1 \\implies -6 = 3 + \\int_1^3 f(t)\\,dt \\implies \\int_1^3 f(t)\\,dt = -9$$',
       },
     ],
     finalAnswer: '$-9$',
@@ -632,9 +728,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Areas below the $x$-axis contribute negative signed area.',
     steps: [
       {
-        label: 'Compute Signed Areas',
+        label: 'Part (a): Right Triangle Above Axis on [0, 2]',
         content:
-          '(a) Right triangle above axis: $\\frac{1}{2}(2)(4) = 4$.\n(b) Lower semicircle below axis ($r=2$): $-\\frac{1}{2}\\pi(2^2) = -2\\pi$.\n(c) Add triangle on $[6,7]$ of area $\\frac{1}{2}(1)(1) = 0.5$: $4 - 2\\pi + 0.5 = 4.5 - 2\\pi$.',
+          'Base $= 2$, height $= 4$, lying above the $x$-axis:\n$$\\int_0^2 g(x)\\,dx = +\\frac{1}{2}(2)(4) = 4$$',
+      },
+      {
+        label: 'Part (b): Lower Semicircle Below Axis on [2, 6]',
+        content:
+          'Radius $r = 2$, lying below the $x$-axis (so signed area is negative):\n$$\\int_2^6 g(x)\\,dx = -\\frac{1}{2}\\pi(2^2) = -2\\pi$$',
+      },
+      {
+        label: 'Part (c): Total Signed Area on [0, 7]',
+        content:
+          'Add the small positive right triangle on $[6, 7]$ of base $1$ and height $1$ ($\\text{area} = \\frac{1}{2}(1)(1) = 0.5$):\n$$\\int_0^7 g(x)\\,dx = 4 + (-2\\pi) + 0.5 = 4.5 - 2\\pi$$',
       },
     ],
     finalAnswer: '(a) $4$; (b) $-2\\pi$; (c) $4.5 - 2\\pi$.',
@@ -654,9 +760,19 @@ export const PACKET_PROBLEMS: PacketProblem[] = [
     hint: 'Uniform step $\\Delta t = 0.5\\text{ s}$. Multiply $\\Delta t$ by the first 6 speeds for Lower and the last 6 speeds for Upper.',
     steps: [
       {
-        label: 'Left & Right Sums',
+        label: 'Identify Uniform Step Size & Monotonicity',
         content:
-          '• Lower (Left): $0.5(0 + 6.2 + 10.8 + 14.9 + 18.1 + 19.4) = 0.5(69.4) = 34.7\\text{ ft}$\n• Upper (Right): $0.5(6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2) = 0.5(89.6) = 44.8\\text{ ft}$',
+          'The 6 subintervals all have equal width $\\Delta t = 0.5\\text{ s}$. Since $v(t)$ is strictly increasing, the Left Riemann sum gives a **lower** estimate and the Right Riemann sum gives an **upper** estimate.',
+      },
+      {
+        label: 'Compute Lower (Left-Endpoint) Sum',
+        content:
+          'Use the first 6 velocity values ($t = 0, 0.5, 1.0, 1.5, 2.0, 2.5$):\n$$L_6 = 0.5(0 + 6.2 + 10.8 + 14.9 + 18.1 + 19.4) = 0.5(69.4) = 34.7\\text{ ft}$$',
+      },
+      {
+        label: 'Compute Upper (Right-Endpoint) Sum',
+        content:
+          'Use the last 6 velocity values ($t = 0.5, 1.0, 1.5, 2.0, 2.5, 3.0$):\n$$R_6 = 0.5(6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2) = 0.5(89.6) = 44.8\\text{ ft}$$',
       },
     ],
     finalAnswer: 'Lower (Left): $34.7\\text{ ft}$; Upper (Right): $44.8\\text{ ft}$.',

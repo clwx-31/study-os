@@ -5,6 +5,7 @@ import {
   Calculator,
   CheckCircle2,
   Dumbbell,
+  Eye,
   Flame,
   HelpCircle,
   LayoutGrid,
@@ -20,6 +21,7 @@ import type { ProblemStatus } from '../hooks/usePracticeBankProgress';
 import { getPracticeBankForModule } from '../data/practiceBank';
 import { MathText } from './MathText';
 import { parseNumericExpression } from './QuizEngine';
+import { WorkedSolutionPanel } from './WorkedSolutionPanel';
 
 interface ProblemCardProps {
   problem: PracticeBankProblem;
@@ -43,6 +45,7 @@ const BankProblemCard: React.FC<ProblemCardProps> = ({
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
 
   // Reset local interactive state whenever the displayed problem changes
   useEffect(() => {
@@ -51,12 +54,14 @@ const BankProblemCard: React.FC<ProblemCardProps> = ({
     setSubmitted(false);
     setIsCorrect(false);
     setShowHint(false);
+    setShowSolution(false);
   }, [problem.id]);
 
   const handleMcqPick = (idx: number) => {
     setSelectedMcq(idx);
     const ok = idx === problem.correctIndex;
     setSubmitted(true);
+    setShowSolution(true);
     setIsCorrect(ok);
     onRecord(problem.id, ok);
   };
@@ -69,6 +74,7 @@ const BankProblemCard: React.FC<ProblemCardProps> = ({
       problem.numericAnswer !== undefined &&
       Math.abs(parsed - problem.numericAnswer) <= tol;
     setSubmitted(true);
+    setShowSolution(true);
     setIsCorrect(ok);
     onRecord(problem.id, ok);
   };
@@ -148,22 +154,30 @@ const BankProblemCard: React.FC<ProblemCardProps> = ({
         </div>
       )}
 
-      {/* Hint Toggle */}
-      <div className="mt-3">
+      {/* Hint & Worked Solution Toggles */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setShowHint((h) => !h)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-800/60 dark:bg-amber-950/35 dark:text-amber-200"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-800/60 dark:bg-amber-950/35 dark:text-amber-200"
         >
           <Lightbulb className="h-3.5 w-3.5" />
           {showHint ? 'Hide Hint' : 'Show Hint'}
         </button>
-        {showHint && (
-          <div className="mt-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-amber-100">
-            <MathText text={problem.hint} />
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => setShowSolution((s) => !s)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 text-xs font-semibold text-blue-900 transition hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/35 dark:text-blue-200"
+        >
+          <Eye className="h-3.5 w-3.5" />
+          {showSolution ? 'Hide Worked Solution' : 'Show Full Worked Solution'}
+        </button>
       </div>
+      {showHint && (
+        <div className="mt-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-amber-100">
+          <MathText text={problem.hint} />
+        </div>
+      )}
 
       {/* MCQ Choices */}
       {problem.type === 'mcq' && problem.choices && (
@@ -233,51 +247,63 @@ const BankProblemCard: React.FC<ProblemCardProps> = ({
         </div>
       )}
 
-      {/* Feedback & Worked Solution */}
+      {/* Feedback Banner */}
       {submitted && (
         <div
-          className={`mt-4 rounded-xl border p-4 text-sm ${
+          className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-sm font-semibold ${
             isCorrect
               ? 'border-emerald-200 bg-emerald-50/75 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/35 dark:text-emerald-100'
               : 'border-rose-200 bg-rose-50/75 text-rose-950 dark:border-rose-800/60 dark:bg-rose-950/35 dark:text-rose-100'
           }`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-semibold">
-              {isCorrect ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>Correct!</span>
-                </>
-              ) : (
-                <>
-                  <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
-                  <span>
-                    Not quite.
-                    {problem.type === 'numeric' && problem.numericDisplay && (
-                      <>
-                        {' '}
-                        Expected: <MathText text={problem.numericDisplay} />
-                      </>
-                    )}
-                  </span>
-                </>
-              )}
-            </div>
-            {onNext && (
-              <button
-                type="button"
-                onClick={onNext}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-navy-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-navy-600 dark:bg-blue-600 dark:hover:bg-blue-500"
-              >
-                Next Problem
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+          <div className="flex items-center gap-2">
+            {isCorrect ? (
+              <>
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <span>Correct!</span>
+              </>
+            ) : (
+              <>
+                <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+                <span>
+                  Not quite.
+                  {problem.type === 'numeric' && problem.numericDisplay && (
+                    <>
+                      {' '}
+                      Expected: <MathText text={problem.numericDisplay} />
+                    </>
+                  )}
+                </span>
+              </>
             )}
           </div>
-          <div className="mt-2 leading-relaxed">
-            <MathText text={problem.explanation} />
-          </div>
+          {onNext && (
+            <button
+              type="button"
+              onClick={onNext}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-navy-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-navy-600 dark:bg-blue-600 dark:hover:bg-blue-500"
+            >
+              Next Problem
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Full Step-by-Step Worked Solution */}
+      {showSolution && (
+        <div className="mt-3">
+          <WorkedSolutionPanel
+            key={problem.id}
+            steps={problem.solutionSteps}
+            explanation={problem.explanation}
+            finalAnswer={
+              problem.type === 'mcq' && problem.choices && problem.correctIndex !== undefined
+                ? problem.choices[problem.correctIndex]
+                : problem.numericDisplay
+            }
+            takeaway={problem.takeaway}
+          />
         </div>
       )}
     </article>

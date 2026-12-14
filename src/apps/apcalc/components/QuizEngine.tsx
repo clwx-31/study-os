@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
 import type { QuizQuestion } from '../types/study';
 import { MathText } from './MathText';
+import { WorkedSolutionPanel } from './WorkedSolutionPanel';
 
 /**
  * Safely parses simple numeric/math expressions such as:
@@ -171,6 +172,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
   const [numericInputs, setNumericInputs] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
   const [localCorrect, setLocalCorrect] = useState<Record<string, boolean>>({});
+  const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
 
   const masteredCount = questions.filter((q) => savedResults[q.id] === true).length;
 
@@ -178,6 +180,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     setSelectedMcq((prev) => ({ ...prev, [q.id]: idx }));
     const isCorrect = idx === q.correctIndex;
     setSubmitted((prev) => ({ ...prev, [q.id]: true }));
+    setOpenSolutions((prev) => ({ ...prev, [q.id]: true }));
     setLocalCorrect((prev) => ({ ...prev, [q.id]: isCorrect }));
     onRecordAnswer(q.id, isCorrect);
   };
@@ -191,6 +194,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
       q.numericAnswer !== undefined &&
       Math.abs(parsed - q.numericAnswer) <= tol;
     setSubmitted((prev) => ({ ...prev, [q.id]: true }));
+    setOpenSolutions((prev) => ({ ...prev, [q.id]: true }));
     setLocalCorrect((prev) => ({ ...prev, [q.id]: isCorrect }));
     onRecordAnswer(q.id, isCorrect);
   };
@@ -200,6 +204,7 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
     setNumericInputs({});
     setSubmitted({});
     setLocalCorrect({});
+    setOpenSolutions({});
   };
 
   return (
@@ -256,12 +261,24 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
                     </span>
                   )}
                 </div>
-                {prevMastered && !isSub && (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Previously mastered
-                  </span>
-                )}
+                <div className="flex items-center gap-2">
+                  {prevMastered && !isSub && (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Previously mastered
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenSolutions((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                    }
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 text-xs font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/35 dark:text-blue-200"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    {openSolutions[q.id] ? 'Hide Solution' : 'Worked Solution'}
+                  </button>
+                </div>
               </div>
 
               <div className="mt-3 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
@@ -363,36 +380,47 @@ export const QuizEngine: React.FC<QuizEngineProps> = ({
 
               {isSub && (
                 <div
-                  className={`mt-4 rounded-xl border p-4 text-sm ${
+                  className={`mt-4 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold ${
                     isOk
                       ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-100'
                       : 'border-rose-200 bg-rose-50/70 text-rose-950 dark:border-rose-800/60 dark:bg-rose-950/30 dark:text-rose-100'
                   }`}
                 >
-                  <div className="mb-1.5 flex items-center gap-2 font-semibold">
-                    {isOk ? (
-                      <>
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                        <span>Correct!</span>
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
-                        <span>
-                          Not quite.
-                          {q.type === 'numeric' && q.numericDisplay && (
-                            <>
-                              {' '}
-                              Expected: <MathText text={q.numericDisplay} />
-                            </>
-                          )}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <div className="leading-relaxed">
-                    <MathText text={q.explanation} />
-                  </div>
+                  {isOk ? (
+                    <>
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                      <span>Correct!</span>
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+                      <span>
+                        Not quite.
+                        {q.type === 'numeric' && q.numericDisplay && (
+                          <>
+                            {' '}
+                            Expected: <MathText text={q.numericDisplay} />
+                          </>
+                        )}
+                      </span>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {openSolutions[q.id] && (
+                <div className="mt-3">
+                  <WorkedSolutionPanel
+                    key={q.id}
+                    steps={q.solutionSteps}
+                    explanation={q.explanation}
+                    finalAnswer={
+                      q.type === 'mcq' && q.choices && q.correctIndex !== undefined
+                        ? q.choices[q.correctIndex]
+                        : q.numericDisplay
+                    }
+                    takeaway={q.takeaway}
+                  />
                 </div>
               )}
             </div>

@@ -154,6 +154,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$-7$',
         explanation:
           'Factor the numerator: $x^2 - x - 12 = (x - 4)(x + 3)$. Cancel $(x + 3)$ for $x \\neq -3$, leaving $\\lim_{x\\to -3} (x - 4) = -3 - 4 = -7$.',
+        solutionSteps: [
+          {
+            label: 'Test Direct Substitution',
+            content:
+              'Plugging $x = -3$ into numerator and denominator gives $\\frac{(-3)^2 - (-3) - 12}{-3 + 3} = \\frac{9 + 3 - 12}{0} = \\frac{0}{0}$, an indeterminate form. We must factor and cancel the common zero factor $(x + 3)$.',
+          },
+          {
+            label: 'Factor the Numerator and Cancel',
+            content:
+              'Factor $x^2 - x - 12 = (x - 4)(x + 3)$. For $x \\neq -3$, cancel $(x + 3)$:\n$$\\frac{x^2 - x - 12}{x + 3} = \\frac{(x - 4)(x + 3)}{x + 3} = x - 4$$',
+          },
+          {
+            label: 'Evaluate the Simplified Limit',
+            content:
+              'Now substitute $x = -3$ directly:\n$$\\lim_{x \\to -3} (x - 4) = -3 - 4 = -7$$',
+          },
+        ],
+        takeaway:
+          'A $0/0$ rational limit signals a removable hole; factoring out $(x - c)$ reveals the exact height of the hole.',
       },
       {
         id: 'q-m1-2',
@@ -165,6 +184,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 3,
         explanation:
           'As $x \\to 2^+$, $\\frac{|x-2|}{x-2} = +1$. As $x \\to 2^-$, $\\frac{|x-2|}{x-2} = -1$. Since the one-sided limits disagree, the two-sided limit does not exist.',
+        solutionSteps: [
+          {
+            label: 'Apply the Piecewise Definition of Absolute Value',
+            content:
+              'By definition, $|x - 2| = x - 2$ when $x > 2$ and $|x - 2| = -(x - 2)$ when $x < 2$. Because the formula switches at $x = 2$, evaluate the right-hand and left-hand limits separately.',
+          },
+          {
+            label: 'Compute Both One-Sided Limits',
+            content:
+              'From the right ($x > 2$):\n$$\\lim_{x \\to 2^+} \\frac{|x - 2|}{x - 2} = \\lim_{x \\to 2^+} \\frac{x - 2}{x - 2} = 1$$\nFrom the left ($x < 2$):\n$$\\lim_{x \\to 2^-} \\frac{|x - 2|}{x - 2} = \\lim_{x \\to 2^-} \\frac{-(x - 2)}{x - 2} = -1$$',
+          },
+          {
+            label: 'Compare One-Sided Limits',
+            content:
+              'Since $\\lim_{x \\to 2^-} \\frac{|x - 2|}{x - 2} = -1 \\neq 1 = \\lim_{x \\to 2^+} \\frac{|x - 2|}{x - 2}$, the function has a jump discontinuity at $x = 2$, so the two-sided limit **Does Not Exist (DNE)**.',
+          },
+        ],
+        takeaway:
+          'Anytime $\\frac{|x - c|}{x - c}$ is evaluated at $x = c$, it jumps from $-1$ on the left to $+1$ on the right, so the two-sided limit is always DNE.',
       },
       {
         id: 'q-m1-3',
@@ -176,6 +214,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           'As $x \\to -\\infty$, $x < 0$ so $\\sqrt{x^2} = |x| = -x$. Dividing numerator and denominator by $x$ yields $\\frac{-\\sqrt{1 + 4/x}}{4 + 1/x} \\to -\\frac{1}{4}$.',
+        solutionSteps: [
+          {
+            label: 'Factor Out the Dominant Power for x < 0',
+            content:
+              'Because $x \\to -\\infty$, $x$ is negative, so $\\sqrt{x^2} = |x| = -x$. Factor $x^2$ inside the square root and $x$ from the denominator:\n$$\\frac{\\sqrt{x^2(1 + 4/x)}}{x(4 + 1/x)} = \\frac{|x|\\sqrt{1 + 4/x}}{x(4 + 1/x)} = \\frac{-x\\sqrt{1 + 4/x}}{x(4 + 1/x)}$$',
+          },
+          {
+            label: 'Cancel the Common Factor x',
+            content:
+              'For $x \\neq 0$, cancel $x$ in the numerator and denominator:\n$$\\lim_{x \\to -\\infty} \\frac{-\\sqrt{1 + 4/x}}{4 + 1/x}$$',
+          },
+          {
+            label: 'Evaluate as x Approaches Negative Infinity',
+            content:
+              'Since $\\frac{4}{x} \\to 0$ and $\\frac{1}{x} \\to 0$ as $x \\to -\\infty$:\n$$\\frac{-\\sqrt{1 + 0}}{4 + 0} = -\\frac{1}{4}$$',
+          },
+        ],
+        takeaway:
+          'At $x \\to -\\infty$, always use $\\sqrt{x^2} = |x| = -x$; dropping that negative sign is the most common AP trap on radical end-behavior limits.',
       },
       {
         id: 'q-m1-4',
@@ -193,6 +250,25 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'ft/s',
         explanation:
           'The symmetric difference quotient on $[1, 3]$ is $\\frac{s(3) - s(1)}{3 - 1} = \\frac{70 - 10}{2} = \\frac{60}{2} = 30\\text{ ft/s}$.',
+        solutionSteps: [
+          {
+            label: 'Set Up the Symmetric Difference Quotient',
+            content:
+              'To estimate the instantaneous velocity $v(2) = s\'(2)$ from tabular data, compute the average rate of change over the symmetric interval $[1, 3]$ centered at $t = 2$:\n$$v(2) \\approx \\frac{s(3) - s(1)}{3 - 1}$$',
+          },
+          {
+            label: 'Substitute Values from the Table',
+            content:
+              'Reading from the table, $s(1) = 10\\text{ ft}$ and $s(3) = 70\\text{ ft}$:\n$$\\frac{s(3) - s(1)}{3 - 1} = \\frac{70 - 10}{3 - 1}$$',
+          },
+          {
+            label: 'Simplify and Attach Units',
+            content:
+              '$$\\frac{60}{2} = 30\\text{ ft/s}$$',
+          },
+        ],
+        takeaway:
+          'On AP tabular derivative estimates, always write the explicit difference quotient $\\frac{s(b) - s(a)}{b - a}$ with table values before simplifying, and include units.',
       },
       {
         id: 'q-m1-5',
@@ -205,6 +281,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$-\\frac{1}{2\\pi} \\approx -0.159$',
         explanation:
           'Both numerator and denominator approach $0$ as $x \\to \\pi$. By L’Hôpital’s Rule, $\\lim_{x\\to\\pi} \\frac{\\cos x}{2x} = \\frac{-1}{2\\pi} \\approx -0.159$.',
+        solutionSteps: [
+          {
+            label: 'Verify the Indeterminate Form',
+            content:
+              'Evaluate the numerator and denominator limits separately as $x \\to \\pi$:\n$$\\lim_{x \\to \\pi} \\sin x = \\sin \\pi = 0 \\quad \\text{and} \\quad \\lim_{x \\to \\pi} (x^2 - \\pi^2) = \\pi^2 - \\pi^2 = 0$$\nSince both limits are $0$ and both functions are differentiable near $\\pi$, L’Hôpital’s Rule applies.',
+          },
+          {
+            label: "Apply L'Hôpital's Rule",
+            content:
+              'Differentiate numerator and denominator separately with respect to $x$ (noting that $\\pi^2$ is a constant, so its derivative is $0$):\n$$\\lim_{x \\to \\pi} \\frac{\\sin x}{x^2 - \\pi^2} \\stackrel{\\text{L\'H}}{=} \\lim_{x \\to \\pi} \\frac{\\cos x}{2x}$$',
+          },
+          {
+            label: 'Evaluate by Direct Substitution',
+            content:
+              'Substitute $x = \\pi$ and use $\\cos \\pi = -1$:\n$$\\frac{\\cos \\pi}{2\\pi} = -\\frac{1}{2\\pi} \\approx -0.159$$',
+          },
+        ],
+        takeaway:
+          'Remember $\\pi^2$ is a constant (derivative $0$), and L’Hôpital differentiates top and bottom separately—never apply the Quotient Rule.',
       },
     ],
   },
@@ -357,6 +452,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           'At $x=1$, both branches equal $1$ ($2-1=1$ and $1-2+2=1$), so $f$ is continuous. However, $f\'_-(1) = -1$ while $f\'_+(1) = 2(1)-2 = 0$, creating a corner (not differentiable).',
+        solutionSteps: [
+          {
+            label: 'Check Continuity at x = 1',
+            content:
+              'Compute both one-sided limits and the function value at $x = 1$:\n$$\\lim_{x \\to 1^-} (2 - x) = 1, \\qquad \\lim_{x \\to 1^+} (x^2 - 2x + 2) = 1 - 2 + 2 = 1, \\qquad f(1) = 2 - 1 = 1$$\nBecause both one-sided limits equal $f(1) = 1$, $f$ is **continuous** at $x = 1$.',
+          },
+          {
+            label: 'Compute One-Sided Derivatives',
+            content:
+              'Differentiate each branch on its open interval: $f\'(x) = -1$ for $x < 1$, and $f\'(x) = 2x - 2$ for $x > 1$. Evaluate as $x \\to 1$:\n$$f\'_-(1) = \\lim_{x \\to 1^-} (-1) = -1, \\qquad f\'_+(1) = \\lim_{x \\to 1^+} (2x - 2) = 2(1) - 2 = 0$$',
+          },
+          {
+            label: 'Conclude Differentiability',
+            content:
+              'Since $f\'_-(1) = -1 \\neq 0 = f\'_+(1)$, the graph forms a sharp corner at $(1, 1)$. Thus $f$ is **continuous at $x = 1$, but NOT differentiable at $x = 1$**.',
+          },
+        ],
+        takeaway:
+          'For piecewise functions at a junction, always test continuity first and matching one-sided derivatives second; continuity does not guarantee differentiability.',
       },
       {
         id: 'q-m2-2',
@@ -377,6 +491,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$30$',
         explanation:
           'By the Chain Rule, $h\'(1) = f\'(g(1))\\cdot g\'(1) = f\'(2)\\cdot 6 = 5 \\cdot 6 = 30$.',
+        solutionSteps: [
+          {
+            label: 'Write the Chain Rule Formula',
+            content:
+              'For the composite function $h(x) = f(g(x))$, differentiate the outer function at the inner function and multiply by the derivative of the inner function:\n$$h\'(x) = f\'(g(x)) \\cdot g\'(x) \\implies h\'(1) = f\'(g(1)) \\cdot g\'(1)$$',
+          },
+          {
+            label: 'Look Up Inner Values at x = 1',
+            content:
+              'From the row $x = 1$ of the table, $g(1) = 2$ and $g\'(1) = 6$. Substitute both values:\n$$h\'(1) = f\'(2) \\cdot 6$$',
+          },
+          {
+            label: "Look Up f'(2) and Multiply",
+            content:
+              'From the row $x = 2$ of the table, $f\'(2) = 5$:\n$$h\'(1) = 5 \\cdot 6 = 30$$',
+          },
+        ],
+        takeaway:
+          'Never multiply $f\'(1) \\cdot g\'(1)$ by mistake—always evaluate $g(1)$ first, then jump to that row of the table for $f\'$.',
       },
       {
         id: 'q-m2-3',
@@ -393,6 +526,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           'Using $(\\arcsin u)\' = \\frac{u\'}{\\sqrt{1-u^2}}$ with $u = e^x$ gives $\\frac{e^x}{\\sqrt{1 - (e^x)^2}} = \\frac{e^x}{\\sqrt{1-e^{2x}}}$.',
+        solutionSteps: [
+          {
+            label: 'Identify the Inverse Sine Chain Rule Formula',
+            content:
+              'The derivative of $\\arcsin(u)$ with respect to $x$ is:\n$$\\frac{d}{dx}[\\arcsin(u)] = \\frac{u\'}{\\sqrt{1 - u^2}}$$\nHere, the inner function is $u = e^x$.',
+          },
+          {
+            label: 'Differentiate u and Substitute',
+            content:
+              'Since $u = e^x$, its derivative is $u\' = e^x$. Substituting $u$ and $u\'$ gives:\n$$\\frac{dy}{dx} = \\frac{e^x}{\\sqrt{1 - (e^x)^2}}$$',
+          },
+          {
+            label: 'Simplify the Exponent',
+            content:
+              'Apply the power-of-a-power rule $(e^x)^2 = e^{2x}$:\n$$\\frac{dy}{dx} = \\frac{e^x}{\\sqrt{1 - e^{2x}}}$$',
+          },
+        ],
+        takeaway:
+          'Keep $(e^x)^2 = e^{2x}$ sharp (not $e^x$ or $e^{x^2}$), and distinguish $(\\arcsin u)\'$ (square root with minus) from $(\\arctan u)\'$ ($1 + u^2$, no root).',
       },
       {
         id: 'q-m2-4',
@@ -404,6 +556,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           'Differentiate implicitly: $-4\\sin x\\sin y + 4\\cos x\\cos y\\frac{dy}{dx} = 0 \\implies \\frac{dy}{dx} = \\frac{\\sin x\\sin y}{\\cos x\\cos y} = \\tan x \\tan y$.',
+        solutionSteps: [
+          {
+            label: 'Differentiate Implicitly Using the Product Rule',
+            content:
+              'Differentiate both sides with respect to $x$, treating $4\\cos x$ and $\\sin y$ as a product and attaching $\\frac{dy}{dx}$ when differentiating $\\sin y$:\n$$4(-\\sin x)(\\sin y) + 4(\\cos x)\\left(\\cos y \\frac{dy}{dx}\\right) = \\frac{d}{dx}[1] = 0$$',
+          },
+          {
+            label: 'Isolate dy/dx',
+            content:
+              'Add $4\\sin x \\sin y$ to both sides and divide by $4\\cos x \\cos y$:\n$$4\\cos x \\cos y \\frac{dy}{dx} = 4\\sin x \\sin y \\implies \\frac{dy}{dx} = \\frac{4\\sin x \\sin y}{4\\cos x \\cos y}$$',
+          },
+          {
+            label: 'Simplify Using Tangent Identities',
+            content:
+              'Cancel the factor of $4$ and group each variable\'s trig ratio:\n$$\\frac{dy}{dx} = \\left(\\frac{\\sin x}{\\cos x}\\right)\\left(\\frac{\\sin y}{\\cos y}\\right) = \\tan x \\tan y$$',
+          },
+        ],
+        takeaway:
+          'Don\'t forget $\\frac{d}{dx}[1] = 0$ on the right-hand side, and always use the Product Rule whenever an $x$-expression multiplies a $y$-expression.',
       },
       {
         id: 'q-m2-5',
@@ -417,6 +588,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$-\\frac{3}{100} = -0.03$',
         explanation:
           'By Quotient Rule, $y\' = \\frac{\\frac{1}{2\\sqrt{x}}(x+1) - \\sqrt{x}}{(x+1)^2}$. At $x=4$, $y\'(4) = \\frac{\\frac{1}{4}(5) - 2}{25} = \\frac{-3/4}{25} = -\\frac{3}{100} = -0.03$.',
+        solutionSteps: [
+          {
+            label: 'Apply the Quotient Rule',
+            content:
+              'With $u = \\sqrt{x} = x^{1/2}$ ($u\' = \\frac{1}{2\\sqrt{x}}$) and $v = x + 1$ ($v\' = 1$), the Quotient Rule $\\frac{u\'v - uv\'}{v^2}$ gives:\n$$y\' = \\frac{\\frac{1}{2\\sqrt{x}}(x + 1) - \\sqrt{x}(1)}{(x + 1)^2}$$',
+          },
+          {
+            label: 'Substitute x = 4',
+            content:
+              'Since $\\sqrt{4} = 2$, plug $x = 4$ directly into the derivative:\n$$y\'(4) = \\frac{\\frac{1}{2(2)}(4 + 1) - 2}{(4 + 1)^2} = \\frac{\\frac{5}{4} - 2}{5^2}$$',
+          },
+          {
+            label: 'Simplify to Exact and Decimal Form',
+            content:
+              'Rewrite $2 = \\frac{8}{4}$ in the numerator:\n$$y\'(4) = \\frac{\\frac{5}{4} - \\frac{8}{4}}{25} = \\frac{-3/4}{25} = -\\frac{3}{100} = -0.03$$',
+          },
+        ],
+        takeaway:
+          'When you only need a numeric slope at a point, substitute $x = 4$ immediately after differentiating—avoiding unnecessary algebraic simplification saves time and prevents errors.',
       },
     ],
   },
@@ -527,6 +717,25 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'feet',
         explanation:
           'Max height occurs when $v(t) = 80 - 32t = 0 \\implies t = 2.5\\text{ s}$. Plugging back into $s(t)$: $s(2.5) = 80(2.5) - 16(6.25) = 200 - 100 = 100\\text{ ft}$.',
+        solutionSteps: [
+          {
+            label: 'Differentiate Position to Find Velocity',
+            content:
+              'The instantaneous velocity is the derivative of height $s(t)$:\n$$v(t) = s\'(t) = 80 - 32t$$',
+          },
+          {
+            label: 'Solve v(t) = 0 for Peak Time',
+            content:
+              'The ball reaches maximum height when its upward velocity drops to $0$:\n$$80 - 32t = 0 \\implies 32t = 80 \\implies t = \\frac{80}{32} = 2.5\\text{ s}$$\nSince $a(t) = -32 < 0$, $s(t)$ is concave down and $t = 2.5\\text{ s}$ gives the global maximum.',
+          },
+          {
+            label: 'Evaluate Height at t = 2.5 s',
+            content:
+              'Substitute $t = 2.5$ back into the height function $s(t)$:\n$$s(2.5) = 80(2.5) - 16(2.5)^2 = 200 - 16(6.25) = 200 - 100 = 100\\text{ ft}$$',
+          },
+        ],
+        takeaway:
+          'Solving $v(t) = 0$ gives the *time* of maximum height; always substitute that time back into $s(t)$ to get the maximum height itself.',
       },
       {
         id: 'q-m3-2',
@@ -544,6 +753,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           '$v(t) = 3(t-2)(t-6)$ and $a(t) = 6(t-4)$. Both are negative on $(2, 4)$ and both are positive on $(6, \\infty)$, so the particle speeds up on $(2, 4) \\cup (6, \\infty)$.',
+        solutionSteps: [
+          {
+            label: 'Compute and Factor v(t) and a(t)',
+            content:
+              'Differentiate $s(t)$ twice and factor completely:\n$$v(t) = s\'(t) = 3t^2 - 24t + 36 = 3(t - 2)(t - 6)$$\n$$a(t) = v\'(t) = 6t - 24 = 6(t - 4)$$',
+          },
+          {
+            label: 'Build a Combined Sign Chart on [0, ∞)',
+            content:
+              'Partition $[0, \\infty)$ at the zeros $t = 2, 4, 6$ and test signs:\n• On $(0, 2)$: $v > 0$, $a < 0$ (opposite signs)\n• On $(2, 4)$: $v < 0$, $a < 0$ (same sign)\n• On $(4, 6)$: $v < 0$, $a > 0$ (opposite signs)\n• On $(6, \\infty)$: $v > 0$, $a > 0$ (same sign)',
+          },
+          {
+            label: 'Select Same-Sign Intervals',
+            content:
+              'A particle speeds up wherever $v(t)$ and $a(t)$ have the **same sign** (both negative or both positive), which occurs on $(2, 4) \\cup (6, \\infty)$.',
+          },
+        ],
+        takeaway:
+          'Speeding up requires $v(t)$ and $a(t)$ to share the same sign—including when both are negative (accelerating in the negative direction).',
       },
       {
         id: 'q-m3-3',
@@ -558,6 +786,25 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'ft/s (e.g. 10/3)',
         explanation:
           'By similar triangles, $\\frac{s}{6} = \\frac{x+s}{15} \\implies 15s = 6x + 6s \\implies s = \\frac{2}{3}x$. Differentiating: $\\frac{ds}{dt} = \\frac{2}{3}\\frac{dx}{dt} = \\frac{2}{3}(5) = \\frac{10}{3}\\text{ ft/s}$.',
+        solutionSteps: [
+          {
+            label: 'Relate Distances with Similar Triangles',
+            content:
+              'Let $x$ be the person\'s distance from the pole ($\\frac{dx}{dt} = 5\\text{ ft/s}$) and $s$ be the shadow length. The large right triangle (height $15$, base $x + s$) is similar to the small right triangle (height $6$, base $s$):\n$$\\frac{s}{6} = \\frac{x + s}{15}$$',
+          },
+          {
+            label: 'Solve for s in Terms of x',
+            content:
+              'Cross-multiply and isolate $s$ before differentiating:\n$$15s = 6(x + s) = 6x + 6s \\implies 9s = 6x \\implies s = \\frac{2}{3}x$$',
+          },
+          {
+            label: 'Differentiate w.r.t. t and Substitute',
+            content:
+              'Differentiate both sides with respect to time $t$ and plug in $\\frac{dx}{dt} = 5$:\n$$\\frac{ds}{dt} = \\frac{2}{3}\\frac{dx}{dt} = \\frac{2}{3}(5) = \\frac{10}{3} \\approx 3.333\\text{ ft/s}$$\nNote that the rate is constant and independent of $x = 40\\text{ ft}$.',
+          },
+        ],
+        takeaway:
+          'Watch carefully whether a lamppost prompt asks for the rate of the **shadow length** ($\\frac{ds}{dt} = \\frac{10}{3}$) or the **tip of the shadow** ($\\frac{d(x + s)}{dt} = \\frac{25}{3}$).',
       },
       {
         id: 'q-m3-4',
@@ -572,6 +819,25 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'e.g. -1/(20*pi)',
         explanation:
           '$\\frac{dS}{dt} = 2\\pi D \\frac{dD}{dt}$. Substitute $\\frac{dS}{dt} = -1$ and $D = 10$: $-1 = 20\\pi \\frac{dD}{dt} \\implies \\frac{dD}{dt} = -\\frac{1}{20\\pi}\\text{ cm/min}$.',
+        solutionSteps: [
+          {
+            label: 'List Known Quantities with Signs',
+            content:
+              'The surface area formula in terms of diameter is $S = \\pi D^2$. Because surface area *decreases* at $1\\text{ cm}^2/\\text{min}$, we write $\\frac{dS}{dt} = -1\\text{ cm}^2/\\text{min}$. We seek $\\frac{dD}{dt}$ at the instant $D = 10\\text{ cm}$.',
+          },
+          {
+            label: 'Differentiate Implicitly w.r.t. Time t',
+            content:
+              'Differentiate $S = \\pi D^2$ using the Chain Rule:\n$$\\frac{dS}{dt} = 2\\pi D \\frac{dD}{dt}$$',
+          },
+          {
+            label: 'Substitute Snapshot Values and Solve',
+            content:
+              'Plug in $\\frac{dS}{dt} = -1$ and $D = 10$:\n$$-1 = 2\\pi(10)\\frac{dD}{dt} = 20\\pi \\frac{dD}{dt} \\implies \\frac{dD}{dt} = -\\frac{1}{20\\pi} \\approx -0.0159\\text{ cm/min}$$',
+          },
+        ],
+        takeaway:
+          'Always convert "decreases at $1$" into a negative rate ($\\frac{dS}{dt} = -1$), and verify that your final diameter rate is negative as the snowball shrinks.',
       },
       {
         id: 'q-m3-5',
@@ -586,6 +852,30 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'km/h (round to 2+ decimals)',
         explanation:
           'At $t=4$: $x=10$, $x\'=-35$, $y=100$, $y\'=25$, $D=\\sqrt{10100}$. Thus $D\' = \\frac{10(-35)+100(25)}{\\sqrt{10100}} = \\frac{2150}{\\sqrt{10100}} \\approx 21.39\\text{ km/h}$.',
+        solutionSteps: [
+          {
+            label: 'Model Positions and Relate with Pythagorean Theorem',
+            content:
+              'Place the origin at Ship B\'s noon position. At $t$ hours after noon, Ship A\'s horizontal distance west of the origin is $x(t) = 150 - 35t$ (so $\\frac{dx}{dt} = -35\\text{ km/h}$) and Ship B\'s distance north is $y(t) = 25t$ (so $\\frac{dy}{dt} = 25\\text{ km/h}$). Their distance $D$ satisfies:\n$$D^2 = x^2 + y^2$$',
+          },
+          {
+            label: 'Differentiate Implicitly w.r.t. t',
+            content:
+              '$$2D\\frac{dD}{dt} = 2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} \\implies \\frac{dD}{dt} = \\frac{x\\frac{dx}{dt} + y\\frac{dy}{dt}}{D}$$',
+          },
+          {
+            label: 'Find Snapshot Values at t = 4 (4:00 PM)',
+            content:
+              'At $t = 4$: $x = 150 - 35(4) = 10\\text{ km}$, $y = 25(4) = 100\\text{ km}$, and:\n$$D = \\sqrt{10^2 + 100^2} = \\sqrt{100 + 10{,}000} = \\sqrt{10{,}100}\\text{ km}$$',
+          },
+          {
+            label: 'Substitute and Evaluate',
+            content:
+              '$$\\frac{dD}{dt} = \\frac{10(-35) + 100(25)}{\\sqrt{10{,}100}} = \\frac{-350 + 2500}{\\sqrt{10{,}100}} = \\frac{2150}{\\sqrt{10{,}100}} \\approx 21.39\\text{ km/h}$$',
+          },
+        ],
+        takeaway:
+          'Check the sign of every leg\'s rate: at 4:00 PM Ship A is still $10\\text{ km}$ west of the origin while moving east, so $x$ is shrinking ($\\frac{dx}{dt} = -35$).',
       },
     ],
   },
@@ -709,6 +999,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$19$',
         explanation:
           'Candidates are $x = 0, 1, 3$ ($x = -1$ is outside $[0,3]$). Evaluating gives $f(0)=1$, $f(1)=-1$, and $f(3)=19$. The absolute max is $19$.',
+        solutionSteps: [
+          {
+            label: 'Find All Critical Numbers',
+            content:
+              'Differentiate $f(x)$ and solve $f\'(x) = 0$:\n$$f\'(x) = 3x^2 - 3 = 3(x - 1)(x + 1) = 0 \\implies x = -1, \\; x = 1$$',
+          },
+          {
+            label: 'Filter Candidates Inside [0, 3]',
+            content:
+              'Discard $x = -1$ because $-1 \\notin [0, 3]$. By the Closed Interval Method (Candidates Test), the candidates to evaluate are $x = 0$, $x = 1$, and $x = 3$.',
+          },
+          {
+            label: 'Evaluate f(x) at All Candidates',
+            content:
+              '• $f(0) = 0^3 - 3(0) + 1 = 1$\n• $f(1) = 1^3 - 3(1) + 1 = -1$\n• $f(3) = 3^3 - 3(3) + 1 = 27 - 9 + 1 = 19$\nComparing outputs, the **absolute maximum value** is $19$ (attained at $x = 3$).',
+          },
+        ],
+        takeaway:
+          'Always check both endpoints on a closed interval and distinguish the maximum *value* ($y = 19$) from the *location* ($x = 3$).',
       },
       {
         id: 'q-m4-2',
@@ -722,6 +1031,30 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$\\frac{2\\sqrt{3}}{3} \\approx 1.155$',
         explanation:
           'Average rate of change is $\\frac{9-(-1)}{2} = 5$. Setting $3c^2 + 1 = 5$ gives $c = \\frac{2\\sqrt{3}}{3} \\approx 1.155$.',
+        solutionSteps: [
+          {
+            label: 'Verify MVT Hypotheses',
+            content:
+              'Because $f(x) = x^3 + x - 1$ is a polynomial, it is continuous on $[0, 2]$ and differentiable on $(0, 2)$. Thus MVT guarantees at least one $c \\in (0, 2)$ such that $f\'(c) = \\frac{f(2) - f(0)}{2 - 0}$.',
+          },
+          {
+            label: 'Compute the Secant Slope (Average Rate of Change)',
+            content:
+              'Evaluate at both endpoints: $f(0) = -1$ and $f(2) = 2^3 + 2 - 1 = 9$.\n$$\\frac{f(2) - f(0)}{2 - 0} = \\frac{9 - (-1)}{2} = \\frac{10}{2} = 5$$',
+          },
+          {
+            label: "Solve f'(c) = 5",
+            content:
+              'Since $f\'(x) = 3x^2 + 1$, set $f\'(c) = 5$:\n$$3c^2 + 1 = 5 \\implies 3c^2 = 4 \\implies c^2 = \\frac{4}{3} \\implies c = \\pm \\frac{2\\sqrt{3}}{3}$$',
+          },
+          {
+            label: 'Select the Root Inside (0, 2)',
+            content:
+              'Discard $c = -\\frac{2\\sqrt{3}}{3} < 0$. The unique value inside $(0, 2)$ is $c = \\frac{2\\sqrt{3}}{3} \\approx 1.155$.',
+          },
+        ],
+        takeaway:
+          'Always filter your algebraic solutions against the open interval $(a, b)$—MVT requires $c$ to lie strictly between $a$ and $b$.',
       },
       {
         id: 'q-m4-3',
@@ -738,6 +1071,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           '$f\'$ above the $x$-axis means $f\'(x) > 0$, so $f$ is **increasing**. $f\'$ decreasing means $f\'\'(x) < 0$, so $f$ is **concave down**.',
+        solutionSteps: [
+          {
+            label: "Translate 'Above the x-Axis' Into the Sign of f'",
+            content:
+              'Because the graph of $f\'(x)$ lies above the $x$-axis on $(1, 4)$, we have $f\'(x) > 0$. By the Increasing/Decreasing Test, $f(x)$ is **increasing** on $(1, 4)$.',
+          },
+          {
+            label: "Translate 'f' Is Decreasing' Into the Sign of f''",
+            content:
+              'Because $f\'(x)$ is decreasing on $(1, 4)$, its rate of change is negative: $f\'\'(x) = \\frac{d}{dx}[f\'(x)] < 0$. By the Concavity Test, $f(x)$ is **concave down** on $(1, 4)$.',
+          },
+          {
+            label: 'Combine Both Properties of f',
+            content:
+              'Together, $f\' > 0$ and $f\'\' < 0$ mean $f$ is **increasing and concave down** on $(1, 4)$.',
+          },
+        ],
+        takeaway:
+          'When reading a graph of $f\'$: height (sign of $f\'$) tells whether $f$ increases or decreases, while slope of $f\'$ (sign of $f\'\'$) tells the concavity of $f$.',
       },
       {
         id: 'q-m4-4',
@@ -754,6 +1106,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 2,
         explanation:
           '$f(x) = |x|$ is continuous on $[-1, 1]$, but it has a sharp corner at $x = 0 \\in (-1, 1)$, so it is NOT differentiable on $(-1, 1)$.',
+        solutionSteps: [
+          {
+            label: 'State Both MVT Hypotheses on [-1, 1]',
+            content:
+              'The Mean Value Theorem requires $f$ to be (1) **continuous** on the closed interval $[-1, 1]$ and (2) **differentiable** on the open interval $(-1, 1)$.',
+          },
+          {
+            label: 'Test Each Candidate Function',
+            content:
+              '• $x^3 - 2x$ (polynomial), $\\sin x$, and $e^x$ are continuous and differentiable everywhere on $\\mathbb{R}$, so all three satisfy MVT on $[-1, 1]$.\n• $f(x) = |x|$ is continuous on $[-1, 1]$, but at $x = 0 \\in (-1, 1)$ its left and right derivatives disagree: $f\'_-(0) = -1 \\neq 1 = f\'_+(0)$.',
+          },
+          {
+            label: 'Conclude Which Function Fails',
+            content:
+              'Because $f(x) = |x|$ has a corner at $x = 0 \\in (-1, 1)$, it is not differentiable on $(-1, 1)$ and fails the hypotheses of MVT.',
+          },
+        ],
+        takeaway:
+          'Continuity alone is never enough for MVT—always scan the open interval $(a, b)$ for corners, cusps, or vertical tangents.',
       },
       {
         id: 'q-m4-5',
@@ -766,6 +1137,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$-2.8$',
         explanation:
           'An odd function satisfies $f(-x) = -f(x)$ (180° rotational symmetry about the origin), so $f(-2) = -f(2) \\approx -2.8$.',
+        solutionSteps: [
+          {
+            label: 'Recall the Odd-Function Symmetry Identity',
+            content:
+              'A function $f$ is **odd** if and only if its graph is symmetric with respect to the origin ($180^\\circ$ rotation), which algebraically means:\n$$f(-x) = -f(x)$$',
+          },
+          {
+            label: 'Substitute x = 2',
+            content:
+              'Applying the identity at $x = 2$ gives:\n$$f(-2) = -f(2)$$',
+          },
+          {
+            label: 'Evaluate Using the Given Value',
+            content:
+              'Since $f(2) \\approx 2.8$:\n$$f(-2) \\approx -(2.8) = -2.8$$',
+          },
+        ],
+        takeaway:
+          'Odd functions negate the output when you negate the input ($f(-x) = -f(x)$), whereas even functions preserve it ($f(-x) = f(x)$).',
       },
     ],
   },
@@ -865,6 +1255,30 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'cm',
         explanation:
           '$S(x) = x^2 + \\frac{128{,}000}{x} \\implies S\'(x) = 2x - \\frac{128{,}000}{x^2} = 0 \\implies x^3 = 64{,}000 \\implies x = 40\\text{ cm}$.',
+        solutionSteps: [
+          {
+            label: 'Write Objective and Constraint Equations',
+            content:
+              'Let $x$ be the square base side length and $h$ be the height ($x > 0, h > 0$). Because the top is open (one base + four sides), the surface area is $S = x^2 + 4xh$. The volume constraint is:\n$$x^2 h = 32{,}000 \\implies h = \\frac{32{,}000}{x^2}$$',
+          },
+          {
+            label: 'Express S as a Function of x Alone',
+            content:
+              'Substitute $h = \\frac{32{,}000}{x^2}$ into the surface area formula:\n$$S(x) = x^2 + 4x\\left(\\frac{32{,}000}{x^2}\\right) = x^2 + \\frac{128{,}000}{x} = x^2 + 128{,}000x^{-1}$$',
+          },
+          {
+            label: "Differentiate and Solve S'(x) = 0",
+            content:
+              '$$S\'(x) = 2x - \\frac{128{,}000}{x^2} = 0 \\implies 2x^3 = 128{,}000 \\implies x^3 = 64{,}000 \\implies x = 40\\text{ cm}$$',
+          },
+          {
+            label: 'Verify Absolute Minimum',
+            content:
+              'Compute $S\'\'(x) = 2 + \\frac{256{,}000}{x^3}$. Since $S\'\'(x) > 0$ for all $x > 0$, $S$ is strictly concave up on $(0, \\infty)$, confirming $x = 40\\text{ cm}$ yields the global minimum surface area.',
+          },
+        ],
+        takeaway:
+          'Check whether a box is open-top ($S = x^2 + 4xh$) or closed ($S = 2x^2 + 4xh$) before differentiating—one missing base changes the answer completely.',
       },
       {
         id: 'q-m5-2',
@@ -879,6 +1293,30 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'inches (e.g. 2*sqrt(30) or 10.95)',
         explanation:
           '$A(w) = 186 - 3w - \\frac{360}{w} \\implies A\'(w) = -3 + \\frac{360}{w^2} = 0 \\implies w = \\sqrt{120} = 2\\sqrt{30} \\approx 10.95\\text{ in}$.',
+        solutionSteps: [
+          {
+            label: 'Set Up Constraint and Printed Area Objective',
+            content:
+              'Let $w$ and $h$ be the overall poster width and height, so $wh = 180 \\implies h = \\frac{180}{w}$. Subtracting $1 + 1 = 2\\text{ in}$ from the width and $2 + 1 = 3\\text{ in}$ from the height gives the printed area:\n$$A = (w - 2)(h - 3), \\qquad 2 < w < 60$$',
+          },
+          {
+            label: 'Substitute h = 180/w and Expand',
+            content:
+              '$$A(w) = (w - 2)\\left(\\frac{180}{w} - 3\\right) = 180 - 3w - \\frac{360}{w} + 6 = 186 - 3w - 360w^{-1}$$',
+          },
+          {
+            label: "Differentiate and Solve A'(w) = 0",
+            content:
+              '$$A\'(w) = -3 + \\frac{360}{w^2} = 0 \\implies \\frac{360}{w^2} = 3 \\implies w^2 = 120 \\implies w = \\sqrt{120} = 2\\sqrt{30} \\approx 10.95\\text{ in}$$',
+          },
+          {
+            label: 'Verify Absolute Maximum',
+            content:
+              'Because $A\'\'(w) = -\\frac{720}{w^3} < 0$ for all $w \\in (2, 60)$, $A$ is strictly concave down on the feasible domain, confirming $w = 2\\sqrt{30} \\approx 10.95\\text{ in}$ maximizes the printed area.',
+          },
+        ],
+        takeaway:
+          'Be explicit about whether your variables represent the *overall* poster or the *printed* region, and double-check which dimension the question asks for.',
       },
       {
         id: 'q-m5-3',
@@ -891,6 +1329,30 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'sq ft',
         explanation:
           'Let $x$ be the two sides perpendicular to the barn and $y = 200 - 2x$ be the side parallel. $A(x) = x(200 - 2x) = 200x - 2x^2$. $A\'(x) = 200 - 4x = 0 \\implies x = 50$, $y = 100$, so $A = 50 \\times 100 = 5{,}000\\text{ ft}^2$.',
+        solutionSteps: [
+          {
+            label: 'Define Variables and Fencing Constraint',
+            content:
+              'Let $x$ be each of the two sides perpendicular to the barn wall and $y$ be the side parallel to the wall. The $200\\text{ ft}$ fencing constraint is:\n$$2x + y = 200 \\implies y = 200 - 2x \\quad (0 < x < 100)$$',
+          },
+          {
+            label: 'Write Area as a Function of x',
+            content:
+              '$$A(x) = xy = x(200 - 2x) = 200x - 2x^2$$',
+          },
+          {
+            label: 'Find the Critical Point and Verify Maximum',
+            content:
+              '$$A\'(x) = 200 - 4x = 0 \\implies x = 50\\text{ ft}$$\nSince $A\'\'(x) = -4 < 0$ everywhere, $x = 50\\text{ ft}$ produces the absolute maximum area.',
+          },
+          {
+            label: 'Compute the Maximum Area',
+            content:
+              'With $x = 50\\text{ ft}$, the parallel side is $y = 200 - 2(50) = 100\\text{ ft}$, so:\n$$A_{\\max} = 50 \\times 100 = 5{,}000\\text{ ft}^2$$',
+          },
+        ],
+        takeaway:
+          'For a 3-sided rectangle against a wall, the optimal fence always splits its length equally: half on the parallel side ($100\\text{ ft}$) and half on the two perpendicular sides ($50 + 50\\text{ ft}$).',
       },
       {
         id: 'q-m5-4',
@@ -907,6 +1369,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           'When $S\'\'(x) = 2 + \\frac{256{,}000}{x^3} > 0$ on the entire domain $(0, \\infty)$, $S\'$ is strictly negative for $x < 40$ and strictly positive for $x > 40$, guaranteeing a unique global minimum.',
+        solutionSteps: [
+          {
+            label: 'Distinguish Local vs. Global Extrema Tests',
+            content:
+              'Checking $S\'\'(40) > 0$ at a single point only confirms a **local** minimum by the Second Derivative Test. On an open interval $(0, \\infty)$ with no endpoints, proving an **absolute** minimum requires a global argument over the entire domain.',
+          },
+          {
+            label: "Evaluate the Sign of S''(x) Across (0, ∞)",
+            content:
+              'Differentiate twice:\n$$S\'(x) = 2x - \\frac{128{,}000}{x^2}, \\qquad S\'\'(x) = 2 + \\frac{256{,}000}{x^3}$$\nFor every $x > 0$, both terms are positive, so $S\'\'(x) > 0$ for **all** $x \\in (0, \\infty)$.',
+          },
+          {
+            label: 'Connect Global Concavity to the Global Minimum',
+            content:
+              'Because $S\'\'(x) > 0$ everywhere on $(0, \\infty)$, $S\'(x)$ is strictly increasing; therefore $S\'(x) < 0$ for all $x < 40$ and $S\'(x) > 0$ for all $x > 40$. Thus $x = 40$ is guaranteed to be the **absolute minimum**.',
+          },
+        ],
+        takeaway:
+          'On AP optimization FRQs over an open interval, justify an absolute extremum using the sign of $Q\'$ or $Q\'\'$ over the *entire* domain—never at a single point alone.',
       },
     ],
   },
@@ -1032,6 +1513,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$-9$',
         explanation:
           '$\\int_0^4 f = \\int_0^1 f + \\int_1^3 f + \\int_3^4 f \\implies -6 = 2 + \\int_1^3 f + 1 \\implies \\int_1^3 f = -9$.',
+        solutionSteps: [
+          {
+            label: 'Apply Interval Additivity on [0, 4]',
+            content:
+              'Split the full interval $[0, 4]$ into three adjacent pieces $[0, 1]$, $[1, 3]$, and $[3, 4]$:\n$$\\int_0^4 f(t)\\,dt = \\int_0^1 f(t)\\,dt + \\int_1^3 f(t)\\,dt + \\int_3^4 f(t)\\,dt$$',
+          },
+          {
+            label: 'Substitute the Given Values',
+            content:
+              'Plug in $\\int_0^4 f = -6$, $\\int_0^1 f = 2$, and $\\int_3^4 f = 1$:\n$$-6 = 2 + \\int_1^3 f(t)\\,dt + 1$$',
+          },
+          {
+            label: 'Solve for the Missing Integral',
+            content:
+              'Combine constants and isolate the unknown integral:\n$$-6 = 3 + \\int_1^3 f(t)\\,dt \\implies \\int_1^3 f(t)\\,dt = -6 - 3 = -9$$',
+          },
+        ],
+        takeaway:
+          'Plot the integration limits $0, 1, 3, 4$ on a quick number line so you can see immediately which subintervals add up to the full span.',
       },
       {
         id: 'q-m6-2',
@@ -1045,6 +1545,25 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$4.5 - 2\\pi \\approx -1.783$',
         explanation:
           'Triangle $+4$, lower semicircle $-\\frac{1}{2}\\pi(2^2) = -2\\pi$, triangle $+0.5$. Total $= 4.5 - 2\\pi \\approx -1.783$.',
+        solutionSteps: [
+          {
+            label: 'Split the Integral by Geometric Region',
+            content:
+              'Break $[0, 7]$ at the $x$-intercepts $x = 2$ and $x = 6$:\n$$\\int_0^7 g(x)\\,dx = \\int_0^2 g(x)\\,dx + \\int_2^6 g(x)\\,dx + \\int_6^7 g(x)\\,dx$$',
+          },
+          {
+            label: 'Compute Each Signed Area',
+            content:
+              '• On $[0, 2]$ (triangle *above* $x$-axis, base $2$, height $4$): $+\\frac{1}{2}(2)(4) = +4$.\n• On $[2, 6]$ (semicircle *below* $x$-axis, radius $r = 2$): $-\\frac{1}{2}\\pi(2^2) = -2\\pi$.\n• On $[6, 7]$ (triangle *above* $x$-axis, base $1$, height $1$): $+\\frac{1}{2}(1)(1) = +0.5$.',
+          },
+          {
+            label: 'Sum the Signed Areas',
+            content:
+              '$$\\int_0^7 g(x)\\,dx = 4 - 2\\pi + 0.5 = 4.5 - 2\\pi \\approx -1.783$$',
+          },
+        ],
+        takeaway:
+          'Definite integrals give *signed* net area—always attach a minus sign to any region below the $x$-axis when integrating from left to right.',
       },
       {
         id: 'q-m6-3',
@@ -1063,6 +1582,25 @@ export const MODULES: ModuleMeta[] = [
         unitHint: 'feet',
         explanation:
           '$R_6 = 0.5(6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2) = 0.5(89.6) = 44.8\\text{ ft}$.',
+        solutionSteps: [
+          {
+            label: 'Find the Uniform Subinterval Width Δt',
+            content:
+              'Dividing $[0, 3]$ into $n = 6$ equal subintervals gives:\n$$\\Delta t = \\frac{3 - 0}{6} = 0.5\\text{ s}$$\nBecause $v(t)$ is increasing, the right endpoint of each subinterval yields the upper sum $R_6$.',
+          },
+          {
+            label: 'Select the 6 Right-Endpoint Velocities',
+            content:
+              'Use $v(0.5), v(1.0), v(1.5), v(2.0), v(2.5), v(3.0)$ (omitting $v(0) = 0$):\n$$R_6 = 0.5\\bigl(6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2\\bigr)$$',
+          },
+          {
+            label: 'Sum and Multiply by Δt',
+            content:
+              'Add the six velocities: $6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2 = 89.6\\text{ ft/s}$. Then multiply by $\\Delta t = 0.5\\text{ s}$:\n$$R_6 = 0.5(89.6) = 44.8\\text{ ft}$$',
+          },
+        ],
+        takeaway:
+          'With $n = 6$ subintervals on $7$ data points, a Right sum drops the first value and a Left sum drops the last value—never include all $7$ values.',
       },
       {
         id: 'q-m6-4',
@@ -1074,6 +1612,24 @@ export const MODULES: ModuleMeta[] = [
         numericDisplay: '$5$',
         explanation:
           '$f_{\\text{avg}} = \\frac{1}{6 - 2}\\int_2^6 f(x)\\,dx = \\frac{1}{4}(20) = 5$.',
+        solutionSteps: [
+          {
+            label: 'Recall the Average Value Formula',
+            content:
+              'The average value of a function $f$ over $[a, b]$ is:\n$$f_{\\text{avg}} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$$',
+          },
+          {
+            label: 'Substitute the Interval Endpoints and Integral',
+            content:
+              'Here $a = 2$, $b = 6$, and $\\int_2^6 f(x)\\,dx = 20$:\n$$f_{\\text{avg}} = \\frac{1}{6 - 2}(20) = \\frac{20}{4}$$',
+          },
+          {
+            label: 'Simplify',
+            content: '$$f_{\\text{avg}} = 5$$',
+          },
+        ],
+        takeaway:
+          'Keep *average value* ($\\frac{1}{b-a}\\int_a^b f(x)\\,dx$) distinct from *average rate of change* ($\\frac{f(b)-f(a)}{b-a}$).',
       },
       {
         id: 'q-m6-5',
@@ -1090,6 +1646,25 @@ export const MODULES: ModuleMeta[] = [
         correctIndex: 1,
         explanation:
           'For a decreasing function, left endpoints are the highest points on each subinterval (Left = overestimate). For a concave-up function, secant segments lie above the curve (Trapezoid = overestimate).',
+        solutionSteps: [
+          {
+            label: 'Determine Left Riemann Sum Error from Monotonicity',
+            content:
+              'Because $f$ is **decreasing** on $[a, b]$, on every subinterval $[x_{i-1}, x_i]$ the left endpoint gives the highest function value: $f(x_{i-1}) \\ge f(x)$. Thus every left rectangle rises above the curve, so the **Left Riemann sum is an overestimate**.',
+          },
+          {
+            label: 'Determine Trapezoidal Sum Error from Concavity',
+            content:
+              'Because $f$ is **concave up** ($f\'\' > 0$) on $[a, b]$, the straight secant line connecting $(x_{i-1}, f(x_{i-1}))$ to $(x_i, f(x_i))$ lies strictly above the graph of $f$. Thus the **Trapezoidal sum is an overestimate**.',
+          },
+          {
+            label: 'Combine Both Results',
+            content:
+              'Both approximations exceed the true integral: **Left Riemann sum is an overestimate, and Trapezoidal sum is an overestimate**.',
+          },
+        ],
+        takeaway:
+          'Left/Right sum error depends ONLY on increasing vs. decreasing; Trapezoidal/Midpoint error depends ONLY on concavity.',
       },
     ],
   },

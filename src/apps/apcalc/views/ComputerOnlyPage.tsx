@@ -18,7 +18,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
-import type { ModuleId, ModuleMeta, PracticeBankProblem, RouteId } from '../types/study';
+import type { ModuleId, ModuleMeta, PracticeBankProblem, RouteId, SolutionStep } from '../types/study';
 import type { ProblemStatus } from '../hooks/usePracticeBankProgress';
 import { ELECTRONIC_DRILLS } from '../data/electronicDrills';
 import { getPracticeBankForModule } from '../data/practiceBank';
@@ -26,6 +26,7 @@ import { ElectronicUnitSection } from '../components/ElectronicUnitSection';
 import { UnitDiagramSwitch } from '../components/UnitDiagramSwitch';
 import { MathBlock, MathText } from '../components/MathText';
 import { parseNumericExpression } from '../components/QuizEngine';
+import { WorkedSolutionPanel } from '../components/WorkedSolutionPanel';
 
 type ComputerModeTab = 'flashcards' | 'visuals' | 'drills' | 'rapid-fire';
 
@@ -35,6 +36,8 @@ interface Flashcard {
   front: string;
   back: string;
   formula?: string;
+  steps?: SolutionStep[];
+  finalAnswer?: string;
 }
 
 function buildFlashcardsForModule(mod: ModuleMeta): Flashcard[] {
@@ -61,7 +64,9 @@ function buildFlashcardsForModule(mod: ModuleMeta): Flashcard[] {
       id: `${mod.id}-fc-ex-${idx}`,
       tag: ex.packetRef ? `Worked Example • ${ex.packetRef}` : 'Worked Example',
       front: `${ex.title}\n\n${ex.prompt}`,
-      back: `**Key Strategy:** ${ex.hint}\n\n**Final Answer:** ${ex.finalAnswer}`,
+      back: `**Strategy Hint:** ${ex.hint}`,
+      steps: ex.steps,
+      finalAnswer: ex.finalAnswer,
     });
   });
   return cards;
@@ -107,6 +112,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
   const [rapidSubmitted, setRapidSubmitted] = useState(false);
   const [rapidOk, setRapidOk] = useState(false);
   const [rapidHint, setRapidHint] = useState(false);
+  const [rapidShowSol, setRapidShowSol] = useState(false);
   const [rapidOrder, setRapidOrder] = useState<string[] | null>(null);
 
   const activeModule = modules.find((m) => m.id === selectedUnit) ?? modules[0];
@@ -135,6 +141,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
     setRapidNumInput('');
     setRapidSubmitted(false);
     setRapidHint(false);
+    setRapidShowSol(false);
   }, [selectedUnit, includeNumeric]);
 
   // Reset per-question state when rapid problem changes
@@ -144,6 +151,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
     setRapidSubmitted(false);
     setRapidOk(false);
     setRapidHint(false);
+    setRapidShowSol(false);
   }, [currentRapid?.id]);
 
   // Keyboard shortcuts for zero-mouse / fast computer-only studying
@@ -173,12 +181,15 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
             setRapidPicked(choiceIdx);
             const ok = choiceIdx === currentRapid.correctIndex;
             setRapidSubmitted(true);
+            setRapidShowSol(true);
             setRapidOk(ok);
             onRecordBankAnswer(currentRapid.id, ok);
           }
         }
         if (key === 'h') {
           setRapidHint((h) => !h);
+        } else if (key === 's') {
+          setRapidShowSol((s) => !s);
         } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && rapidSubmitted)) {
           e.preventDefault();
           setRapidIdx((i) => (i + 1) % Math.max(1, rapidPool.length));
@@ -219,6 +230,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
       currentRapid.numericAnswer !== undefined &&
       Math.abs(parsed - currentRapid.numericAnswer) <= tol;
     setRapidSubmitted(true);
+    setRapidShowSol(true);
     setRapidOk(ok);
     onRecordBankAnswer(currentRapid.id, ok);
   };
@@ -405,7 +417,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="hidden items-center gap-1 font-mono text-[10px] text-slate-400 sm:inline-flex">
                 <Keyboard className="h-3 w-3" />
-                Keys: A–D / 1–4 pick • H hint • → next
+                Keys: A–D / 1–4 pick • H hint • S solution • → next
               </span>
               <button
                 type="button"
@@ -470,7 +482,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
               </div>
             )}
 
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setRapidHint((h) => !h)}
@@ -479,12 +491,20 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
                 <Lightbulb className="h-3.5 w-3.5" />
                 {rapidHint ? 'Hide Hint' : 'Hint (H)'}
               </button>
-              {rapidHint && (
-                <div className="mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] px-3.5 py-2.5 text-xs text-amber-950 dark:text-amber-100">
-                  <MathText text={currentRapid.hint} />
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={() => setRapidShowSol((s) => !s)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-blue-500/25 bg-blue-500/[0.07] px-3 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-500/[0.13] dark:text-blue-300"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                {rapidShowSol ? 'Hide Worked Solution' : 'Full Worked Solution (S)'}
+              </button>
             </div>
+            {rapidHint && (
+              <div className="mt-2 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] px-3.5 py-2.5 text-xs text-amber-950 dark:text-amber-100">
+                <MathText text={currentRapid.hint} />
+              </div>
+            )}
 
             {currentRapid.type === 'mcq' && currentRapid.choices && (
               <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
@@ -511,6 +531,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
                         setRapidPicked(idx);
                         const ok = idx === currentRapid.correctIndex;
                         setRapidSubmitted(true);
+                        setRapidShowSol(true);
                         setRapidOk(ok);
                         onRecordBankAnswer(currentRapid.id, ok);
                       }}
@@ -552,38 +573,51 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
 
             {rapidSubmitted && (
               <div
-                className={`mt-4 rounded-2xl border p-4 text-sm ${
+                className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold ${
                   rapidOk
                     ? 'border-emerald-500/30 bg-emerald-500/[0.07] text-emerald-950 dark:text-emerald-100'
                     : 'border-rose-500/30 bg-rose-500/[0.07] text-rose-950 dark:text-rose-100'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 font-semibold">
-                  <span className="inline-flex items-center gap-2">
-                    {rapidOk ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                    ) : (
-                      <XCircle className="h-4 w-4 text-rose-500" />
-                    )}
-                    {rapidOk ? 'Correct!' : 'Review Solution'}
-                    {!rapidOk && currentRapid.type === 'numeric' && currentRapid.numericDisplay && (
-                      <span className="font-normal">
-                        — Expected: <MathText text={currentRapid.numericDisplay} />
-                      </span>
-                    )}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setRapidIdx((i) => (i + 1) % rapidPool.length)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-slate-950 px-3.5 py-1 text-xs font-semibold text-white dark:bg-white dark:text-slate-950"
-                  >
-                    Next
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                <div className="mt-2 text-xs leading-relaxed sm:text-sm">
-                  <MathText text={currentRapid.explanation} />
-                </div>
+                <span className="inline-flex items-center gap-2">
+                  {rapidOk ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                  ) : (
+                    <XCircle className="h-4 w-4 text-rose-500" />
+                  )}
+                  {rapidOk ? 'Correct!' : 'Not quite — study the full worked solution below'}
+                  {!rapidOk && currentRapid.type === 'numeric' && currentRapid.numericDisplay && (
+                    <span className="font-normal">
+                      — Expected: <MathText text={currentRapid.numericDisplay} />
+                    </span>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setRapidIdx((i) => (i + 1) % rapidPool.length)}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-slate-950 px-3.5 py-1 text-xs font-semibold text-white dark:bg-white dark:text-slate-950"
+                >
+                  Next
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
+            {rapidShowSol && (
+              <div className="mt-3">
+                <WorkedSolutionPanel
+                  key={currentRapid.id}
+                  steps={currentRapid.solutionSteps}
+                  explanation={currentRapid.explanation}
+                  finalAnswer={
+                    currentRapid.type === 'mcq' &&
+                    currentRapid.choices &&
+                    currentRapid.correctIndex !== undefined
+                      ? currentRapid.choices[currentRapid.correctIndex]
+                      : currentRapid.numericDisplay
+                  }
+                  takeaway={currentRapid.takeaway}
+                />
               </div>
             )}
 
@@ -659,7 +693,7 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
               ) : (
                 <div className="space-y-3 text-left">
                   <div className="font-mono text-[10px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-                    Answer &amp; Key Formula
+                    {currentCard.steps ? 'Full Step-by-Step Worked Solution' : 'Answer & Key Formula'}
                   </div>
                   {currentCard.formula && (
                     <div className="rounded-xl border border-slate-200 bg-white px-4 py-2 dark:border-white/[0.08] dark:bg-black/30">
@@ -669,6 +703,17 @@ export const ComputerOnlyPage: React.FC<ComputerOnlyPageProps> = ({
                   <div className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                     <MathText text={currentCard.back} />
                   </div>
+                  {currentCard.steps && currentCard.steps.length > 0 && (
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <WorkedSolutionPanel
+                        key={currentCard.id}
+                        steps={currentCard.steps}
+                        finalAnswer={currentCard.finalAnswer}
+                        title="Worked Derivation"
+                        compact
+                      />
+                    </div>
+                  )}
                 </div>
               )}
             </div>

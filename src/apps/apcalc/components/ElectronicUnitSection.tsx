@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   Calculator,
   CheckCircle2,
+  Eye,
   Laptop,
   PenTool,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
   type ElectronicDrill,
 } from '../data/electronicDrills';
 import { MathBlock, MathText } from './MathText';
+import { WorkedSolutionPanel } from './WorkedSolutionPanel';
 
 interface ElectronicDrillCardProps {
   drill: ElectronicDrill;
@@ -32,6 +34,8 @@ const ElectronicDrillCard: React.FC<ElectronicDrillCardProps> = ({
   const [stepChecked, setStepChecked] = useState(false);
   // Rapid-choice state
   const [rapidChoice, setRapidChoice] = useState<number | null>(null);
+  // On-demand full worked solution toggle
+  const [showSolution, setShowSolution] = useState(false);
 
   const handleClassifyPick = (rowId: string, cat: string) => {
     const next = { ...rowChoices, [rowId]: cat };
@@ -46,6 +50,7 @@ const ElectronicDrillCard: React.FC<ElectronicDrillCardProps> = ({
 
   const handleStepCheck = () => {
     setStepChecked(true);
+    setShowSolution(true);
     if (
       drill.slots &&
       drill.slots.every((s, idx) => slotChoices[idx] === s.correctIndex)
@@ -56,6 +61,7 @@ const ElectronicDrillCard: React.FC<ElectronicDrillCardProps> = ({
 
   const handleRapidPick = (idx: number) => {
     setRapidChoice(idx);
+    setShowSolution(true);
     if (idx === drill.correctIndex) {
       onComplete();
     }
@@ -66,6 +72,7 @@ const ElectronicDrillCard: React.FC<ElectronicDrillCardProps> = ({
     setSlotChoices({});
     setStepChecked(false);
     setRapidChoice(null);
+    setShowSolution(false);
   };
 
   const kindLabel =
@@ -97,14 +104,24 @@ const ElectronicDrillCard: React.FC<ElectronicDrillCardProps> = ({
             <MathText text={drill.subtitle} />
           </p>
         </div>
-        <button
-          type="button"
-          onClick={resetCard}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-500 hover:border-navy-400 hover:text-navy-700 dark:border-slate-700 dark:text-slate-400"
-        >
-          <RotateCcw className="h-3 w-3" />
-          Reset
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShowSolution((s) => !s)}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-blue-200 bg-blue-50/70 px-2.5 py-1 text-xs font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/35 dark:text-blue-200"
+          >
+            <Eye className="h-3 w-3" />
+            {showSolution ? 'Hide Solution' : 'Worked Solution'}
+          </button>
+          <button
+            type="button"
+            onClick={resetCard}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-500 hover:border-navy-400 hover:text-navy-700 dark:border-slate-700 dark:text-slate-400"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Reset
+          </button>
+        </div>
       </div>
 
       {/* KIND 1: CLASSIFY */}
@@ -361,6 +378,27 @@ const ElectronicDrillCard: React.FC<ElectronicDrillCardProps> = ({
               <MathText text={drill.explanation} />
             </div>
           )}
+        </div>
+      )}
+      {/* Full Worked Solution Panel */}
+      {showSolution && (
+        <div className="mt-4">
+          <WorkedSolutionPanel
+            key={drill.id}
+            steps={drill.workedSteps}
+            explanation={drill.explanation ?? drill.summaryNote}
+            finalAnswer={
+              drill.kind === 'rapid-choice' &&
+              drill.choices &&
+              drill.correctIndex !== undefined
+                ? drill.choices[drill.correctIndex]
+                : drill.assembledLatex
+                  ? `$$${drill.assembledLatex}$$`
+                  : undefined
+            }
+            takeaway={drill.takeaway ?? drill.summaryNote}
+            compact
+          />
         </div>
       )}
     </article>

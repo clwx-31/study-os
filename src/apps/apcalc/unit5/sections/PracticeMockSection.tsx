@@ -6,6 +6,7 @@ import { MOCK_FRQS, MOCK_SHORT_QUESTIONS } from '../data/mockTest';
 import { Unit5ProblemCard } from '../components/Unit5ProblemCard';
 import { checkUnit5Numeric } from '../mathEngine';
 import { MathText } from '../../components/MathText';
+import { WorkedSolutionPanel } from '../../components/WorkedSolutionPanel';
 
 interface PracticeMockProps {
   progress: Unit5Progress;
@@ -491,18 +492,23 @@ export const PracticeMockSection: React.FC<PracticeMockProps> = ({
                 <div className="mt-2 text-sm text-slate-700 dark:text-slate-300">
                   <MathText text={q.prompt} />
                 </div>
-                <div className="mt-3 rounded-xl bg-slate-50 p-3.5 text-xs leading-relaxed dark:bg-slate-800/50">
-                  <div className="font-bold text-emerald-700 dark:text-emerald-400">
-                    Answer:{' '}
-                    {q.answerType === 'mcq' && q.choices && q.correctIndex !== undefined ? (
-                      <MathText text={q.choices[q.correctIndex]} />
-                    ) : (
-                      <MathText text={q.exactDisplay ?? ''} />
-                    )}
-                  </div>
-                  <div className="mt-1">
-                    <MathText text={`${q.solution.setup} ${q.solution.calculate} ${q.solution.interpret}`} />
-                  </div>
+                <div className="mt-3">
+                  <WorkedSolutionPanel
+                    key={q.id}
+                    steps={[
+                      { label: 'Recognize the Quantity', content: q.solution.recognize },
+                      { label: 'Choose Method / Formula', content: q.solution.method },
+                      { label: 'Set Up the Expression', content: q.solution.setup },
+                      { label: 'Perform Calculation', content: q.solution.calculate },
+                      { label: 'Interpret & Check', content: q.solution.interpret },
+                    ]}
+                    finalAnswer={
+                      q.answerType === 'mcq' && q.choices && q.correctIndex !== undefined
+                        ? q.choices[q.correctIndex]
+                        : q.exactDisplay
+                    }
+                    compact
+                  />
                 </div>
               </div>
             );

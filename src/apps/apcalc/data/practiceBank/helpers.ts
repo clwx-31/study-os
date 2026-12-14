@@ -1,4 +1,9 @@
-import type { DifficultyLevel, ModuleId, PracticeBankProblem } from '../../types/study';
+import type {
+  DifficultyLevel,
+  ModuleId,
+  PracticeBankProblem,
+  SolutionStep,
+} from '../../types/study';
 
 export function gcd(a: number, b: number): number {
   let x = Math.abs(Math.round(a));
@@ -160,6 +165,8 @@ export class BankBuilder {
     unitHint?: string;
     hint: string;
     explanation: string;
+    solutionSteps?: SolutionStep[];
+    takeaway?: string;
   }) {
     this.items.push({
       id: this.nextId(),
@@ -176,6 +183,8 @@ export class BankBuilder {
       unitHint: params.unitHint,
       hint: params.hint,
       explanation: params.explanation,
+      solutionSteps: params.solutionSteps,
+      takeaway: params.takeaway,
     });
   }
 
@@ -189,6 +198,8 @@ export class BankBuilder {
     distractors: string[];
     hint: string;
     explanation: string;
+    solutionSteps?: SolutionStep[];
+    takeaway?: string;
     seedOffset?: number;
   }) {
     const seed = this.items.length * 7 + (params.seedOffset ?? 3);
@@ -206,6 +217,8 @@ export class BankBuilder {
       correctIndex,
       hint: params.hint,
       explanation: params.explanation,
+      solutionSteps: params.solutionSteps,
+      takeaway: params.takeaway,
     });
   }
 

@@ -36,12 +36,19 @@ export interface ProblemPart {
   finalAnswer: string;
 }
 
+export interface QuizSolutionStep {
+  label: string;
+  content: string;
+  equation?: string;
+}
+
 export interface QuizQuestion {
   id: string;
   question: string;
   options: string[];
   correctIndex: number;
   explanation: string;
+  steps?: QuizSolutionStep[];
 }
 
 export interface Flashcard {

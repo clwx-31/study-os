@@ -29,16 +29,18 @@ export interface ConceptBlock {
   apTip?: string;
 }
 
+export interface SolutionStep {
+  label: string;
+  content: string;
+}
+
 export interface WorkedExample {
   id: string;
   title: string;
   packetRef?: string;
   prompt: string;
   hint: string;
-  steps: {
-    label: string;
-    content: string;
-  }[];
+  steps: SolutionStep[];
   finalAnswer: string;
 }
 
@@ -65,7 +67,12 @@ export interface QuizQuestion {
   numericDisplay?: string;
   /** Placeholder hint for numeric input */
   unitHint?: string;
+  /** Short summary explanation */
   explanation: string;
+  /** Full step-by-step worked solution with KaTeX derivations */
+  solutionSteps?: SolutionStep[];
+  /** Optional key exam takeaway or common-trap check */
+  takeaway?: string;
 }
 
 export type DifficultyLevel = 'Core' | 'Standard' | 'Challenge';

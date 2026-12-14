@@ -65,6 +65,7 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
   const [sideTab, setSideTab] = useState<'chapters' | 'transcript'>('chapters');
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [checkpointPick, setCheckpointPick] = useState<number | null>(null);
+  const [checkpointShowSol, setCheckpointShowSol] = useState<boolean>(false);
   const [beatElapsed, setBeatElapsed] = useState<number>(0);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -78,6 +79,7 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
     setBeatIdx(0);
     setPlaying(false);
     setCheckpointPick(null);
+    setCheckpointShowSol(false);
     setBeatElapsed(0);
   }, [lecture.id]);
 
@@ -154,6 +156,7 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
         setSceneIdx(nextIdx);
         setBeatIdx(0);
         setCheckpointPick(null);
+        setCheckpointShowSol(false);
         onSceneChange(nextIdx);
       } else {
         setPlaying(false);
@@ -171,6 +174,7 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
       setSceneIdx(prevIdx);
       setBeatIdx(0);
       setCheckpointPick(null);
+      setCheckpointShowSol(false);
       onSceneChange(prevIdx);
     }
   }, [beatIdx, sceneIdx, onSceneChange]);
@@ -181,6 +185,7 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
     setBeatIdx(bIdx);
     setBeatElapsed(0);
     setCheckpointPick(null);
+    setCheckpointShowSol(false);
     onSceneChange(idx);
   };
 
@@ -391,8 +396,20 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
             {/* Optional Pause-and-Check Quiz at End of Scene */}
             {currentScene.checkpoint && beatIdx === currentScene.beats.length - 1 && (
               <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.08] p-4">
-                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                  Quick Video Checkpoint
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                    Quick Video Checkpoint
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlaying(false);
+                      setCheckpointShowSol((s) => !s);
+                    }}
+                    className="cursor-pointer rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+                  >
+                    {checkpointShowSol || checkpointPick !== null ? 'Solution Shown' : 'Show Solution'}
+                  </button>
                 </div>
                 <div className="mt-1 text-xs font-medium text-white sm:text-sm">
                   <MathText text={currentScene.checkpoint.question} />
@@ -425,14 +442,26 @@ export const LecturePlayer: React.FC<LecturePlayerProps> = ({
                     );
                   })}
                 </div>
-                {checkpointPick !== null && (
-                  <div className="mt-2.5 flex items-start gap-2 text-xs text-slate-200">
-                    {checkpointPick === currentScene.checkpoint.correctIndex ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    ) : (
-                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                    )}
-                    <MathText text={currentScene.checkpoint.explanation} />
+                {(checkpointPick !== null || checkpointShowSol) && (
+                  <div className="mt-2.5 space-y-1 rounded-xl border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-slate-200">
+                    <div className="flex items-start gap-2">
+                      {checkpointPick === null ? (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                      ) : checkpointPick === currentScene.checkpoint.correctIndex ? (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                      ) : (
+                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                      )}
+                      <div>
+                        <div className="font-semibold text-emerald-300">
+                          Correct Answer ({String.fromCharCode(65 + currentScene.checkpoint.correctIndex)}):{' '}
+                          <MathText text={currentScene.checkpoint.choices[currentScene.checkpoint.correctIndex]} />
+                        </div>
+                        <div className="mt-1">
+                          <MathText text={currentScene.checkpoint.explanation} />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>

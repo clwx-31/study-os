@@ -164,6 +164,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Kinetic friction opposes RELATIVE slipping between surfaces, not necessarily absolute velocity. It pushes the slab forward in the direction of its motion, doing $+0.490\\text{ J}$ of positive work on the slab.',
+        steps: [
+          {
+            label: 'Step 1: Identify the work integral and friction direction',
+            content:
+              'Work along a 1D path is the line integral $W_f = \\int \\mathbf{f}_k \\cdot d\\mathbf{x} = \\int f_k \\cos\\phi\\,dx$. Kinetic friction opposes relative slipping: because the block slides rightward over the slab, the block pushes the slab rightward ($+f_k$)—in the exact same direction as the slab’s displacement ($\\phi = 0^\\circ$).',
+            equation: 'W_f = \\int_0^{x_S} \\mathbf{f}_k \\cdot d\\mathbf{x} = \\int_0^{x_S} (+f_k)\\cos(0^\\circ)\\,dx',
+          },
+          {
+            label: 'Step 2: Evaluate the definite work integral on the slab',
+            content:
+              'With constant $f_k = \\mu_k M_B g = (0.20)(0.50)(9.8) = 0.98\\text{ N}$ over $x_S \\approx 0.500\\text{ m}$, integrate from $0$ to $x_S$ (which also matches the work-energy integral $\\Delta K_S = \\int_0^{v_f} M_S v_S\\,dv_S$).',
+            equation: 'W_f = f_k\\Big[x\\Big]_0^{x_S} = (0.98\\text{ N})(0.500\\text{ m}) = +0.490\\text{ J} = \\frac{1}{2}M_S v_f^2 > 0',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the "always negative" trap',
+            content:
+              'Option B is correct: kinetic friction does $+0.490\\text{ J}$ of positive work on the slab, accelerating it from rest to $v_f = \\frac{4}{7}\\text{ m s}^{-1}$. Option A is the classic misconception—while net friction work on the combined block-slab system is negative ($-f_k x_{\\text{rel}} < 0$), friction on an individual body does positive work whenever it points along that body’s displacement.',
+          },
+        ],
       },
       {
         id: 'q6-2',
@@ -177,6 +196,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Every contact interaction comes in an equal-and-opposite Third Law pair: the block pushes down on the slab with $N_B = M_B g$, so the floor supports $N_{\\text{floor}} = (M_B + M_S)g$.',
+        steps: [
+          {
+            label: 'Step 1: Apply Newton’s Second and Third Laws at the block-slab interface',
+            content:
+              'Vertical equilibrium on the block ($\\sum F_{B,y} = M_B\\frac{d^2y_B}{dt^2} = 0$) requires an upward normal force $N_B = M_B g$ exerted by the slab on the block. By Newton’s Third Law, contact forces always come in equal-and-opposite action–reaction pairs.',
+            equation: '\\mathbf{N}_{\\text{block on slab}} = -\\mathbf{N}_{\\text{slab on block}} \\implies N_B = M_B g\\;(\\text{downward on slab})',
+          },
+          {
+            label: 'Step 2: Write vertical equilibrium for the slab',
+            content:
+              'Setting the slab’s vertical acceleration $\\frac{d^2y_S}{dt^2} = 0$ balances the upward floor normal force $N_{\\text{floor}}$ against both the slab’s own weight $M_S g$ and the downward contact push $N_B$ from the block.',
+            equation: '\\sum F_{S,y} = N_{\\text{floor}} - M_S g - N_B = 0 \\implies N_{\\text{floor}} = (M_S + M_B)g',
+          },
+          {
+            label: 'Step 3: Conclude and eliminate the distractors',
+            content:
+              'Option B is correct because the downward $N_B$ on the slab is the exact Newton’s Third Law reaction to the upward $N_B$ on the block. Option A fails because a floor can only push upward on a resting slab, and Options C–D fail because $\\frac{d^2y}{dt^2} = 0$ and kinetic friction acts strictly horizontally.',
+          },
+        ],
       },
       {
         id: 'q6-3',
@@ -190,6 +228,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Applying the chain rule $a_S = \\frac{dv_S}{dt} = v_S\\frac{dv_S}{dx_S}$ and integrating from $0$ to $v_f$ and $0$ to $x_S$ yields $\\frac{1}{2}v_f^2 = a_S x_S$ directly from calculus.',
+        steps: [
+          {
+            label: 'Step 1: Apply the chain rule to eliminate time $t$',
+            content:
+              'Start from Newton’s Second Law $a_S = \\frac{dv_S}{dt} = \\frac{f_k}{M_S}$ and rewrite the time derivative in terms of position $x_S$ using the chain rule and $v_S = \\frac{dx_S}{dt}$.',
+            equation: 'a_S = \\frac{dv_S}{dt} = \\frac{dv_S}{dx_S}\\frac{dx_S}{dt} = v_S\\frac{dv_S}{dx_S}',
+          },
+          {
+            label: 'Step 2: Separate variables and integrate with exact limits',
+            content:
+              'Multiply both sides by $dx_S$ and integrate from initial rest $(x_S = 0, v_S = 0)$ to $(x_S, v_f)$ to solve directly for $x_S$.',
+            equation: '\\int_0^{v_f} v_S\\,dv_S = \\int_0^{x_S} a_S\\,dx_S \\implies \\left[\\frac{1}{2}v_S^2\\right]_0^{v_f} = a_S\\Big[x_S\\Big]_0^{x_S} \\implies x_S = \\frac{v_f^2}{2a_S}',
+          },
+          {
+            label: 'Step 3: Conclude and check units of the distractors',
+            content:
+              'Option B is the exact separable chain-rule integral that yields $x_S \\approx 0.500\\text{ m}$ without ever computing time $t$. Option A is dimensionally wrong because $\\int a_S\\,dt = \\Delta v_S$ (velocity, not position), and Options C–D have inconsistent units ($\\text{s}$ and $\\text{kg m s}^{-1}$).',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -357,6 +414,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Work is always $W = \\int_0^d F(x)\\,dx$. Integrating $Ax^2$ gives $A[x^3/3]_0^d = \\frac{1}{3}Ad^3$.',
+        steps: [
+          {
+            label: 'Step 1: Set up the variable-force work integral',
+            content:
+              'Because the restoring force $F(x) = Ax^2$ is quadratic rather than linear, Hooke’s law ($F = kx$) does not apply. Use the general work integral over the compression interval $[0, d]$.',
+            equation: 'W = \\int_0^d F(x)\\,dx = \\int_0^d Ax^2\\,dx',
+          },
+          {
+            label: 'Step 2: Evaluate the power-rule antiderivative at the limits',
+            content:
+              'Factor out the constant $A$, apply $\\int x^2\\,dx = \\frac{x^3}{3}$, and substitute the upper and lower limits $x = d$ and $x = 0$.',
+            equation: 'W = A\\left[\\frac{x^3}{3}\\right]_0^d = A\\left(\\frac{d^3}{3} - 0\\right) = \\frac{1}{3}Ad^3',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the Hooke’s-law and derivative traps',
+            content:
+              'Option B ($\\frac{1}{3}Ad^3$) is correct. Option A ($\\frac{1}{2}Ad^2$) is the common trap of plugging $A$ into the linear-spring formula $\\frac{1}{2}kd^2$, while Option C mistakenly differentiates $Ax^2$ to $2Ax$ before integrating.',
+          },
+        ],
       },
       {
         id: 'q7-2',
@@ -370,6 +446,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Since $A = F / x^2$, its units are $\\text{N} / \\text{m}^2 = \\text{N m}^{-2}$ (the slope units of $F$ vs. $x^2$).',
+        steps: [
+          {
+            label: 'Step 1: Isolate $A$ from the nonlinear force law',
+            content:
+              'Solve $F(x) = Ax^2$ for $A$; equivalently, $A$ is the gradient $\\frac{dF}{d(x^2)}$ of the linearized plot of $F$ against $x^2$.',
+            equation: 'A = \\frac{F(x)}{x^2} = \\frac{dF}{d(x^2)}',
+          },
+          {
+            label: 'Step 2: Substitute SI units of force and squared displacement',
+            content:
+              'Force $F$ has SI unit $\\text{N}$ and $x^2$ has SI unit $\\text{m}^2$, so dividing yields the exact SI unit of $A$.',
+            equation: '[A] = \\frac{[F]}{[x]^2} = \\frac{\\text{N}}{\\text{m}^2} = \\text{N m}^{-2}',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the linear spring constant trap',
+            content:
+              'Option B ($\\text{N m}^{-2}$) is correct. Option A ($\\text{N m}^{-1}$) is the unit of a linear Hookean spring constant $k = F/x$, while Option C ($\\text{N m}^2$) multiplies by $x^2$ instead of dividing.',
+          },
+        ],
       },
       {
         id: 'q7-3',
@@ -383,6 +478,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 2,
         explanation:
           'Kinetic energy $\\frac{1}{2}mv_0^2$ quadruples ($\\times 4$), and since $W = \\frac{1}{3}Ax_{\\max}^3 \\propto x_{\\max}^3$, $x_{\\max}$ increases by $4^{1/3} \\approx 1.59$!',
+        steps: [
+          {
+            label: 'Step 1: Equate the kinetic energy integral to the spring work integral',
+            content:
+              'At maximum compression $x_{\\max}$ the cart momentarily comes to rest ($v = 0$). By the Work-Energy Theorem, the initial kinetic energy equals the work required to compress the spring.',
+            equation: '\\int_0^{v_0} mv\\,dv = \\int_0^{x_{\\max}} Ax^2\\,dx \\implies \\frac{1}{2}mv_0^2 = \\frac{1}{3}Ax_{\\max}^3',
+          },
+          {
+            label: 'Step 2: Solve for the scaling ratio when $v_0 \\to 2v_0$',
+            content:
+              'Isolate $x_{\\max}$ as a power of $v_0$ and evaluate the ratio for the doubled incoming speed $v_0\' = 2v_0$.',
+            equation: 'x_{\\max} = \\left(\\frac{3m}{2A}\\right)^{1/3}v_0^{2/3} \\implies \\frac{x_{\\max}\'}{x_{\\max}} = \\left(\\frac{2v_0}{v_0}\\right)^{2/3} = 2^{2/3} = 4^{1/3} \\approx 1.59',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the linear-spring scaling trap',
+            content:
+              'Option C ($4^{1/3} \\approx 1.59$) is correct because doubling $v_0$ quadruples kinetic energy ($4\\times$), which scales $x_{\\max}^3$ by $4$. Option A (doubling) is the trap for a linear spring ($x_{\\max}^2 \\propto v_0^2 \\implies x_{\\max} \\propto v_0$), whereas this cubic energy well stiffens faster and compresses less.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -622,6 +736,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Higher $g$ speeds up the launch ($v \\propto \\sqrt{g}$) by the exact same factor that it shortens the fall time ($t_f \\propto 1/\\sqrt{g}$), so the landing spot is the same even on the Moon!',
+        steps: [
+          {
+            label: 'Step 1: Identify how $v$ and $t_f$ depend on $g$ from their integrals',
+            content:
+              'Integrating $v\\frac{dv}{ds} = g\\sin\\theta$ from $s = 0$ to $L$ gives the horizontal launch speed $v$, while integrating $a_y = -g$ twice from $y(0) = H$ to $y(t_f) = 0$ gives the fall time $t_f$.',
+            equation: 'v = \\sqrt{2gL\\sin\\theta} \\propto g^{1/2}, \\qquad t_f = \\sqrt{\\frac{2H}{g}} \\propto g^{-1/2}',
+          },
+          {
+            label: 'Step 2: Integrate constant horizontal speed over $[0, t_f]$',
+            content:
+              'With $a_x = 0$, the landing distance is $x = \\int_0^{t_f} v\\,dt = v\\,t_f$. Multiply the two square roots explicitly so the $g$ factors cancel inside the radical.',
+            equation: 'x = \\int_0^{t_f} v\\,dt = \\sqrt{2gL\\sin\\theta}\\sqrt{\\frac{2H}{g}} = \\sqrt{\\frac{4gHL\\sin\\theta}{g}} = 2\\sqrt{HL\\sin\\theta}',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the distractors',
+            content:
+              'Option B is correct: stronger gravity boosts launch speed by $\\sqrt{g}$ and shortens flight time by the exact reciprocal $1/\\sqrt{g}$, leaving $x$ independent of $g$. Option A is false (gravity acts throughout the ramp and flight), and Options C–D are physically and dimensionally invalid.',
+          },
+        ],
       },
       {
         id: 'q8-2',
@@ -635,6 +768,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 2,
         explanation:
           '$x_{\\text{hoop}} = \\sqrt{2HL\\sin\\theta} = \\frac{1}{\\sqrt{2}}\\left(2\\sqrt{HL\\sin\\theta}\\right) \\approx 0.707\\,x_{\\text{slide}}$.',
+        steps: [
+          {
+            label: 'Step 1: Compare ramp accelerations for sliding vs. rolling hoop',
+            content:
+              'For a thin hoop ($I = MR^2$) rolling without slipping ($\\frac{d\\omega}{dt} = \\frac{a}{R}$), static friction produces torque $f_s R = (MR^2)(a/R) \\implies f_s = Ma$. Substituting into $Mg\\sin\\theta - f_s = Ma$ halves the ramp acceleration.',
+            equation: 'a_{\\text{hoop}} = \\frac{1}{2}g\\sin\\theta = \\frac{1}{2}a_{\\text{slide}}',
+          },
+          {
+            label: 'Step 2: Integrate $v\\frac{dv}{ds} = a$ and form the range ratio',
+            content:
+              'Integrating $\\int_0^v v\'\\,dv\' = \\int_0^L a\\,ds$ yields $v_{\\text{hoop}} = \\sqrt{gL\\sin\\theta} = \\frac{1}{\\sqrt{2}}v_{\\text{slide}}$. Because vertical fall time $t_f = \\sqrt{2H/g}$ is unchanged by rotation, the horizontal range scales identically.',
+            equation: '\\frac{x_{\\text{hoop}}}{x_{\\text{slide}}} = \\frac{v_{\\text{hoop}}\\,t_f}{v_{\\text{slide}}\\,t_f} = \\frac{\\sqrt{gL\\sin\\theta}}{\\sqrt{2gL\\sin\\theta}} = \\frac{1}{\\sqrt{2}} \\approx 0.707',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the "same spot" and reversed-ratio traps',
+            content:
+              'Option C is correct: half of the gravitational work $MgL\\sin\\theta$ is stored as rotational kinetic energy $\\frac{1}{2}I\\omega^2 = \\frac{1}{2}Mv^2$, cutting $v^2$ in half and shrinking the landing distance to $70.7\\%$. Option B ignores rotational energy, while Option A inverts the ratio.',
+          },
+        ],
       },
       {
         id: 'q8-3',
@@ -648,6 +800,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Two definite time integrals from $0$ to $t$ derive $y(t) = H - \\frac{1}{2}gt^2$ rigorously from $a_y = \\frac{d^2y}{dt^2} = -g$.',
+        steps: [
+          {
+            label: 'Step 1: Integrate vertical acceleration once to find $v_y(t)$',
+            content:
+              'Leaving the horizontal tabletop gives $v_y(0) = 0$. Integrate $\\frac{dv_y}{dt} = -g$ from $0$ to $t$.',
+            equation: 'v_y(t) = v_y(0) + \\int_0^t (-g)\\,dt\' = 0 - g\\Big[t\'\\Big]_0^t = -gt',
+          },
+          {
+            label: 'Step 2: Integrate vertical velocity to find $y(t)$ and solve $y(t_f) = 0$',
+            content:
+              'Using $\\frac{dy}{dt} = v_y(t)$ with initial height $y(0) = H$, integrate $-gt\'$ from $0$ to $t$ and set the floor impact height $y(t_f) = 0$.',
+            equation: 'y(t) = H + \\int_0^t (-gt\')\\,dt\' = H - g\\left[\\frac{t\'^2}{2}\\right]_0^t = H - \\frac{1}{2}gt^2 = 0 \\implies t_f = \\sqrt{\\frac{2H}{g}}',
+          },
+          {
+            label: 'Step 3: Conclude and rule out differentiation and constant-speed traps',
+            content:
+              'Option B states the exact two-step definite integral derivation from $a_y = \\frac{d^2y}{dt^2} = -g$. Option A differentiates constant $H$ (giving $0$) instead of integrating $a_y$, and Option D wrongly assumes constant vertical speed ($v_y = H/t$), which fails whenever $a_y \\neq 0$.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -836,6 +1007,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Right as the block is about to lift off, $N = 0$, so $f_k = \\mu_k(0) = 0$. Only the horizontal pull component $F_{1,\\max}\\cos\\theta = mg\\cot\\theta$ remains!',
+        steps: [
+          {
+            label: 'Step 1: Apply vertical equilibrium at the liftoff contact threshold',
+            content:
+              'While on the surface, $\\sum F_y = m\\frac{d^2y}{dt^2} = 0$ gives $N = mg - F_1\\sin\\theta$. Because the floor cannot pull downward ($N \\ge 0$), liftoff begins precisely as $N \\to 0$.',
+            equation: 'N \\to 0 \\implies mg - F_{1,\\max}\\sin\\theta = 0 \\implies F_{1,\\max} = \\frac{mg}{\\sin\\theta}',
+          },
+          {
+            label: 'Step 2: Substitute $N = 0$ into friction and horizontal Newton’s Second Law',
+            content:
+              'Since kinetic friction is $f_k = \\mu_k N$, taking $N \\to 0$ forces $f_k \\to 0$ for any finite $\\mu_k$, leaving only the horizontal pull component in $\\sum F_x = m\\frac{d^2x}{dt^2}$.',
+            equation: 'f_k = \\mu_k(0) = 0 \\implies m a_{\\max} = F_{1,\\max}\\cos\\theta - 0 = \\frac{mg\\cos\\theta}{\\sin\\theta} \\implies a_{\\max} = g\\cot\\theta',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the distractor explanations',
+            content:
+              'Option B is correct: $\\mu_k$ drops out because it multiplies $N = 0$ at the verge of liftoff. Option A is false (friction is nonzero whenever $N > 0$ on a rough surface), and Option C invents a nonexistent algebraic cancellation between $\\mu_k$ and $\\sin\\theta$.',
+          },
+        ],
       },
       {
         id: 'q9-2',
@@ -849,6 +1039,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'The slope of $x(t)$ is $v(t) = a_1 t$. At $t = 0$, the slope is $0$, so the parabola must start flat at the origin and curve upward.',
+        steps: [
+          {
+            label: 'Step 1: Integrate constant acceleration $a_1$ twice from rest',
+            content:
+              'With $v(0) = 0$ and $x(0) = 0$, integrate $\\frac{dv}{dt} = a_1$ and $\\frac{dx}{dt} = v(t)$ explicitly from $0$ to $t$.',
+            equation: 'v(t) = \\int_0^t a_1\\,dt\' = a_1 t, \\qquad x(t) = \\int_0^t a_1 t\'\\,dt\' = \\frac{1}{2}a_1 t^2',
+          },
+          {
+            label: 'Step 2: Differentiate $x(t)$ and evaluate the tangent slope at $t = 0$',
+            content:
+              'The tangent slope of the position graph is $\\frac{dx}{dt} = v(t)$. Evaluate this derivative at $t = 0$.',
+            equation: '\\left.\\frac{dx}{dt}\\right|_{t=0} = \\left.\\frac{d}{dt}\\left(\\frac{1}{2}a_1 t^2\\right)\\right|_{t=0} = a_1(0) = 0',
+          },
+          {
+            label: 'Step 3: Conclude and avoid the $v(t)$-vs-$x(t)$ slope trap',
+            content:
+              'Option B is correct: the parabola $x(t) = \\frac{1}{2}a_1 t^2$ has a horizontal tangent (slope $0$) at the origin. Option A ($a_1$) is the classic graph trap of confusing the slope of the $v(t)$ line ($\\frac{dv}{dt} = a_1$) with the initial slope of $x(t)$ ($v(0) = 0$).',
+          },
+        ],
       },
       {
         id: 'q9-3',
@@ -862,6 +1071,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 2,
         explanation:
           'At $\\theta = 45^\\circ$, $\\cot(45^\\circ) = 1$, so $a_{\\max} = g\\cot(45^\\circ) = g \\approx 9.8\\text{ m s}^{-2}$.',
+        steps: [
+          {
+            label: 'Step 1: Recall the liftoff acceleration expression from $N \\to 0$',
+            content:
+              'At the verge of liftoff, $F_{1,\\max} = \\frac{mg}{\\sin\\theta}$ and $f_k = 0$, so horizontal Newton’s Second Law ($m a_{\\max} = F_{1,\\max}\\cos\\theta$) gives $a_{\\max} = g\\cot\\theta$.',
+            equation: 'a_{\\max} = \\frac{F_{1,\\max}\\cos\\theta}{m} = \\frac{(mg/\\sin\\theta)\\cos\\theta}{m} = g\\cot\\theta = \\frac{g}{\\tan\\theta}',
+          },
+          {
+            label: 'Step 2: Substitute $\\theta = 45^\\circ$ and evaluate',
+            content:
+              'At $45^\\circ$, $\\sin(45^\\circ) = \\cos(45^\\circ) = \\frac{\\sqrt{2}}{2}$, so their ratio $\\cot(45^\\circ)$ equals $1$.',
+            equation: 'a_{\\max} = g\\cot(45^\\circ) = g \\cdot \\frac{\\sqrt{2}/2}{\\sqrt{2}/2} = g \\approx 9.8\\text{ m s}^{-2}',
+          },
+          {
+            label: 'Step 3: Conclude and verify with component symmetry',
+            content:
+              'Option C ($g$) is correct: at $45^\\circ$, the upward and horizontal components of $\\mathbf{F}_1$ are equal, so just as $F_{1,y}$ reaches $mg$ to lift the block, $F_{1,x}$ also equals $mg$, giving $a_{\\max} = mg/m = g$. Option B ($\\frac{1}{2}g$) comes from mistakenly multiplying $\\sin(45^\\circ)\\cos(45^\\circ) = \\frac{1}{2}$ instead of dividing.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -1074,6 +1302,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Because $U = -\\frac{GM_M m}{r} = -2\\left(\\frac{1}{2}mv^2\\right) = -2K$, we always have $E = K + (-2K) = -K = -\\frac{1}{2}mv^2 < 0$.',
+        steps: [
+          {
+            label: 'Step 1: Derive $U(r)$ via radial integration and link it to $K$',
+            content:
+              'Integrating the inward gravitational force from $\\infty$ to $r$ gives $U(r) = -\\int_\\infty^r \\left(-\\frac{GM_M m}{r\'^2}\\right)dr\' = -\\frac{GM_M m}{r}$. For a circular orbit, centripetal gravity gives $\\frac{GM_M m}{r^2} = \\frac{mv^2}{r} \\implies \\frac{GM_M m}{r} = mv^2$.',
+            equation: 'K = \\int_0^v mv\'\\,dv\' = \\frac{1}{2}mv^2, \\qquad U = -\\frac{GM_M m}{r} = -mv^2 = -2K',
+          },
+          {
+            label: 'Step 2: Sum $K$ and $U$ to find total mechanical energy $E$',
+            content:
+              'Substitute $U = -2K$ directly into $E = K + U$.',
+            equation: 'E = K + U = K + (-2K) = -K = -\\frac{1}{2}mv^2 < 0',
+          },
+          {
+            label: 'Step 3: Conclude and rule out the sign and factor-of-2 traps',
+            content:
+              'Option B ($E = -K$) is correct: any gravitationally bound circular orbit has negative total energy equal in magnitude to its kinetic energy. Option D ($E = -2K$) confuses total energy $E$ with potential energy $U$, while Option A ($E = +K$) drops the negative sign of $U$.',
+          },
+        ],
       },
       {
         id: 'q10-2',
@@ -1087,6 +1334,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Angular momentum $\\mathbf{L} = \\mathbf{r} \\times \\mathbf{p}$ is defined about the center of Mars (the force center), so you MUST add Mars’s radius $R_M$ to the surface altitudes!',
+        steps: [
+          {
+            label: 'Step 1: Identify the origin of $\\mathbf{r}$ in $\\mathbf{L} = \\mathbf{r} \\times \\mathbf{p}$',
+            content:
+              'Gravitational force points toward Mars’s center, so $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}_g = \\mathbf{0}$ holds only when $r$ is measured from the center of Mars—meaning $r = R_M + h$, not surface altitude $h$ alone.',
+            equation: 'r = R_M + h \\implies L_p = L_a \\iff (R_M + h_p)v_p = (R_M + h_a)v_a',
+          },
+          {
+            label: 'Step 2: Compare the true center-to-center result with the altitude-only trap',
+            content:
+              'Adding $R_M = 3.43\\times 10^6\\text{ m}$ gives $r_p = 3.801\\times 10^6\\text{ m}$ and $r_a = 3.866\\times 10^6\\text{ m}$ (a mild $1.7\\%$ speed decrease), whereas using altitudes $h_p/h_a$ produces an unphysical $15\\%$ drop.',
+            equation: 'v_a = v_p\\frac{3.801\\times 10^6}{3.866\\times 10^6} \\approx 3.34\\times 10^3\\text{ m s}^{-1} \\;\\neq\\; v_p\\frac{3.71\\times 10^5}{4.36\\times 10^5} \\approx 2.89\\times 10^3\\text{ m s}^{-1}',
+          },
+          {
+            label: 'Step 3: Conclude and eliminate the other options',
+            content:
+              'Option B is correct: forgetting to add planetary radius $R_M$ to surface altitudes is the primary orbital-mechanics exam trap. Option A is wrong because angular momentum is linear in $v$ (not $v^2$), and Options C–D do not appear in $r_p v_p = r_a v_a$.',
+          },
+        ],
       },
       {
         id: 'q10-3',
@@ -1100,6 +1366,25 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'A central force exerts zero torque about the center of attraction, so $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$ and $\\int d\\mathbf{L} = \\mathbf{0}$ everywhere along the orbit.',
+        steps: [
+          {
+            label: 'Step 1: Compute net torque from the central gravitational force',
+            content:
+              'By Newton’s Second Law for rotation, $\\frac{d\\mathbf{L}}{dt} = \\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}_g$. Because gravity points directly along $-\\hat{\\mathbf{r}}$, the angle between $\\mathbf{r}$ and $\\mathbf{F}_g$ is $180^\\circ$ ($\\sin 180^\\circ = 0$).',
+            equation: '\\frac{d\\mathbf{L}}{dt} = \\boldsymbol{\\tau} = \\mathbf{r} \\times \\left(-\\frac{GM_M m}{r^2}\\hat{\\mathbf{r}}\\right) = \\mathbf{0}',
+          },
+          {
+            label: 'Step 2: Integrate $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$ between any two orbital points',
+            content:
+              'Integrating the zero time derivative from periapsis to apoapsis proves that $\\mathbf{L}$ remains constant even as $r$ increases and $v$ decreases inversely.',
+            equation: '\\int_{t_p}^{t_a} \\frac{d\\mathbf{L}}{dt}\\,dt = \\mathbf{L}_a - \\mathbf{L}_p = \\mathbf{0} \\implies m r_p v_p = m r_a v_a',
+          },
+          {
+            label: 'Step 3: Conclude and eliminate the misconceptions',
+            content:
+              'Option B is correct: zero torque from a central force guarantees $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$. Option A is false because $\\mathbf{F}_g \\neq \\mathbf{0}$ is what bends the trajectory and changes speed, and Option C is false because $K = \\frac{1}{2}mv^2$ varies continuously along an elliptical orbit.',
+          },
+        ],
       },
     ],
     flashcards: [

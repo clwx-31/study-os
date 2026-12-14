@@ -205,6 +205,27 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'During the collision, internal non-conservative forces do negative net work, so mechanical energy is lost. However, $\\sum F_{\\text{ext},x} = \\frac{dP_x}{dt} = 0$, so $\\int dP_x = 0$ holds across the collision, and $W_g = \\Delta K$ holds afterward during the swing.',
+        steps: [
+          {
+            label: 'Step 1: Separate Collision Momentum from Swing Energy',
+            content:
+              'Across the brief horizontal embedding ($\\Delta t \\to 0$), the cord remains vertical so $\\sum F_{\\text{ext},x} = \\frac{dP_x}{dt} = 0$. Integrating conserves horizontal momentum, whereas internal friction and deformation forces inside the block are non-conservative.',
+            equation:
+              '\\int_{P_i}^{P_f} dP_x = 0 \\implies m v_0 = (m + M_0)V \\implies V = \\frac{m}{m + M_0}v_0',
+          },
+          {
+            label: 'Step 2: Compare Kinetic Energy Before and After Impact',
+            content:
+              'Evaluate the post-collision kinetic energy $K_f = \\int_0^V (m + M_0)v\\,dv = \\frac{1}{2}(m + M_0)V^2$ and substitute $V = \\frac{m}{m + M_0}v_0$ to compare against $K_i = \\frac{1}{2}mv_0^2$.',
+            equation:
+              'K_f = \\frac{1}{2}(m + M_0)\\left(\\frac{m}{m + M_0}v_0\\right)^2 = \\frac{m}{m + M_0}\\left(\\frac{1}{2}mv_0^2\\right) < K_i',
+          },
+          {
+            label: 'Step 3: Conclude Why Mechanical Energy Is Not Conserved Across Impact',
+            content:
+              'Because $\\frac{m}{m + M_0} < 1$, a fraction $\\frac{M_0}{m + M_0}$ of the dart’s initial kinetic energy is dissipated into heat, sound, and deformation during the completely inelastic embedding. Gravity IS conservative and tension does zero work during the swing, ruling out the other distractors.',
+          },
+        ],
       },
       {
         id: 'q1-2',
@@ -218,6 +239,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Along any circular arc of fixed radius $\\ell$, the radial tension vector is everywhere orthogonal to the tangential displacement $d\\mathbf{r}$, so the dot product vanishes identically at every point of the integral.',
+        steps: [
+          {
+            label: 'Step 1: Write the Line Integral for Work Done by Tension',
+            content:
+              'By definition, the work done by cord tension $\\mathbf{T}$ along the curved pendulum path $C$ is the line integral of $\\mathbf{T} \\cdot d\\mathbf{r}$, where $\\phi$ is the angle between $\\mathbf{T}$ and the infinitesimal displacement $d\\mathbf{r}$.',
+            equation: 'W_T = \\int_C \\mathbf{T} \\cdot d\\mathbf{r} = \\int_C T\\cos\\phi\\,ds',
+          },
+          {
+            label: 'Step 2: Evaluate the Dot Product Along the Circular Arc ($ds = \\ell\\,d\\theta$)',
+            content:
+              'Because the cord length $\\ell$ is fixed, $d\\mathbf{r}$ is strictly tangential to the circle while $\\mathbf{T}$ points radially inward toward the pivot. Thus $\\phi = 90^\\circ$ everywhere along the arc and the integrand vanishes identically.',
+            equation:
+              'W_T = \\int_0^{\\theta_{\\max}} T\\cos(90^\\circ)\\,\\ell\\,d\\theta = \\int_0^{\\theta_{\\max}} 0\\,d\\theta = 0',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Distractors',
+            content:
+              'Zero work results strictly from $\\mathbf{T} \\perp d\\mathbf{r}$ at every instant. Neither tension nor speed stays constant during the swing (both decrease as $\\theta$ increases), eliminating the other options.',
+          },
+        ],
       },
       {
         id: 'q1-3',
@@ -231,6 +272,27 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 2,
         explanation:
           'At $\\theta_{\\max} = 90^\\circ$, $\\cos(90^\\circ) = 0$, giving $T = (m+M_0)g(3 - 0) = 3(m+M_0)g$ — triple the static weight due to the centripetal term $(m+M_0)V^2/\\ell = 2(m+M_0)g$.',
+        steps: [
+          {
+            label: 'Step 1: Combine the Swing Work-Energy Integral with Radial Newton’s 2nd Law',
+            content:
+              'Integrating gravity from $y_f = \\ell(1 - \\cos\\theta_{\\max})$ back to $y = 0$ gives $V^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$. At the lowest point, radial Newton’s 2nd Law gives $T - (m + M_0)g = (m + M_0)V^2/\\ell$.',
+            equation:
+              'T = (m + M_0)g + (m + M_0)\\frac{2g\\ell(1 - \\cos\\theta_{\\max})}{\\ell} = (m + M_0)g(3 - 2\\cos\\theta_{\\max})',
+          },
+          {
+            label: 'Step 2: Substitute $\\theta_{\\max} = 90^\\circ$ Explicitly',
+            content:
+              'At $\\theta_{\\max} = 90^\\circ$, the pendulum drops a full vertical distance $y_f = \\ell$ and $\\cos(90^\\circ) = 0$.',
+            equation:
+              'T = (m + M_0)g\\big(3 - 2\\cos 90^\\circ\\big) = (m + M_0)g(3 - 0) = 3(m + M_0)g',
+          },
+          {
+            label: 'Step 3: Verify the Result and Rule Out Distractors',
+            content:
+              'At the bottom, tension supplies both the static weight $(m + M_0)g$ AND the centripetal force $2(m + M_0)g$, totaling $3(m + M_0)g$. Picking $2(m + M_0)g$ forgets to add the static weight, while $(m + M_0)g$ ignores the centripetal acceleration.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -425,6 +487,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Writing $a = v\\frac{dv}{dx}$ cancels the factor of $v$ on both sides, making $dv/dx = -b/m$ constant in space even though $v(t) = v_0 e^{-bt/m}$ decays exponentially in time!',
+        steps: [
+          {
+            label: 'Step 1: Apply Newton’s Second Law and the Chain Rule',
+            content:
+              'Inside the fixed block, $m\\frac{dv}{dt} = -bv$. Because we want stopping distance $L$ rather than elapsed time $t$, rewrite $\\frac{dv}{dt}$ using the chain rule $\\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = v\\frac{dv}{dx}$.',
+            equation: 'm\\frac{dv}{dt} = -bv \\implies m v\\frac{dv}{dx} = -b v',
+          },
+          {
+            label: 'Step 2: Cancel $v > 0$, Separate Variables, and Integrate',
+            content:
+              'While the dart is moving ($v > 0$), dividing both sides by $v$ eliminates velocity from the integrand, leaving a direct separation from $(x = 0, v = v_0)$ to $(x = L, v = 0)$.',
+            equation:
+              '\\int_{v_0}^{0} m\\,dv = \\int_{0}^{L} -b\\,dx \\implies -m v_0 = -b L \\implies L = \\frac{m v_0}{b}',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Distractors',
+            content:
+              'Canceling $v$ via $a = v\\frac{dv}{dx}$ makes $dv/dx = -b/m$ constant in space, yielding the elementary integral. Acceleration $a(t) = -(b/m)v(t)$ is NOT constant in time, and viscous drag is non-conservative (dissipating all kinetic energy), ruling out the other choices.',
+          },
+        ],
       },
       {
         id: 'q2-2',
@@ -438,6 +520,27 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 2,
         explanation:
           'Enclosed mass grows as $r^3$ ($M_{\\text{enc}} = \\int_0^r 4\\pi\\rho r\'^2\\,dr\' = \\frac{4}{3}\\pi\\rho r^3$) while the gravitational law divides by $r^2$, leaving $F(r) \\propto r^3 / r^2 = r$.',
+        steps: [
+          {
+            label: 'Step 1: Apply Newton’s Shell Theorem for $r < R$',
+            content:
+              'For a spherically symmetric planet, outer shells ($r\' > r$) exert zero net force on mass $m$. Only the enclosed mass $M_{\\text{enc}}(r)$ within radius $r$ contributes to $|F(r)| = \\frac{G M_{\\text{enc}}(r) m}{r^2}$.',
+            equation:
+              'M_{\\text{enc}}(r) = \\int_0^r \\rho\\,dV = \\int_0^r \\rho\\,(4\\pi r\'^2)\\,dr\' = \\frac{4}{3}\\pi\\rho r^3',
+          },
+          {
+            label: 'Step 2: Substitute $M_{\\text{enc}}(r)$ Into Universal Gravitation',
+            content:
+              'Insert the evaluated mass integral into Newton’s Law of Gravitation and simplify the powers of $r$.',
+            equation:
+              '|F(r)| = \\frac{G\\left(\\frac{4}{3}\\pi\\rho r^3\\right)m}{r^2} = \\left(\\frac{4}{3}\\pi G\\rho m\\right)r = Cr',
+          },
+          {
+            label: 'Step 3: Identify Linear Scaling and Rule Out Traps',
+            content:
+              'Because $r^3 / r^2 = r$, the interior force magnitude is directly proportional to $r$. Choosing $1/r^2$ mistakenly treats the entire planet mass as enclosed when $r < R$, and choosing $r^3$ forgets the $1/r^2$ denominator.',
+          },
+        ],
       },
       {
         id: 'q2-3',
@@ -451,6 +554,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 2,
         explanation:
           'For $r > R$, $F(r) = -F_R(R/r)^2$. At $r = 3R$, $|F(3R)| = F_R(1/3)^2 = \\frac{1}{9}F_R$.',
+        steps: [
+          {
+            label: 'Step 1: Apply Exterior Universal Gravitation ($r \\ge R$)',
+            content:
+              'Outside the planet ($r > R$), the entire planetary mass $M = \\int_0^R \\rho(4\\pi r\'^2)\\,dr\' = \\frac{4}{3}\\pi\\rho R^3$ is enclosed, so $|F(r)|$ obeys the inverse-square law.',
+            equation: '|F(r)| = \\frac{GMm}{r^2}, \\qquad F_R = |F(R)| = \\frac{GMm}{R^2}',
+          },
+          {
+            label: 'Step 2: Form the Ratio $|F(3R)| / F_R$ and Evaluate',
+            content:
+              'Divide $|F(r)|$ by $F_R$ so the constants $GMm$ cancel, then substitute $r = 3R$.',
+            equation:
+              '\\frac{|F(3R)|}{F_R} = \\left(\\frac{R}{3R}\\right)^2 = \\left(\\frac{1}{3}\\right)^2 = \\frac{1}{9} \\implies |F(3R)| = \\frac{1}{9}F_R',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Scaling Traps',
+            content:
+              'Tripling the radial distance reduces the exterior gravitational force by $3^2 = 9$, giving $\\frac{1}{9}F_R$. Selecting $\\frac{1}{3}F_R$ forgets to square the ratio, and $3F_R$ mistakenly applies the interior linear law $|F(r)| \\propto r$ outside the surface.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -645,6 +768,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Since $bv_t^2 = mg$, at $v = \\frac{1}{2}v_t$ we have $bv^2 = \\frac{1}{4}bv_t^2 = \\frac{1}{4}mg$. Therefore $a = g - \\frac{b}{m}v^2 = g - \\frac{1}{4}g = \\frac{3}{4}g$.',
+        steps: [
+          {
+            label: 'Step 1: Write the Drag ODE and Terminal-Speed Condition',
+            content:
+              'Taking downward as positive, Newton’s 2nd Law gives $m\\frac{dv}{dt} = mg - bv^2$. At terminal speed $v_t$, acceleration is zero ($\\frac{dv}{dt} = 0$), which fixes $\\frac{b}{m}v_t^2 = g$.',
+            equation: 'a = \\frac{dv}{dt} = g - \\frac{b}{m}v^2, \\qquad \\frac{b}{m}v_t^2 = g',
+          },
+          {
+            label: 'Step 2: Substitute $v = \\frac{1}{2}v_t$ Explicitly',
+            content:
+              'Because drag is quadratic in $v$, halving the speed reduces the drag deceleration term to one-quarter of $g$.',
+            equation:
+              'a = g - \\frac{b}{m}\\left(\\frac{1}{2}v_t\\right)^2 = g - \\frac{1}{4}\\left(\\frac{b}{m}v_t^2\\right) = g - \\frac{1}{4}g = \\frac{3}{4}g',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Distractors',
+            content:
+              'The instantaneous acceleration is $\\frac{3}{4}g$. Picking $\\frac{1}{2}g$ mistakenly assumes linear drag ($F_d = bv$), while picking $\\frac{1}{4}g$ reports only the drag deceleration term instead of subtracting it from $g$.',
+          },
+        ],
       },
       {
         id: 'q3-2',
@@ -658,6 +801,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'From $v_t = \\sqrt{mg/b}$, multiplying $m$ by $4$ multiplies $v_t$ by $\\sqrt{4} = 2$.',
+        steps: [
+          {
+            label: 'Step 1: Solve for Terminal Speed from $\\frac{dv}{dt} = 0$',
+            content:
+              'Set $\\frac{dv}{dt} = 0$ in the quadratic drag differential equation $m\\frac{dv}{dt} = mg - bv^2$ and isolate $v_t$.',
+            equation: 'mg - b v_t^2 = 0 \\implies v_t = \\sqrt{\\frac{mg}{b}}',
+          },
+          {
+            label: 'Step 2: Evaluate the Ratio $v_{t,B} / v_{t,A}$ for $m_B = 4m_A$',
+            content:
+              'Since both spheres have identical cross-sectional area (same $b$) and the same $g$, take the ratio of their terminal speeds.',
+            equation:
+              '\\frac{v_{t,B}}{v_{t,A}} = \\sqrt{\\frac{4 m_A g / b}{m_A g / b}} = \\sqrt{4} = 2',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Linear Scaling Traps',
+            content:
+              'Because $v_t \\propto \\sqrt{m}$ under quadratic air drag, $4$ times the mass gives $\\sqrt{4} = 2$ times the terminal speed. Answering $4$ times larger forgets the square root, while claiming the same terminal speed ignores air drag altogether.',
+          },
+        ],
       },
       {
         id: 'q3-3',
@@ -671,6 +834,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Work-Energy relates total work $W_g + W_{\\text{drag}}$ directly to the endpoint kinetic energy $\\Delta K = \\frac{1}{2}mv_t^2$, bypassing the path-dependent integral of $bv^2\\,dy$.',
+        steps: [
+          {
+            label: 'Step 1: Apply the Work-Energy Theorem Over the Full Fall',
+            content:
+              'Across the drop from $(y = 0, v = 0)$ to $(y = h, v = v_t)$, the total work done by gravity and air drag equals the change in kinetic energy: $W_g + W_{\\text{drag}} = \\Delta K$.',
+            equation: 'E_{\\text{diss}} = -W_{\\text{drag}} = W_g - \\Delta K',
+          },
+          {
+            label: 'Step 2: Evaluate the Endpoint Integrals $W_g$ and $\\Delta K$',
+            content:
+              'Because $W_g$ and $\\Delta K$ depend only on the known initial and final states, evaluate both definite integrals directly and substitute $v_t^2 = mg/b$.',
+            equation:
+              'E_{\\text{diss}} = \\int_0^h mg\\,dy - \\int_0^{v_t} m v\\,dv = mgh - \\frac{1}{2}m v_t^2 = mgh - \\frac{m^2 g}{2b}',
+          },
+          {
+            label: 'Step 3: Conclude Why Work-Energy Bypasses $\\int bv(y)^2\\,dy$',
+            content:
+              'Subtracting the final kinetic energy from the gravitational work yields the exact dissipated energy without needing $v(y)$. Assuming $F_d = mg$ overestimates the loss (since $F_d < mg$ before terminal speed), and $v_t h$ does not even have units of energy.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -853,6 +1036,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 0,
         explanation:
           'Velocity reverses direction! The vector change is $v_f - v_i = (-0.18) - (+0.22) = -0.40\\text{ m s}^{-1}$, which has magnitude $0.40\\text{ m s}^{-1}$.',
+        steps: [
+          {
+            label: 'Step 1: Define Signed Velocity Change via the Fundamental Theorem of Calculus',
+            content:
+              'Velocity along the track is a signed 1D vector. By the Fundamental Theorem of Calculus, the net change over $[0.33\\text{ s}, 0.37\\text{ s}]$ is the signed difference between final and initial velocities.',
+            equation: '\\Delta v = \\int_{0.33}^{0.37} a(t)\\,dt = v(0.37) - v(0.33)',
+          },
+          {
+            label: 'Step 2: Substitute the Signed Endpoint Velocities from the Graph',
+            content:
+              'The cart approaches with $v_i = +0.22\\text{ m s}^{-1}$ and rebounds with $v_f = -0.18\\text{ m s}^{-1}$. Preserving both signs yields the true vector change.',
+            equation:
+              '\\Delta v = (-0.18\\text{ m s}^{-1}) - (+0.22\\text{ m s}^{-1}) = -0.40\\text{ m s}^{-1} \\implies |\\Delta v| = 0.40\\text{ m s}^{-1}',
+          },
+          {
+            label: 'Step 3: Conclude and Identify the Sign-Error Trap',
+            content:
+              'Because the cart reverses direction, the collision must first bring $v$ to $0$ ($-0.22\\text{ m s}^{-1}$) and then accelerate it backward ($-0.18\\text{ m s}^{-1}$), giving $|\\Delta v| = 0.40\\text{ m s}^{-1}$. Getting $0.04\\text{ m s}^{-1}$ comes from subtracting speeds $|v_i| - |v_f|$ and ignoring the sign flip.',
+          },
+        ],
       },
       {
         id: 'q4-2',
@@ -866,6 +1069,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Since $F(t) = \\frac{dp}{dt}$, integrating over the collision interval gives $\\Delta p = \\int_{t_1}^{t_2} F(t)\\,dt$, geometrically equal to the shaded area under $F(t)$.',
+        steps: [
+          {
+            label: 'Step 1: Start from Newton’s Second Law in Differential Momentum Form',
+            content:
+              'Net force is the time derivative of linear momentum, $F(t) = \\frac{dp}{dt}$. Separate differentials to isolate $dp = F(t)\\,dt$.',
+            equation: 'F(t) = \\frac{dp}{dt} \\implies dp = F(t)\\,dt',
+          },
+          {
+            label: 'Step 2: Integrate Both Sides Over the Collision Interval $[t_1, t_2]$',
+            content:
+              'Integrating from $t_1 = 0.33\\text{ s}$ to $t_2 = 0.37\\text{ s}$ gives impulse $J = \\Delta p$, which is geometrically the area under the triangular force pulse.',
+            equation:
+              'J = \\Delta p = \\int_{p_i}^{p_f} dp = \\int_{t_1}^{t_2} F(t)\\,dt \\approx \\frac{1}{2}(0.04\\text{ s})(40\\text{ N}) = 0.80\\text{ N}\\cdot\\text{s}',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Derivative/Algebra Traps',
+            content:
+              'Definite integration (area under $F(t)$) produces impulse with units $\\text{N}\\cdot\\text{s} = \\text{kg m s}^{-1}$. Taking the slope $\\frac{dF}{dt}$ or dividing $F_{\\max}$ by $\\Delta t$ gives units of $\\text{N s}^{-1}$, not momentum.',
+          },
+        ],
       },
       {
         id: 'q4-3',
@@ -879,6 +1102,27 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'In an elastic collision with an immovable wall/sensor, the cart would rebound with $|v_f| = |v_i|$ so $\\Delta K = 0$. Because $|v_f| < |v_i|$, kinetic energy is lost.',
+        steps: [
+          {
+            label: 'Step 1: Express Kinetic Energy Change via the Velocity Integral',
+            content:
+              'A collision is elastic if and only if $\\Delta K = 0$ and inelastic if $\\Delta K < 0$. Integrate $mv\\,dv$ between $v_i$ and $v_f$.',
+            equation:
+              '\\Delta K = \\int_{v_i}^{v_f} m v\\,dv = \\frac{1}{2}m\\left(v_f^2 - v_i^2\\right) = \\frac{1}{2}m\\left(|v_f|^2 - |v_i|^2\\right)',
+          },
+          {
+            label: 'Step 2: Evaluate the Sign of $v_f^2 - v_i^2$ from the Graph',
+            content:
+              'Substitute the endpoint speeds $|v_i| = 0.22\\text{ m s}^{-1}$ and $|v_f| = 0.18\\text{ m s}^{-1}$ read directly from the $v(t)$ curve.',
+            equation:
+              'v_f^2 - v_i^2 = (-0.18)^2 - (0.22)^2 = 0.0324 - 0.0484 = -0.016\\text{ m}^2\\text{s}^{-2} < 0 \\implies K_f < K_i',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out Non-Diagnostic Distractors',
+            content:
+              'Because $|v_f| < |v_i|$ directly guarantees $\\Delta K < 0$, mechanical energy was lost and the collision is inelastic. Crossing $v = 0$, having a $40\\text{ N}$ peak force, and lasting $0.04\\text{ s}$ all occur in perfectly elastic rebounds too, so none of those prove inelasticity.',
+          },
+        ],
       },
     ],
     flashcards: [
@@ -1079,6 +1323,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'At rest against the spring, both $v = 0$ and $\\omega = 0$, so ALL initial mechanical energy $2mgh$ (whether temporarily translational or rotational) ends up stored in the spring!',
+        steps: [
+          {
+            label: 'Step 1: Apply the Work-Energy Theorem Over the Full Motion',
+            content:
+              'From release at rest on top of the ramp to instantaneous rest at maximum spring compression $x_m$, static friction does zero work in pure rolling and the massless bumper dissipates zero energy, so $W_g + W_s = \\Delta K_{\\text{tot}} = 0$.',
+            equation: 'W_g + W_s = \\Delta K_{\\text{trans}} + \\Delta K_{\\text{rot}} = (0 - 0) + (0 - 0) = 0',
+          },
+          {
+            label: 'Step 2: Evaluate Both Work Integrals and Solve for $x_m$',
+            content:
+              'Integrate gravitational force $(2m)g$ over vertical drop $h$ and spring force $-kx$ from $0$ to $x_m$.',
+            equation:
+              '\\int_0^h (2m)g\\,dy + \\int_0^{x_m} (-kx)\\,dx = 0 \\implies 2mgh - \\frac{1}{2}k x_m^2 = 0 \\implies x_m = 2\\sqrt{\\frac{mgh}{k}}',
+          },
+          {
+            label: 'Step 3: Conclude Why $I_{\\text{tot}}$ Cancels Out',
+            content:
+              'Although $I_{\\text{tot}} = \\frac{1}{2}mr^2$ slows the cart at the bottom by storing $\\frac{1}{4}mv^2$ in wheel spin, both translational and rotational kinetic energy vanish completely ($v = 0, \\omega = 0$) at $x_m$, transferring $100\\%$ of $2mgh$ into the spring. The tires neither have zero inertia nor stop spinning at the bottom of the ramp.',
+          },
+        ],
       },
       {
         id: 'q5-2',
@@ -1092,6 +1356,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 1,
         explanation:
           'Spring energy is $\\int_0^x kx\'\\,dx\' = \\frac{1}{2}kx^2 \\propto x^2$. At $0.90\\,x_m$, stored energy is $(0.90)^2 = 0.81 = 81\\%$, so $100\\% - 81\\% = 19\\%$ was dissipated.',
+        steps: [
+          {
+            label: 'Step 1: Derive Stored Spring Energy via Integration',
+            content:
+              'The elastic potential energy stored when compressing an ideal spring by $x$ is the definite integral of $kx\'\\,dx\'$, which scales as $x^2$.',
+            equation: 'U_s(x) = -W_s = \\int_0^x k x\'\\,dx\' = \\frac{1}{2}k x^2 \\propto x^2',
+          },
+          {
+            label: 'Step 2: Evaluate the Energy Ratio at $x_m\' = 0.90\\,x_m$',
+            content:
+              'Compare the remaining stored energy $U_s(0.90\\,x_m)$ to the original energy $U_s(x_m)$ and subtract from $100\\%$ to get the percentage dissipated.',
+            equation:
+              '\\frac{U_s(0.90\\,x_m)}{U_s(x_m)} = \\frac{\\frac{1}{2}k(0.90\\,x_m)^2}{\\frac{1}{2}k x_m^2} = (0.90)^2 = 0.81 = 81\\% \\implies \\text{Energy lost} = 100\\% - 81\\% = 19\\%',
+          },
+          {
+            label: 'Step 3: Conclude and Rule Out the $10\\%$ and $81\\%$ Traps',
+            content:
+              'Approximately $19\\%$ of the mechanical energy was lost in the inelastic collision. Choosing $10\\%$ mistakenly assumes spring energy is linear in $x$ rather than quadratic, while $81\\%$ is the fraction remaining rather than the fraction dissipated.',
+          },
+        ],
       },
       {
         id: 'q5-3',
@@ -1105,6 +1389,25 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         correctIndex: 2,
         explanation:
           '$M_{\\text{tot}} = m + 4(m/4) = m + m = 2m$. Missing the factor of $2m$ is the most common mistake on this problem!',
+        steps: [
+          {
+            label: 'Step 1: Set Up the Total System Mass Sum',
+            content:
+              'Total cart mass $M_{\\text{tot}} = \\int_{\\text{cart}} dm$ equals the mass of the cart body plus the sum of all four identical disk tires.',
+            equation: 'M_{\\text{tot}} = m_{\\text{block}} + \\sum_{i=1}^{4} m_{\\text{tire},i}',
+          },
+          {
+            label: 'Step 2: Substitute $m_{\\text{block}} = m$ and $m_{\\text{tire}} = \\frac{m}{4}$',
+            content:
+              'Multiply the single-tire mass $\\frac{m}{4}$ by $4$ and add it to the body mass $m$.',
+            equation: 'M_{\\text{tot}} = m + 4\\left(\\frac{m}{4}\\right) = m + m = 2m',
+          },
+          {
+            label: 'Step 3: Conclude and Avoid the Most Common Mistake',
+            content:
+              'The total cart mass is $2m$, which enters both $W_g = 2mgh$ and $K_{\\text{trans}} = \\frac{1}{2}(2m)v^2 = mv^2$. Selecting $m$ omits the four tires completely, while selecting $\\frac{5}{4}m$ adds only one tire instead of all four.',
+          },
+        ],
       },
     ],
     flashcards: [

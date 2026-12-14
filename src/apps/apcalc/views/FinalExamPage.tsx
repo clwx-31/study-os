@@ -21,6 +21,7 @@ import {
 } from '../utils/testSampler';
 import { MathText } from '../components/MathText';
 import { parseNumericExpression } from '../components/QuizEngine';
+import { WorkedSolutionPanel } from '../components/WorkedSolutionPanel';
 
 interface FinalExamPageProps {
   bestScore: number | null;
@@ -461,31 +462,35 @@ export const FinalExamPage: React.FC<FinalExamPageProps> = ({
                   <MathText text={q.prompt} />
                 </div>
 
-                <div className="mt-3 rounded-xl bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
-                  {q.type === 'mcq' && q.choices && q.correctIndex !== undefined && (
-                    <div className="mb-1.5 space-y-0.5">
-                      <div className="font-semibold text-emerald-700 dark:text-emerald-400">
-                        Correct Answer: <MathText text={q.choices[q.correctIndex]} />
-                      </div>
-                      {!ok && (
-                        <div className="text-rose-600 dark:text-rose-400">
-                          Your Selection:{' '}
-                          {mcqAnswers[q.id] !== undefined ? (
-                            <MathText text={q.choices[mcqAnswers[q.id]]} />
-                          ) : (
-                            'No answer selected'
-                          )}
-                        </div>
+                <div className="mt-3 space-y-2.5">
+                  {q.type === 'mcq' && q.choices && q.correctIndex !== undefined && !ok && (
+                    <div className="rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2 text-xs text-rose-800 dark:border-rose-800/50 dark:bg-rose-950/30 dark:text-rose-200">
+                      <strong>Your Selection:</strong>{' '}
+                      {mcqAnswers[q.id] !== undefined ? (
+                        <MathText text={q.choices[mcqAnswers[q.id]]} />
+                      ) : (
+                        'No answer selected'
                       )}
                     </div>
                   )}
-                  {q.type === 'numeric' && q.numericDisplay && (
-                    <div className="mb-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
-                      Correct Answer: <MathText text={q.numericDisplay} /> (Your entry:{' '}
-                      <span className="font-mono">{numAnswers[q.id] || 'blank'}</span>)
+                  {q.type === 'numeric' && !ok && (
+                    <div className="rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2 text-xs text-rose-800 dark:border-rose-800/50 dark:bg-rose-950/30 dark:text-rose-200">
+                      <strong>Your Entry:</strong>{' '}
+                      <span className="font-mono">{numAnswers[q.id] || 'blank'}</span>
                     </div>
                   )}
-                  <MathText text={q.explanation} />
+                  <WorkedSolutionPanel
+                    key={q.id}
+                    steps={q.solutionSteps}
+                    explanation={q.explanation}
+                    finalAnswer={
+                      q.type === 'mcq' && q.choices && q.correctIndex !== undefined
+                        ? q.choices[q.correctIndex]
+                        : q.numericDisplay
+                    }
+                    takeaway={q.takeaway}
+                    compact
+                  />
                 </div>
               </div>
             );
