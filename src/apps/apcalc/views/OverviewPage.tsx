@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Download,
   FileText,
+  Film,
   FunctionSquare,
   Laptop,
   RotateCcw,
@@ -65,12 +66,20 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onNavigate('computer-only')}
+                onClick={() => onNavigate('lectures')}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
               >
-                <Laptop className="h-3.5 w-3.5" />
-                Computer-Only Mode (All 6 Units)
+                <Film className="h-3.5 w-3.5" />
+                Watch 6 Concept Videos (15–20m)
                 <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('computer-only')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-slate-400 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-slate-100 dark:hover:bg-white/[0.08]"
+              >
+                <Laptop className="h-3.5 w-3.5" />
+                Computer-Only Mode
               </button>
               <button
                 type="button"
@@ -78,7 +87,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-slate-400 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-slate-100 dark:hover:bg-white/[0.08]"
               >
                 <Award className="h-3.5 w-3.5" />
-                Take Semester Exam (30–45m)
+                Semester Exam (30–45m)
               </button>
               <a
                 href={pdfUrl}

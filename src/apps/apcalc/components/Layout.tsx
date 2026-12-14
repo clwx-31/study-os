@@ -5,6 +5,7 @@ import {
   Compass,
   Download,
   FileText,
+  Film,
   FunctionSquare,
   Laptop,
   Menu,
@@ -105,6 +106,26 @@ export const Layout: React.FC<LayoutProps> = ({
             <span className="flex items-center gap-2">
               <Compass className="h-3.5 w-3.5 opacity-75" />
               Overview
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => go('lectures')}
+            className={navItemClass(activeRoute === 'lectures')}
+          >
+            <span className="flex items-center gap-2">
+              <Film className="h-3.5 w-3.5 opacity-75" />
+              Video Lectures
+            </span>
+            <span
+              className={`rounded px-1.5 py-0.2 font-mono text-[9px] font-semibold uppercase ${
+                activeRoute === 'lectures'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
+              }`}
+            >
+              6 vids
             </span>
           </button>
 

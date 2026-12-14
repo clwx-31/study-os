@@ -1,5 +1,6 @@
 export type RouteId =
   | 'overview'
+  | 'lectures'
   | 'computer-only'
   | 'unit-5-prep'
   | 'module-1'

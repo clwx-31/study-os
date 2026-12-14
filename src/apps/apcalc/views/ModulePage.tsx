@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   ClipboardCheck,
   Dumbbell,
+  Film,
   Laptop,
   Lightbulb,
 } from 'lucide-react';
@@ -86,7 +87,7 @@ export const ModulePage: React.FC<ModulePageProps> = ({
         </p>
 
         {/* Sleek Apple Segmented Sub-Tab Switcher */}
-        <div className="pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
           <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-slate-200/90 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
             {(
               [
@@ -115,6 +116,15 @@ export const ModulePage: React.FC<ModulePageProps> = ({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('lectures')}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-blue-500/25 bg-blue-500/[0.08] px-3.5 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-500/15 dark:text-blue-300"
+          >
+            <Film className="h-3.5 w-3.5" />
+            Watch Concept Videos
+          </button>
         </div>
       </header>
 

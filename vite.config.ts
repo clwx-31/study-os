@@ -13,6 +13,7 @@ export default defineConfig({
           if (id.includes('node_modules/katex')) return 'katex';
           if (id.includes('node_modules/lucide-react')) return 'icons';
           if (id.includes('/src/apps/apcalc/data/practiceBank/')) return 'apcalc-bank';
+          if (id.includes('/src/apps/apcalc/lectures/')) return 'apcalc-lectures';
           if (id.includes('/src/apps/apcalc/unit5/')) return 'apcalc-unit5';
           if (id.includes('/src/apps/physics/')) return 'physics-lab';
           return undefined;

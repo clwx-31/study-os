@@ -14,9 +14,11 @@ import { FormulaModal, FormulaSheetContent } from './views/FormulaSheetView';
 import { FinalExamPage } from './views/FinalExamPage';
 import { ComputerOnlyPage } from './views/ComputerOnlyPage';
 import { Unit5TestPrepPage } from './unit5/Unit5TestPrepPage';
+import { LecturesPage } from './lectures/LecturesPage';
 
 const VALID_ROUTES: RouteId[] = [
   'overview',
+  'lectures',
   'computer-only',
   'unit-5-prep',
   'module-1',
@@ -31,8 +33,15 @@ const VALID_ROUTES: RouteId[] = [
 ];
 
 function sanitizeRoute(raw?: string): RouteId {
-  if (raw && VALID_ROUTES.includes(raw as RouteId)) return raw as RouteId;
+  if (!raw) return 'overview';
+  const base = raw.split('/')[0];
+  if (VALID_ROUTES.includes(base as RouteId)) return base as RouteId;
   return 'overview';
+}
+
+function extractLectureId(raw?: string): string | undefined {
+  if (!raw || !raw.startsWith('lectures/')) return undefined;
+  return raw.slice('lectures/'.length);
 }
 
 export interface ApCalcAppProps {
@@ -110,6 +119,13 @@ export const ApCalcApp: React.FC<ApCalcAppProps> = ({
           getMasteryPercent={getMasteryPercent}
           onNavigate={navigate}
           onResetProgress={resetProgress}
+        />
+      )}
+
+      {activeRoute === 'lectures' && (
+        <LecturesPage
+          initialLectureId={extractLectureId(subRoute)}
+          onNavigate={navigate}
         />
       )}
 

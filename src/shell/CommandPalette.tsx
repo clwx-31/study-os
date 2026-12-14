@@ -77,6 +77,15 @@ const ITEMS: PaletteItem[] = [
     route: { section: 'final', course: 'apcalc', subRoute: 'overview' },
   },
   {
+    id: 'final-calc-lectures',
+    group: 'Final — AP Calculus AB',
+    title: 'AP Calc — 6 Narrated Concept Videos (15–20 min each)',
+    subtitle: 'Units 1–5 full concept walkthroughs + 6th Cumulative Final Review video',
+    keywords: 'video lecture videos narrated watch lessons review',
+    icon: 'calc',
+    route: { section: 'final', course: 'apcalc', subRoute: 'lectures' },
+  },
+  {
     id: 'final-calc-exam',
     group: 'Final — AP Calculus AB',
     title: 'AP Calc — Cumulative Semester Practice Exam (30–45 min)',
