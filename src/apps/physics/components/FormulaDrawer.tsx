@@ -43,10 +43,10 @@ export const FormulaDrawer: React.FC<Props> = ({ open, onClose }) => {
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                IB Physics SL Calculus Formula Sheet
+                IB Physics SL Formula Sheet
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                First-Principles Differential & Integral Mechanics Reference
+                IB Data Booklet Equations + Gentle Calculus Reference
               </p>
             </div>
           </div>
@@ -59,11 +59,11 @@ export const FormulaDrawer: React.FC<Props> = ({ open, onClose }) => {
           </button>
         </div>
 
-        {/* Zero SUVAT Policy Banner */}
-        <div className="border-b border-slate-200 dark:border-slate-800 bg-amber-50/80 dark:bg-amber-500/10 px-5 py-2.5 flex items-center gap-2.5 text-xs text-amber-900 dark:text-amber-300">
-          <ShieldAlert className="h-4 w-4 shrink-0" />
+        {/* IB SL Approach Banner */}
+        <div className="border-b border-slate-200 dark:border-slate-800 bg-violet-50/80 dark:bg-violet-500/10 px-5 py-2.5 flex items-center gap-2.5 text-xs text-violet-900 dark:text-violet-200">
+          <ShieldAlert className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
           <span>
-            <strong>Zero-SUVAT Policy:</strong> Every kinematic and dynamical result on this site is derived explicitly by differentiation and definite integration from first principles.
+            <strong>IB Physics SL Method:</strong> Solutions prioritize IB Data Booklet formulas (SUVAT, forces, energy, momentum, orbits) and only bring in basic derivatives or integrals where they are intuitive and directly helpful.
           </span>
         </div>
 

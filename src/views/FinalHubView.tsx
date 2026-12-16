@@ -49,8 +49,8 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
               IB Physics SL
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              First-Principles Calculus Mechanics Lab (Zero SUVAT) covering all 10 final review
-              worksheets with live 60fps physics simulations and step diagrams.
+              IB Physics SL Mechanics Study Lab covering all 10 final review problems with IB SL
+              LaTeX walkthroughs, workable diagrams, and 60fps physics simulations.
             </p>
 
             {/* Live Stats */}

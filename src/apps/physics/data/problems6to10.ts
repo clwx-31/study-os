@@ -1,23 +1,27 @@
 import { ProblemData } from '../types';
 
 export const PROBLEMS_6_TO_10: ProblemData[] = [
+  // =========================================================================
+  // PROBLEM 6: BLOCK SLIDING ON LONG SLAB
+  // =========================================================================
   {
     id: 6,
     slug: 'block-on-slab-friction',
     title: 'Block Sliding on Long Slab',
-    subtitle: 'Coupled FBDs, Momentum Conservation & Calculus Chain-Rule Kinematics',
+    subtitle: 'Action–Reaction Friction FBD, Momentum Conservation, SUVAT & Work Done by Friction',
     worksheetTag: 'Mech 1 — Block on Slab Friction',
-    ibTopics: ['A.2', 'A.3'],
+    ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
-      'A.2 Forces, Newton’s 3rd Law Friction Pairs & Momentum Conservation; A.3 Work-Energy Theorem.',
-    calculusPreview: '\\int_{P_i}^{P_f} dP_x = 0, \\quad \\int_0^{v_f} v_S\\,dv_S = \\int_0^{x_S} a_S\\,dx_S, \\quad W_f = \\int_0^{x_S} f_k\\,dx',
+      'IB SL A.2 Momentum Conservation & Friction FBD ($F_f = \\mu_k N$), A.1 SUVAT ($v^2 = u^2 + 2as$), A.3 Work-Energy Theorem ($W = F s = \\Delta E_k$).',
+    calculusPreview:
+      'M_B v_0 = (M_B + M_S)v_f, \\qquad a_S = \\frac{\\mu_k M_B g}{M_S}, \\qquad v_f^2 = 2 a_S x_S',
     statement:
       'A small block of mass $M_B = 0.50\\text{ kg}$ is placed on a long slab of mass $M_S = 3.0\\text{ kg}$. Initially, the slab is at rest and the block has a speed $v_0 = 4.0\\text{ m s}^{-1}$ to the right. The coefficient of kinetic friction between the block and the slab is $\\mu_k = 0.20$, and there is no friction between the slab and the horizontal floor on which it moves. At some moment later, before the block reaches the right end of the slab, both the block and the slab attain identical speeds $v_f$.',
     givenSummary: [
       'Block mass $M_B = 0.50\\text{ kg}$, initial velocity $v_0 = 4.0\\text{ m s}^{-1}$ right',
-      'Slab mass $M_S = 3.0\\text{ kg}$, initially at rest ($v_{S,0} = 0$)',
+      'Slab mass $M_S = 3.0\\text{ kg}$, initially at rest ($u_S = 0$)',
       'Kinetic friction coefficient between block and slab: $\\mu_k = 0.20$; frictionless floor',
-      'Standard IB gravitational acceleration $g = 9.8\\text{ m s}^{-2}$',
+      'IB standard gravitational field strength $g = 9.8\\text{ m s}^{-2}$',
     ],
     parts: [
       {
@@ -29,13 +33,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '6a-1',
             phase: 'Diagram',
-            title: 'Coupled Free-Body Diagrams (Newton’s Third Law Pairs)',
+            title: 'Free-Body Diagrams with Newton’s 3rd Law Pairs',
             explanation:
-              'On the **Block**: weight $M_B g$ downward, upward normal force $N_B$ from the slab, and kinetic friction $f_k$ to the **left** (opposing its rightward motion relative to the slab). On the **Slab**: weight $M_S g$ downward, downward normal force $N_B$ pushed by the block, upward normal force $N_{\\text{floor}}$ from the floor, and kinetic friction $f_k$ to the **right** (the Newton’s Third Law reaction force accelerating the slab forward!).',
+              '**On the block ($M_B$):** Weight $M_B g$ down, normal force $N_B$ up, and kinetic friction $f_k$ **to the left** (opposing its rightward slide). **On the slab ($M_S$):** Weight $M_S g$ down, downward contact normal $N_B$ from the block, upward floor normal $N_{\\text{floor}} = (M_B + M_S)g$, and kinetic friction $f_k$ **to the right** (Newton’s 3rd Law partner—this is what accelerates the slab forward!).',
             diagramType: 'fbd-p6',
           },
         ],
-        finalAnswer: '\\text{Block: } M_B g \\downarrow, N_B \\uparrow, f_k \\leftarrow \\quad | \\quad \\text{Slab: } M_S g \\downarrow, N_B \\downarrow, N_{\\text{floor}} \\uparrow, f_k \\rightarrow',
+        finalAnswer:
+          '\\text{Block: } M_B g \\downarrow,\\; N_B \\uparrow,\\; f_k \\leftarrow \\qquad | \\qquad \\text{Slab: } M_S g \\downarrow,\\; N_B \\downarrow,\\; N_{\\text{floor}} \\uparrow,\\; f_k \\rightarrow',
       },
       {
         id: 'b',
@@ -45,33 +50,22 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '6b-1',
             phase: 'Principle',
-            title: 'Zero Net External Horizontal Force on the Block-Slab System',
+            title: 'Apply IB SL Conservation of Horizontal Momentum',
             explanation:
-              'The horizontal floor is frictionless, and the friction pair $\\pm f_k$ is purely internal to the block-slab system. Hence the total horizontal momentum has zero time derivative.',
-            equations: [
-              '\\sum F_{\\text{ext},x} = \\frac{dP_x}{dt} = 0',
-            ],
+              'Because the floor is frictionless, no net horizontal external force acts on the block + slab system (the friction forces $-f_k$ and $+f_k$ are internal and cancel). Therefore total horizontal momentum is conserved:',
+            equations: ['p_{\\text{before}} = p_{\\text{after}} \\implies M_B v_0 + 0 = (M_B + M_S)v_f'],
           },
           {
             id: '6b-2',
-            phase: 'Integral Setup',
-            title: 'Integrate Momentum Conservation from Initial to Final State',
-            explanation: 'Integrate $dP_x = 0$ from $P_i = M_B v_0$ to $P_f = (M_B + M_S)v_f$.',
+            phase: 'Substitution',
+            title: 'Substitute Given Masses and Initial Speed',
+            explanation: 'Plug in $M_B = 0.50\\text{ kg}$, $M_S = 3.0\\text{ kg}$, and $v_0 = 4.0\\text{ m s}^{-1}$:',
             equations: [
-              '\\int_{P_i}^{P_f} dP_x = 0 \\implies M_B v_0 = (M_B + M_S)v_f',
-            ],
-          },
-          {
-            id: '6b-3',
-            phase: 'Result',
-            title: 'Substitute Numerical Values and Solve for $v_f$',
-            explanation: 'Plug in $M_B = 0.50\\text{ kg}$, $M_S = 3.0\\text{ kg}$, and $v_0 = 4.0\\text{ m s}^{-1}$.',
-            equations: [
-              'v_f = \\frac{M_B v_0}{M_B + M_S} = \\frac{(0.50\\text{ kg})(4.0\\text{ m s}^{-1})}{0.50\\text{ kg} + 3.0\\text{ kg}} = \\frac{2.0}{3.5} = \\frac{4}{7}\\text{ m s}^{-1} \\approx 0.571\\text{ m s}^{-1}',
+              'v_f = \\frac{M_B v_0}{M_B + M_S} = \\frac{(0.50)(4.0)}{0.50 + 3.0} = \\frac{2.0}{3.5} \\approx 0.571\\text{ m s}^{-1}',
             ],
           },
         ],
-        finalAnswer: 'v_f = \\frac{4}{7}\\text{ m s}^{-1} \\approx 0.571\\text{ m s}^{-1}',
+        finalAnswer: 'v_f = 0.57\\text{ m s}^{-1}',
       },
       {
         id: 'c',
@@ -81,169 +75,110 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '6c-1',
             phase: 'Substitution',
-            title: 'Compute Kinetic Friction Force on the Slab',
+            title: 'Find Friction Force $f_k$ and Slab Acceleration $a_S$',
             explanation:
-              'Vertical equilibrium on the block gives $N_B = M_B g$. Using $g = 9.8\\text{ m s}^{-2}$, find the constant forward friction force $f_k$ acting on the slab.',
+              'The normal force between the block and slab is $N_B = M_B g$, so kinetic friction is constant:',
             equations: [
-              'f_k = \\mu_k N_B = \\mu_k M_B g = (0.20)(0.50\\text{ kg})(9.8\\text{ m s}^{-2}) = 0.98\\text{ N}',
+              'f_k = \\mu_k M_B g = (0.20)(0.50)(9.8) = 0.98\\text{ N}',
+              'a_S = \\frac{f_k}{M_S} = \\frac{0.98}{3.0} \\approx 0.327\\text{ m s}^{-2}',
             ],
           },
           {
             id: '6c-2',
-            phase: 'Principle',
-            title: 'Slab Acceleration via Newton’s 2nd Law & Chain Rule (Zero SUVAT)',
-            explanation:
-              'Express the slab’s acceleration $a_S = \\frac{dv_S}{dt}$ using the chain rule $\\frac{dv_S}{dt} = v_S\\frac{dv_S}{dx_S}$.',
-            equations: [
-              'a_S = v_S\\frac{dv_S}{dx_S} = \\frac{f_k}{M_S} = \\frac{0.98\\text{ N}}{3.0\\text{ kg}} \\approx 0.3267\\text{ m s}^{-2}',
-            ],
-          },
-          {
-            id: '6c-3',
-            phase: 'Integral Setup',
-            title: 'Separate Variables and Integrate with Exact Limits',
-            explanation: 'Integrate from initial rest $(x_S = 0, v_S = 0)$ to $(x_S, v_f)$.',
-            equations: [
-              '\\int_0^{v_f} v_S\\,dv_S = \\int_0^{x_S} a_S\\,dx_S',
-            ],
-          },
-          {
-            id: '6c-4',
             phase: 'Evaluation',
-            title: 'Evaluate Both Antiderivatives and Solve for $x_S$',
-            explanation: 'Evaluate the definite integrals and substitute $v_f = 4/7\\text{ m s}^{-1}$ and $a_S = 0.98/3.0\\text{ m s}^{-2}$.',
+            title: 'Use IB SL SUVAT ($v^2 = u^2 + 2as$) Directly!',
+            explanation:
+              'Because $a_S$ is constant and the slab starts from rest ($u_S = 0$), plug straight into $v_f^2 = u_S^2 + 2 a_S x_S$:',
             equations: [
-              '\\left[\\frac{1}{2}v_S^2\\right]_0^{v_f} = a_S\\Big[x_S\\Big]_0^{x_S} \\implies \\frac{1}{2}v_f^2 = a_S x_S',
-              'x_S = \\frac{v_f^2}{2a_S} = \\frac{(4/7)^2}{2(0.98/3.0)} = \\frac{0.32653}{0.65333} \\approx 0.500\\text{ m}',
+              'x_S = \\frac{v_f^2 - 0}{2 a_S} = \\frac{(0.5714)^2}{2(0.3267)} = \\frac{0.3265}{0.6533} \\approx 0.50\\text{ m}',
             ],
+            note: 'Super clean double-check via IB SL Work-Energy on the slab: $f_k x_S = \\frac{1}{2}M_S v_f^2 \\implies x_S = \\frac{0.49\\text{ J}}{0.98\\text{ N}} = 0.50\\text{ m}$!',
           },
         ],
-        finalAnswer: 'x_S \\approx 0.500\\text{ m}',
+        finalAnswer: 'x_S = 0.50\\text{ m}',
       },
       {
         id: 'd',
         label: '(d)',
-        prompt: 'Calculate the work done by friction on the slab from the beginning of its motion until it reaches $v_f$.',
+        prompt:
+          'Calculate the work done by friction on the slab from the beginning of its motion until it reaches $v_f$.',
         steps: [
           {
             id: '6d-1',
-            phase: 'Integral Setup',
-            title: 'Direct Line Integral of Friction Force Over Slab Displacement',
+            phase: 'Evaluation',
+            title: 'Use IB SL Work ($W = F s\\cos\\theta$) — Check with $\\Delta E_k$',
             explanation:
-              'Friction on the slab points to the right, in the exact same direction as the slab’s displacement $dx$, so it does **positive** work on the slab!',
+              'Friction pushes the slab **to the right**, in the **same direction** as its displacement ($\\theta = 0^\\circ, \\cos 0^\\circ = +1$), so friction does **positive** work on the slab:',
             equations: [
-              'W_f = \\int_0^{x_S} f_k\\,dx = f_k\\Big[x\\Big]_0^{x_S} = f_k x_S = (0.98\\text{ N})(0.500\\text{ m}) \\approx 0.490\\text{ J}',
+              'W_{f\\text{ on slab}} = f_k x_S \\cos 0^\\circ = (0.98\\text{ N})(0.50\\text{ m}) = +0.49\\text{ J}',
             ],
           },
           {
             id: '6d-2',
             phase: 'Result',
-            title: 'Independent Cross-Check via Work-Energy Integral',
-            explanation:
-              'Verify that the net work on the slab equals its kinetic energy gain $\\Delta K_S = \\int_0^{v_f} M_S v_S\\,dv_S$.',
+            title: 'Verify with the Work-Energy Theorem ($W_{\\text{net}} = \\Delta E_k$)',
+            explanation: 'Since friction is the only horizontal force on the slab, work done must equal its kinetic energy gain:',
             equations: [
-              'W_f = \\Delta K_S = \\int_0^{v_f} M_S v_S\\,dv_S = \\frac{1}{2}M_S v_f^2 = \\frac{1}{2}(3.0\\text{ kg})\\left(\\frac{4}{7}\\text{ m s}^{-1}\\right)^2 \\approx 0.490\\text{ J}',
+              '\\Delta E_{k,\\text{slab}} = \\frac{1}{2}M_S v_f^2 - 0 = \\frac{1}{2}(3.0)(0.5714)^2 = +0.49\\text{ J}',
             ],
-            note: 'Notice that friction does $+0.490\\text{ J}$ of positive work on the slab, while doing much larger negative work on the faster-moving block — so net thermal energy is still dissipated overall!',
           },
         ],
-        finalAnswer: 'W_f \\approx 0.490\\text{ J}',
+        finalAnswer: 'W_{f \\text{ on slab}} = +0.49\\text{ J}',
       },
     ],
     quiz: [
       {
         id: 'q6-1',
-        question: 'Can kinetic friction ever do POSITIVE work on an object?',
+        question: 'What is the sign of the work done by kinetic friction on the slab as it speeds up?',
         options: [
-          'No, friction always does negative work on every object.',
-          'Yes! On the slab, kinetic friction points in the direction of the slab’s displacement, so $W_f = \\int_0^{x_S} (+f_k)\\,dx = +0.490\\text{ J} > 0$.',
-          'Only if the floor also has friction.',
-          'Only when $v_f = 0$.',
+          'Negative, because friction always does negative work.',
+          'Positive, because friction acts rightward in the same direction as the slab’s displacement.',
+          'Zero, because the floor is frictionless.',
+          'Negative, because total mechanical energy of the system decreases.',
         ],
         correctIndex: 1,
         explanation:
-          'Kinetic friction opposes RELATIVE slipping between surfaces, not necessarily absolute velocity. It pushes the slab forward in the direction of its motion, doing $+0.490\\text{ J}$ of positive work on the slab.',
+          'Friction on the slab points right—in the direction the slab moves ($\\cos 0^\\circ = +1$)—accelerating it from rest and doing $+0.49\\text{ J}$ of positive work.',
         steps: [
           {
-            label: 'Step 1: Identify the work integral and friction direction',
-            content:
-              'Work along a 1D path is the line integral $W_f = \\int \\mathbf{f}_k \\cdot d\\mathbf{x} = \\int f_k \\cos\\phi\\,dx$. Kinetic friction opposes relative slipping: because the block slides rightward over the slab, the block pushes the slab rightward ($+f_k$)—in the exact same direction as the slab’s displacement ($\\phi = 0^\\circ$).',
-            equation: 'W_f = \\int_0^{x_S} \\mathbf{f}_k \\cdot d\\mathbf{x} = \\int_0^{x_S} (+f_k)\\cos(0^\\circ)\\,dx',
-          },
-          {
-            label: 'Step 2: Evaluate the definite work integral on the slab',
-            content:
-              'With constant $f_k = \\mu_k M_B g = (0.20)(0.50)(9.8) = 0.98\\text{ N}$ over $x_S \\approx 0.500\\text{ m}$, integrate from $0$ to $x_S$ (which also matches the work-energy integral $\\Delta K_S = \\int_0^{v_f} M_S v_S\\,dv_S$).',
-            equation: 'W_f = f_k\\Big[x\\Big]_0^{x_S} = (0.98\\text{ N})(0.500\\text{ m}) = +0.490\\text{ J} = \\frac{1}{2}M_S v_f^2 > 0',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the "always negative" trap',
-            content:
-              'Option B is correct: kinetic friction does $+0.490\\text{ J}$ of positive work on the slab, accelerating it from rest to $v_f = \\frac{4}{7}\\text{ m s}^{-1}$. Option A is the classic misconception—while net friction work on the combined block-slab system is negative ($-f_k x_{\\text{rel}} < 0$), friction on an individual body does positive work whenever it points along that body’s displacement.',
+            label: 'Step 1: Check Angle Between Force and Displacement',
+            content: 'Friction accelerates the slab to the right, so $\\theta = 0^\\circ$:',
+            equation: 'W = f_k x_S \\cos 0^\\circ = +0.49\\text{ J} > 0',
           },
         ],
       },
       {
         id: 'q6-2',
-        question: 'Why does the slab’s free-body diagram include a downward normal force $N_B$ in addition to its own weight $M_S g$?',
-        options: [
-          'Because the floor pushes downward on the slab.',
-          'By Newton’s Third Law: since the slab pushes upward on the block with $N_B$, the block must push downward on the slab with equal magnitude $N_B$.',
-          'Because the block is accelerating downward.',
-          'Because kinetic friction acts vertically.',
-        ],
-        correctIndex: 1,
+        question: 'What is the magnitude of the upward normal force exerted by the floor on the slab?',
+        options: ['$M_S g$', '$M_B g$', '$(M_B + M_S)g$', '$(M_S - M_B)g$'],
+        correctIndex: 2,
         explanation:
-          'Every contact interaction comes in an equal-and-opposite Third Law pair: the block pushes down on the slab with $N_B = M_B g$, so the floor supports $N_{\\text{floor}} = (M_B + M_S)g$.',
+          'Vertically, the slab feels its own weight $M_S g$ plus the downward contact normal $N_B = M_B g$ from the block, so the floor pushes up with $(M_B + M_S)g$.',
         steps: [
           {
-            label: 'Step 1: Apply Newton’s Second and Third Laws at the block-slab interface',
-            content:
-              'Vertical equilibrium on the block ($\\sum F_{B,y} = M_B\\frac{d^2y_B}{dt^2} = 0$) requires an upward normal force $N_B = M_B g$ exerted by the slab on the block. By Newton’s Third Law, contact forces always come in equal-and-opposite action–reaction pairs.',
-            equation: '\\mathbf{N}_{\\text{block on slab}} = -\\mathbf{N}_{\\text{slab on block}} \\implies N_B = M_B g\\;(\\text{downward on slab})',
-          },
-          {
-            label: 'Step 2: Write vertical equilibrium for the slab',
-            content:
-              'Setting the slab’s vertical acceleration $\\frac{d^2y_S}{dt^2} = 0$ balances the upward floor normal force $N_{\\text{floor}}$ against both the slab’s own weight $M_S g$ and the downward contact push $N_B$ from the block.',
-            equation: '\\sum F_{S,y} = N_{\\text{floor}} - M_S g - N_B = 0 \\implies N_{\\text{floor}} = (M_S + M_B)g',
-          },
-          {
-            label: 'Step 3: Conclude and eliminate the distractors',
-            content:
-              'Option B is correct because the downward $N_B$ on the slab is the exact Newton’s Third Law reaction to the upward $N_B$ on the block. Option A fails because a floor can only push upward on a resting slab, and Options C–D fail because $\\frac{d^2y}{dt^2} = 0$ and kinetic friction acts strictly horizontally.',
+            label: 'Step 1: Vertical Equilibrium on the Slab',
+            content: 'Upward forces equal downward forces on the slab:',
+            equation: 'N_{\\text{floor}} = M_S g + N_B = (M_S + M_B)g',
           },
         ],
       },
       {
         id: 'q6-3',
-        question: 'In part (c), which calculus relation directly connects the slab’s velocity $v_S$ to its displacement $x_S$ without solving for time $t$?',
+        question: 'Which IB SL SUVAT equation finds the slab distance $x_S$ most directly once $v_f$ and $a_S$ are known?',
         options: [
-          '$\\int a_S\\,dt = x_S$',
-          '$a_S = v_S\\frac{dv_S}{dx_S} \\implies \\int_0^{v_f} v_S\\,dv_S = \\int_0^{x_S} a_S\\,dx_S$',
-          '$\\frac{dx_S}{dv_S} = a_S$',
-          '$\\int_0^{v_f} M_S\\,dv_S = x_S$',
+          '$v = u + at$',
+          '$v^2 = u^2 + 2as$',
+          '$s = ut$',
+          '$F = ma$',
         ],
         correctIndex: 1,
         explanation:
-          'Applying the chain rule $a_S = \\frac{dv_S}{dt} = v_S\\frac{dv_S}{dx_S}$ and integrating from $0$ to $v_f$ and $0$ to $x_S$ yields $\\frac{1}{2}v_f^2 = a_S x_S$ directly from calculus.',
+          'Because we know $u = 0$, $v = v_f$, and constant $a = a_S$ without needing time $t$, $v^2 = u^2 + 2as$ gives $x_S = v_f^2 / (2a_S)$ in one line.',
         steps: [
           {
-            label: 'Step 1: Apply the chain rule to eliminate time $t$',
-            content:
-              'Start from Newton’s Second Law $a_S = \\frac{dv_S}{dt} = \\frac{f_k}{M_S}$ and rewrite the time derivative in terms of position $x_S$ using the chain rule and $v_S = \\frac{dx_S}{dt}$.',
-            equation: 'a_S = \\frac{dv_S}{dt} = \\frac{dv_S}{dx_S}\\frac{dx_S}{dt} = v_S\\frac{dv_S}{dx_S}',
-          },
-          {
-            label: 'Step 2: Separate variables and integrate with exact limits',
-            content:
-              'Multiply both sides by $dx_S$ and integrate from initial rest $(x_S = 0, v_S = 0)$ to $(x_S, v_f)$ to solve directly for $x_S$.',
-            equation: '\\int_0^{v_f} v_S\\,dv_S = \\int_0^{x_S} a_S\\,dx_S \\implies \\left[\\frac{1}{2}v_S^2\\right]_0^{v_f} = a_S\\Big[x_S\\Big]_0^{x_S} \\implies x_S = \\frac{v_f^2}{2a_S}',
-          },
-          {
-            label: 'Step 3: Conclude and check units of the distractors',
-            content:
-              'Option B is the exact separable chain-rule integral that yields $x_S \\approx 0.500\\text{ m}$ without ever computing time $t$. Option A is dimensionally wrong because $\\int a_S\\,dt = \\Delta v_S$ (velocity, not position), and Options C–D have inconsistent units ($\\text{s}$ and $\\text{kg m s}^{-1}$).',
+            label: 'Step 1: Pick the Time-Independent SUVAT Formula',
+            content: 'Use $v^2 = u^2 + 2as$ with $u = 0$:',
+            equation: 'x_S = \\frac{v_f^2}{2a_S} = \\frac{(0.571)^2}{2(0.327)} = 0.50\\text{ m}',
           },
         ],
       },
@@ -251,28 +186,32 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc6-1',
-        front: 'Momentum conservation for sliding block-on-slab (frictionless floor)',
-        back: 'Internal friction cancels in the two-body system ($\\sum F_{\\text{ext},x} = \\frac{dP_x}{dt} = 0$), so $M_B v_0 = (M_B + M_S)v_f$.',
-        equation: 'v_f = \\frac{M_B}{M_B + M_S}v_0 = \\frac{4}{7}\\text{ m s}^{-1}',
+        front: 'Direction of kinetic friction on the block vs. on the slab (Problem 6)',
+        back: 'Left on the block (slowing it down) and RIGHT on the slab (Newton’s 3rd Law pair, speeding the slab up!).',
+        equation: 'f_k = \\mu_k M_B g',
       },
       {
         id: 'fc6-2',
-        front: 'Two independent calculus methods to find $W_f$ on the slab',
-        back: 'Method 1: Direct force integral $\\int_0^{x_S} f_k\\,dx$. Method 2: Work-Energy integral $\\int_0^{v_f} M_S v_S\\,dv_S = \\frac{1}{2}M_S v_f^2$.',
-        equation: 'W_f = f_k x_S = \\frac{1}{2}M_S v_f^2 \\approx 0.490\\text{ J}',
+        front: 'Fast IB SL double-check for work done by friction on the slab',
+        back: 'Both $W = f_k x_S$ and $\\Delta E_k = \\frac{1}{2}M_S v_f^2$ must give the exact same answer ($+0.49\\text{ J}$).',
+        equation: 'W = f_k x_S = \\frac{1}{2}M_S v_f^2 = +0.49\\text{ J}',
       },
     ],
   },
+
+  // =========================================================================
+  // PROBLEM 7: NONLINEAR SPRING F(x) = Ax^2
+  // =========================================================================
   {
     id: 7,
     slug: 'nonlinear-spring-ax2',
     title: 'Nonlinear Spring $F(x) = Ax^2$',
-    subtitle: 'IB Experimental Linearization, Cubic Work Integral & Cart Collision Speed',
+    subtitle: 'IB Lab Linearization, Area-Under-Curve Integral & Cart Impact Speed',
     worksheetTag: 'Mech 2 — Nonlinear Spring Lab',
     ibTopics: ['A.3'],
     ibAlignmentSummary:
-      'IB Experimental Linearization (IA / Paper 1B Data Processing), A.3 Variable-Force Work $W = \\int F(x)\\,dx$.',
-    calculusPreview: 'F(x) = Ax^2 \\implies W = \\int_0^{0.10} Ax^2\\,dx = \\frac{A}{3}(0.10)^3',
+      'IB SL Data Linearization ($F$ vs. $x^2$), gentle power-rule work integral $W = \\int Ax^2\\,dx$ (area under $F$–$x$), and IB SL Energy Conservation.',
+    calculusPreview: 'F(x) = Ax^2 \\implies W = \\int_0^{0.10} Ax^2\\,dx = \\frac{1}{3}A(0.10)^3',
     statement:
       'A nonlinear spring is compressed various distances $x$, and the force $F$ required to compress it is measured for each distance (see data table below). Assume that the magnitude of the force applied by the spring is of the form $F(x) = Ax^2$. The spring is then placed horizontally on a frictionless floor with one end fixed to a wall. A cart of mass $0.50\\text{ kg}$ collides head-on with the free end, compressing it a maximum distance of $0.10\\text{ m}$.',
     givenSummary: [
@@ -300,30 +239,30 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '7ac-1',
             phase: 'Principle',
-            title: 'Linearizing the Power Law $F(x) = A x^2$',
+            title: 'IB Lab Linearization: Match $F = Ax^2$ to $y = mx + c$',
             explanation:
-              'Compare $F = A x^2$ directly to the linear equation $y = mx + c$. By choosing vertical axis $y = F$ (in $\\text{N}$) and horizontal axis $x_{\\text{plot}} = x^2$ (in $\\text{m}^2$), the data form a straight line passing through the origin whose gradient (slope) equals the constant $A$.',
-            equations: [
-              'F = A(x^2) + 0 \\quad \\Longleftrightarrow \\quad y = (\\text{slope})\\,X + 0, \\qquad \\text{slope} = A',
-            ],
+              'Plot **$F$ (in $\\text{N}$) on the vertical axis** against **$x^2$ (in $\\text{m}^2$) on the horizontal axis**. Because $F = A(x^2) + 0$, the data lie on a straight line through the origin with gradient equal to $A$.',
+            equations: ['y = m X + c \\quad \\Longleftrightarrow \\quad F = A(x^2) + 0, \\qquad \\text{gradient} = A'],
           },
           {
             id: '7ac-2',
             phase: 'Evaluation',
-            title: 'Calculate $x^2$ Values with Units ($\\text{m}^2$)',
-            explanation:
-              'Square each measured compression $x$: $(0.05)^2 = 0.0025\\text{ m}^2$, $(0.10)^2 = 0.0100\\text{ m}^2$, $(0.15)^2 = 0.0225\\text{ m}^2$, $(0.20)^2 = 0.0400\\text{ m}^2$, and $(0.25)^2 = 0.0625\\text{ m}^2$.',
+            title: 'Compute $x^2$ in $\\text{m}^2$ for Each Row',
+            explanation: 'Square each displacement measurement $x$:',
+            equations: [
+              '(0.05)^2 = 0.0025,\\quad (0.10)^2 = 0.0100,\\quad (0.15)^2 = 0.0225,\\quad (0.20)^2 = 0.0400,\\quad (0.25)^2 = 0.0625\\;\\text{m}^2',
+            ],
           },
           {
             id: '7ac-3',
             phase: 'Diagram',
-            title: 'Linearized Plot: $F\\;(\\text{N})$ vs. $x^2\\;(\\text{m}^2)$',
+            title: 'Linearized Graph ($F$ vs. $x^2$)',
             explanation:
-              'Plot the five $(x^2, F)$ points and draw a single best-fit straight line through the origin.',
+              'Draw the best-fit straight line through the origin and the 5 plotted points:',
             diagramType: 'sketch-p7',
           },
         ],
-        finalAnswer: '\\text{Graph } F\\;(\\text{N}) \\text{ vs. } x^2\\;(\\text{m}^2) \\text{ to obtain a straight line of slope } A.',
+        finalAnswer: '\\text{Plot } F\\;(\\text{N}) \\text{ vs. } x^2\\;(\\text{m}^2) \\text{ to get a straight line through } (0,0) \\text{ of slope } A.',
       },
       {
         id: 'd',
@@ -333,12 +272,13 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '7d-1',
             phase: 'Evaluation',
-            title: 'Compute the Best-Fit Gradient $\\frac{\\Delta F}{\\Delta(x^2)}$',
+            title: 'Find the Gradient from Two Widely Spaced Points on the Best-Fit Line',
             explanation:
-              'Choose two widely separated points on the best-fit line, such as $(0, 0)$ and $(0.0625\\text{ m}^2, 106\\text{ N})$ (least-squares regression across all 5 points also gives $1.696\\times 10^3\\text{ N m}^{-2}$).',
+              'Using $(0, 0)$ and $(0.0625\\text{ m}^2, 106\\text{ N})$ on the best-fit line:',
             equations: [
-              'A = \\frac{\\Delta F}{\\Delta(x^2)} \\approx \\frac{106\\text{ N} - 0\\text{ N}}{0.0625\\text{ m}^2 - 0\\text{ m}^2} \\approx 1.70 \\times 10^3\\text{ N m}^{-2}',
+              'A = \\frac{\\Delta F}{\\Delta(x^2)} = \\frac{106 - 0}{0.0625 - 0} \\approx 1696 \\approx 1.7 \\times 10^3\\text{ N m}^{-2}',
             ],
+            note: 'Always include units! Since $A = F / x^2$, its SI units are $\\text{N m}^{-2}$.',
           },
         ],
         finalAnswer: 'A \\approx 1.70 \\times 10^3\\text{ N m}^{-2}',
@@ -346,30 +286,28 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'e',
         label: '(e)',
-        prompt: 'Calculate the work done by the cart in compressing the spring $0.10\\text{ m}$ from its equilibrium length.',
+        prompt:
+          'Calculate the work done by the cart in compressing the spring $0.10\\text{ m}$ from its equilibrium length.',
         steps: [
           {
             id: '7e-1',
-            phase: 'Principle',
-            title: 'Variable-Force Work Integral (Do NOT Use $\\frac{1}{2}kx^2$!)',
+            phase: 'Integral Setup',
+            title: 'Area Under Curved $F(x)$ Graph — One Simple Power-Rule Integral',
             explanation:
-              'Because the force is nonlinear ($F(x) = Ax^2$), Hooke’s law $\\frac{1}{2}kx^2$ is invalid. We MUST integrate the applied force $F(x)$ directly with respect to $x$.',
+              'Because $F(x) = Ax^2$ is curved (NOT a straight Hooke’s-law triangle!), you cannot use $\\frac{1}{2}kx^2$. Instead, work equals the area under the $F$–$x$ curve from $0$ to $0.10\\text{ m}$, which is just one easy power-rule integral ($\\int x^2\\,dx = \\frac{1}{3}x^3$):',
             equations: [
-              'W = \\int_0^{x_{\\max}} F(x)\\,dx = \\int_0^{0.10} A x^2\\,dx',
+              'W = \\int_0^{0.10} A x^2\\,dx = \\left[\\frac{1}{3}A x^3\\right]_0^{0.10} = \\frac{1}{3}A(0.10)^3',
             ],
           },
           {
             id: '7e-2',
             phase: 'Evaluation',
-            title: 'Evaluate the Power-Rule Antiderivative at the Exact Limits',
-            explanation:
-              'Integrate $x^2 \\to x^3/3$ from $0$ to $0.10\\text{ m}$ and substitute $A = 1.70\\times 10^3\\text{ N m}^{-2}$.',
-            equations: [
-              'W = A\\left[\\frac{x^3}{3}\\right]_0^{0.10} = \\frac{A}{3}(0.10\\text{ m})^3 = \\frac{1.70\\times 10^3\\text{ N m}^{-2}}{3}(0.001\\text{ m}^3) \\approx 0.567\\text{ J}',
-            ],
+            title: 'Substitute $A = 1700\\text{ N m}^{-2}$',
+            explanation: 'Evaluate numerically:',
+            equations: ['W = \\frac{1}{3}(1700)(0.0010) \\approx 0.567\\text{ J} \\approx 0.57\\text{ J}'],
           },
         ],
-        finalAnswer: 'W \\approx 0.567\\text{ J}',
+        finalAnswer: 'W = \\frac{1}{3}A(0.10)^3 \\approx 0.57\\text{ J}',
       },
       {
         id: 'f',
@@ -378,121 +316,77 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '7f-1',
-            phase: 'Integral Setup',
-            title: 'Work-Energy Theorem on the Cart',
+            phase: 'Principle',
+            title: 'Apply IB SL Conservation of Energy ($E_k = W_{\\text{spring}}$)',
             explanation:
-              'By Newton’s Third Law, the spring does negative work $W_{\\text{on cart}} = -W = -0.567\\text{ J}$ to stop the cart from initial speed $v_0$ to $0$.',
-            equations: [
-              '\\Delta K = \\int_{v_0}^{0} m v\\,dv = m\\left[\\frac{1}{2}v^2\\right]_{v_0}^{0} = -\\frac{1}{2}m v_0^2 = -W',
-            ],
+              'On a frictionless horizontal floor, all of the cart’s initial kinetic energy converts into the $0.567\\text{ J}$ of elastic energy stored in the compressed spring:',
+            equations: ['\\frac{1}{2}m v_0^2 = W = 0.567\\text{ J}'],
           },
           {
             id: '7f-2',
             phase: 'Result',
-            title: 'Solve for Incoming Speed $v_0$',
-            explanation: 'Substitute $W = 0.567\\text{ J}$ and $m = 0.50\\text{ kg}$.',
+            title: 'Solve for $v_0$',
+            explanation: 'Substitute $m = 0.50\\text{ kg}$:',
             equations: [
-              'v_0 = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(0.567\\text{ J})}{0.50\\text{ kg}}} = \\sqrt{2.267}\\text{ m s}^{-1} \\approx 1.51\\text{ m s}^{-1}',
+              'v_0 = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(0.567)}{0.50}} = \\sqrt{2.27} \\approx 1.5\\text{ m s}^{-1}',
             ],
           },
         ],
-        finalAnswer: 'v_0 \\approx 1.51\\text{ m s}^{-1}',
+        finalAnswer: 'v_0 \\approx 1.5\\text{ m s}^{-1}',
       },
     ],
     quiz: [
       {
         id: 'q7-1',
-        question: 'Which definite integral gives the work required to compress the nonlinear spring $F(x) = Ax^2$ from $x = 0$ to $x = d$?',
+        question: 'Why can’t you compute the spring energy of $F(x) = Ax^2$ using $\\frac{1}{2}F x$?',
         options: [
-          '$\\frac{1}{2}Ad^2$',
-          '$\\int_0^d Ax^2\\,dx = \\frac{1}{3}Ad^3$',
-          '$\\int_0^d 2Ax\\,dx = Ad^2$',
-          '$Ad^2$',
+          'Because the spring is horizontal.',
+          'Because $F(x) = Ax^2$ is a parabola, not a triangle; the area under $Ax^2$ is $\\frac{1}{3}Ax^3$ (not $\\frac{1}{2}Ax^3$).',
+          'Because $A$ has units of $\\text{N m}^{-1}$.',
+          'Because work does not equal area under $F$–$x$.',
         ],
         correctIndex: 1,
         explanation:
-          'Work is always $W = \\int_0^d F(x)\\,dx$. Integrating $Ax^2$ gives $A[x^3/3]_0^d = \\frac{1}{3}Ad^3$.',
+          'A linear Hooke’s-law graph is a triangle (area $\\frac{1}{2}bh$), whereas a parabola $Ax^2$ has area $\\int_0^x Ax^2\\,dx = \\frac{1}{3}Ax^3$.',
         steps: [
           {
-            label: 'Step 1: Set up the variable-force work integral',
-            content:
-              'Because the restoring force $F(x) = Ax^2$ is quadratic rather than linear, Hooke’s law ($F = kx$) does not apply. Use the general work integral over the compression interval $[0, d]$.',
-            equation: 'W = \\int_0^d F(x)\\,dx = \\int_0^d Ax^2\\,dx',
-          },
-          {
-            label: 'Step 2: Evaluate the power-rule antiderivative at the limits',
-            content:
-              'Factor out the constant $A$, apply $\\int x^2\\,dx = \\frac{x^3}{3}$, and substitute the upper and lower limits $x = d$ and $x = 0$.',
-            equation: 'W = A\\left[\\frac{x^3}{3}\\right]_0^d = A\\left(\\frac{d^3}{3} - 0\\right) = \\frac{1}{3}Ad^3',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the Hooke’s-law and derivative traps',
-            content:
-              'Option B ($\\frac{1}{3}Ad^3$) is correct. Option A ($\\frac{1}{2}Ad^2$) is the common trap of plugging $A$ into the linear-spring formula $\\frac{1}{2}kd^2$, while Option C mistakenly differentiates $Ax^2$ to $2Ax$ before integrating.',
+            label: 'Step 1: Integrate the Power Law',
+            content: 'Area under $F = Ax^2$ from $0$ to $x$:',
+            equation: 'W = \\int_0^x A x^2\\,dx = \\frac{1}{3}Ax^3',
           },
         ],
       },
       {
         id: 'q7-2',
         question: 'What are the SI units of the constant $A$ in $F(x) = Ax^2$?',
-        options: [
-          '$\\text{N m}^{-1}$',
-          '$\\text{N m}^{-2}$',
-          '$\\text{N m}^2$',
-          '$\\text{J m}^{-2}$',
-        ],
-        correctIndex: 1,
-        explanation:
-          'Since $A = F / x^2$, its units are $\\text{N} / \\text{m}^2 = \\text{N m}^{-2}$ (the slope units of $F$ vs. $x^2$).',
+        options: ['$\\text{N m}$', '$\\text{N m}^{-1}$', '$\\text{N m}^{-2}$', '$\\text{J m}^{-2}$'],
+        correctIndex: 2,
+        explanation: 'Rearranging $A = F / x^2$ gives units of $\\text{N} / \\text{m}^2 = \\text{N m}^{-2}$.',
         steps: [
           {
-            label: 'Step 1: Isolate $A$ from the nonlinear force law',
-            content:
-              'Solve $F(x) = Ax^2$ for $A$; equivalently, $A$ is the gradient $\\frac{dF}{d(x^2)}$ of the linearized plot of $F$ against $x^2$.',
-            equation: 'A = \\frac{F(x)}{x^2} = \\frac{dF}{d(x^2)}',
-          },
-          {
-            label: 'Step 2: Substitute SI units of force and squared displacement',
-            content:
-              'Force $F$ has SI unit $\\text{N}$ and $x^2$ has SI unit $\\text{m}^2$, so dividing yields the exact SI unit of $A$.',
-            equation: '[A] = \\frac{[F]}{[x]^2} = \\frac{\\text{N}}{\\text{m}^2} = \\text{N m}^{-2}',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the linear spring constant trap',
-            content:
-              'Option B ($\\text{N m}^{-2}$) is correct. Option A ($\\text{N m}^{-1}$) is the unit of a linear Hookean spring constant $k = F/x$, while Option C ($\\text{N m}^2$) multiplies by $x^2$ instead of dividing.',
+            label: 'Step 1: Isolate $A$ and Check Units',
+            content: 'Divide force (N) by squared distance ($\\text{m}^2$):',
+            equation: '[A] = \\frac{[F]}{[x^2]} = \\text{N m}^{-2}',
           },
         ],
       },
       {
         id: 'q7-3',
-        question: 'If the cart’s incoming speed $v_0$ doubles while colliding with this $F(x) = Ax^2$ spring, by what factor does the maximum compression $x_{\\max}$ increase?',
+        question: 'If the cart hits the nonlinear spring ($U = \\frac{1}{3}Ax^3$) at $2v_0$, how does $x_{\\max}$ change?',
         options: [
-          '$2$ (doubles)',
-          '$4$',
-          '$4^{1/3} \\approx 1.59$',
-          '$\\sqrt{2} \\approx 1.41$',
+          'It doubles ($2x_{\\max}$).',
+          'It increases by $4^{1/3} \\approx 1.59\\times$.',
+          'It quadruples ($4x_{\\max}$).',
+          'It increases by $\\sqrt{2}$.',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
         explanation:
-          'Kinetic energy $\\frac{1}{2}mv_0^2$ quadruples ($\\times 4$), and since $W = \\frac{1}{3}Ax_{\\max}^3 \\propto x_{\\max}^3$, $x_{\\max}$ increases by $4^{1/3} \\approx 1.59$!',
+          'Doubling $v_0$ quadruples kinetic energy ($\\frac{1}{2}mv^2$), so $x_{\\max}^3$ quadruples and $x_{\\max}$ grows by $\\sqrt[3]{4} \\approx 1.59$.',
         steps: [
           {
-            label: 'Step 1: Equate the kinetic energy integral to the spring work integral',
-            content:
-              'At maximum compression $x_{\\max}$ the cart momentarily comes to rest ($v = 0$). By the Work-Energy Theorem, the initial kinetic energy equals the work required to compress the spring.',
-            equation: '\\int_0^{v_0} mv\\,dv = \\int_0^{x_{\\max}} Ax^2\\,dx \\implies \\frac{1}{2}mv_0^2 = \\frac{1}{3}Ax_{\\max}^3',
-          },
-          {
-            label: 'Step 2: Solve for the scaling ratio when $v_0 \\to 2v_0$',
-            content:
-              'Isolate $x_{\\max}$ as a power of $v_0$ and evaluate the ratio for the doubled incoming speed $v_0\' = 2v_0$.',
-            equation: 'x_{\\max} = \\left(\\frac{3m}{2A}\\right)^{1/3}v_0^{2/3} \\implies \\frac{x_{\\max}\'}{x_{\\max}} = \\left(\\frac{2v_0}{v_0}\\right)^{2/3} = 2^{2/3} = 4^{1/3} \\approx 1.59',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the linear-spring scaling trap',
-            content:
-              'Option C ($4^{1/3} \\approx 1.59$) is correct because doubling $v_0$ quadruples kinetic energy ($4\\times$), which scales $x_{\\max}^3$ by $4$. Option A (doubling) is the trap for a linear spring ($x_{\\max}^2 \\propto v_0^2 \\implies x_{\\max} \\propto v_0$), whereas this cubic energy well stiffens faster and compresses less.',
+            label: 'Step 1: Equate Energy Scaling',
+            content: 'Since $\\frac{1}{3}Ax_{\\max}^3 = \\frac{1}{2}mv_0^2 \\implies x_{\\max}^3 \\propto v_0^2$:',
+            equation: '\\frac{x_{\\text{new}}}{x_{\\max}} = (2^2)^{1/3} = 4^{1/3} \\approx 1.59',
           },
         ],
       },
@@ -500,38 +394,42 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc7-1',
-        front: 'How to linearize $F(x) = Ax^2$ in an IB Physics lab',
-        back: 'Plot $F$ (vertical) against $x^2$ (horizontal). The best-fit straight line through the origin has gradient $A$ with units $\\text{N m}^{-2}$.',
-        equation: 'A = \\frac{\\Delta F}{\\Delta(x^2)} \\approx 1.70 \\times 10^3\\text{ N m}^{-2}',
+        front: 'Area under a nonlinear spring curve $F(x) = Ax^2$',
+        back: 'Use the simple power-rule integral: $\\int_0^x Ax^2\\,dx = \\frac{1}{3}Ax^3$ (never $\\frac{1}{2}kx^2$!).',
+        equation: 'W = U(x) = \\frac{1}{3}Ax^3',
       },
       {
         id: 'fc7-2',
-        front: 'Work integral for a quadratic spring $F(x) = Ax^2$',
-        back: 'Never use $\\frac{1}{2}kx^2$! Integrate $F(x)$ directly with exact limits.',
-        equation: 'W = \\int_0^d Ax^2\\,dx = \\frac{1}{3}Ad^3',
+        front: 'How to linearize $F = Ax^2$ on an IB Physics SL lab / Paper 1B',
+        back: 'Plot $F$ (y-axis) vs. $x^2$ (x-axis). The gradient of the straight line through $(0,0)$ equals $A$ (units: $\\text{N m}^{-2}$).',
+        equation: 'A = \\frac{\\Delta F}{\\Delta(x^2)}',
       },
     ],
   },
+
+  // =========================================================================
+  // PROBLEM 8: RAMP TO TABLE EDGE PROJECTILE
+  // =========================================================================
   {
     id: 8,
     slug: 'hoop-ramp-projectile',
     title: 'Ramp to Table Edge Projectile',
-    subtitle: 'Incline Calculus Kinematics & Horizontal Projectile Trajectory',
+    subtitle: 'Incline Acceleration, Energy Conservation & Horizontal SUVAT Projectile Range',
     worksheetTag: 'Mech 3 — Ramp & Table Projectile',
     ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
-      'A.1 Calculus Kinematics & Projectile Motion, A.2 Forces on Inclines, A.3 Work-Energy; Optional HL / AP C Rolling Extension ($I = MR^2$).',
-    extensionBadge: 'Class Default: IB SL Non-Rotating ("ignore rotating") + Optional HL/AP C Rolling Toggle',
+      'IB SL A.2 Inclined Plane ($a = g\\sin\\theta$), A.3 Conservation of Energy ($v = \\sqrt{2gL\\sin\\theta}$), and A.1 Horizontal Projectile SUVAT ($H = \\frac{1}{2}gt^2$).',
     classNote:
-      'Worksheet Annotation Respected: Handwritten note on the page says "ignore rotating" for parts (a)/(b), and part (d) is crossed out. This module defaults to the IB SL Non-Rotating (Frictionless Sliding) Calculus Solution. Toggle "Show AP C / HL Rolling Extension ($I = MR^2$)" below to compare both derivations and trajectories!',
-    calculusPreview: 'v\\frac{dv}{ds} = g\\sin\\theta, \\quad y(t) = H + \\int_0^t (-gt\')\\,dt\' \\implies x = 2\\sqrt{HL\\sin\\theta}',
+      'Default view follows your class worksheet instruction ("ignore rotating", part (d) omitted). Use the toggle if you want to compare the rolling-hoop extension.',
+    calculusPreview:
+      'a = g\\sin\\theta, \\qquad v = \\sqrt{2gL\\sin\\theta}, \\qquad x = v\\sqrt{\\frac{2H}{g}} = 2\\sqrt{HL\\sin\\theta}',
     statement:
       'An object of mass $M$ (originally a thin hoop of radius $R$ and rotational inertia $MR^2$, with handwritten class instruction **"ignore rotating"** for parts (a)–(b), and part (d) crossed out) is released from rest from the top of a ramp of length $L$ inclined at angle $\\theta$ to a horizontal tabletop. The table has height $H$ above the floor. After reaching the bottom of the ramp, it travels horizontally off the table edge and lands on the floor. Express all algebraic answers in terms of $M, L, \\theta, H$, and fundamental constants.',
     givenSummary: [
-      'Ramp length $L$ at incline angle $\\theta$ above the horizontal tabletop',
-      'Horizontal tabletop height $H$ above the floor; released from rest at top of ramp',
-      'Default mode: **IB SL Non-Rotating ("ignore rotating")** per worksheet annotation; part (d) omitted',
-      'Optional extension toggle: **AP C / HL Rolling Hoop ($I = MR^2$)** without slipping',
+      'Ramp length $L$ inclined at angle $\\theta$ above the horizontal tabletop (vertical drop $h = L\\sin\\theta$)',
+      'Tabletop height $H$ above the floor; released from rest ($u = 0$) at top of ramp',
+      'Default mode: **IB SL Non-Rotating ("ignore rotating")**',
+      'Optional comparison toggle: **Rolling Hoop ($I = MR^2$)**',
     ],
     parts: [
       {
@@ -543,21 +441,11 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8a-1',
             phase: 'Principle',
-            title: 'Newton’s Second Law Along the Frictionless Ramp',
+            title: 'Resolve Weight Along the Frictionless Ramp',
             explanation:
-              'Ignoring rotation (frictionless slide along axis $s$ pointing down the ramp), the only force component parallel to the incline is the component of gravity $Mg\\sin\\theta$.',
-            equations: [
-              '\\sum F_s = M\\frac{dv}{dt} = M g \\sin\\theta',
-            ],
-          },
-          {
-            id: '8a-2',
-            phase: 'Result',
-            title: 'Cancel Mass $M$ to Find Acceleration',
-            explanation: 'Divide both sides by $M$. Acceleration is independent of mass.',
-            equations: [
-              'a = \\frac{dv}{dt} = g\\sin\\theta',
-            ],
+              'Ignoring rotation and friction, the only force acting parallel to the incline is the down-ramp component of weight, $M g\\sin\\theta$. Apply IB SL Newton’s Second Law ($F_{\\text{net}} = Ma$):',
+            equations: ['M g\\sin\\theta = M a \\implies a = g\\sin\\theta'],
+            note: 'Mass $M$ cancels completely—any frictionless sliding object accelerates down an incline at $g\\sin\\theta$.',
           },
         ],
         finalAnswer: 'a = g\\sin\\theta',
@@ -571,30 +459,17 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8b-1',
             phase: 'Principle',
-            title: 'Apply Chain Rule Along the Ramp Coordinate $s$',
+            title: 'Use IB SL SUVAT ($v^2 = u^2 + 2as$) OR Energy Conservation!',
             explanation:
-              'Use $a = \\frac{dv}{dt} = v\\frac{dv}{ds} = g\\sin\\theta$ to relate speed $v$ directly to distance $s$ down the ramp without SUVAT.',
-            equations: [
-              'v\\frac{dv}{ds} = g\\sin\\theta',
-            ],
+              'Both IB SL methods give the exact same answer in two lines! Using constant-acceleration SUVAT with $u = 0$, $a = g\\sin\\theta$, and $s = L$:',
+            equations: ['v^2 = 0^2 + 2(g\\sin\\theta)L \\implies v = \\sqrt{2gL\\sin\\theta}'],
           },
           {
             id: '8b-2',
-            phase: 'Integral Setup',
-            title: 'Separate Variables and Set Exact Limits',
-            explanation: 'Integrate from top of ramp $(s = 0, v = 0)$ to bottom of ramp $(s = L, v)$.',
-            equations: [
-              '\\int_0^v v\'\\,dv\' = \\int_0^L g\\sin\\theta\\,ds',
-            ],
-          },
-          {
-            id: '8b-3',
-            phase: 'Evaluation',
-            title: 'Evaluate Both Definite Integrals and Solve for $v$',
-            explanation: 'Evaluate the antiderivatives and take the positive square root.',
-            equations: [
-              '\\left[\\frac{1}{2}v\'^2\\right]_0^v = g\\sin\\theta\\Big[s\\Big]_0^L \\implies \\frac{1}{2}v^2 = gL\\sin\\theta \\implies v = \\sqrt{2gL\\sin\\theta}',
-            ],
+            phase: 'Concept',
+            title: 'Quick Energy Conservation Check',
+            explanation:
+              'The vertical drop down the ramp is $h = L\\sin\\theta$, so $Mgh = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}$. Both agree!',
           },
         ],
         finalAnswer: 'v = \\sqrt{2gL\\sin\\theta}',
@@ -607,34 +482,22 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '8c-1',
-            phase: 'Integral Setup',
-            title: 'Vertical Velocity & Position by Integration (Zero SUVAT)',
+            phase: 'Substitution',
+            title: 'Find Time of Flight $t$ Using Vertical IB SL SUVAT',
             explanation:
-              'After leaving the table horizontally at $t = 0$ with $y(0) = H$ and $v_y(0) = 0$, integrate vertical acceleration $\\frac{dv_y}{dt} = -g$ twice.',
-            equations: [
-              'v_y(t) = 0 + \\int_0^t (-g)\\,dt\' = -gt',
-              'y(t) = H + \\int_0^t (-gt\')\\,dt\' = H - g\\left[\\frac{t\'^2}{2}\\right]_0^t = H - \\frac{1}{2}gt^2',
-            ],
+              'Leaving the horizontal tabletop, initial vertical velocity is $u_y = 0$, vertical displacement is $H$, and vertical acceleration is $g$:',
+            equations: ['H = 0 + \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}'],
           },
           {
             id: '8c-2',
-            phase: 'Evaluation',
-            title: 'Solve for Floor Impact Time $t_f$',
-            explanation: 'Set $y(t_f) = 0$ and solve for $t_f > 0$.',
-            equations: [
-              'H - \\frac{1}{2}gt_f^2 = 0 \\implies t_f = \\sqrt{\\frac{2H}{g}}',
-            ],
-          },
-          {
-            id: '8c-3',
             phase: 'Result',
-            title: 'Integrate Horizontal Motion ($a_x = 0 \\implies v_x = v$) Over $[0, t_f]$',
+            title: 'Multiply Constant Horizontal Speed $v$ by Time $t$',
             explanation:
-              'Integrate constant horizontal speed $v = \\sqrt{2gL\\sin\\theta}$ over the flight duration $t_f$. Notice that $g$ cancels completely!',
+              'With no air resistance, horizontal speed stays constant at $v = \\sqrt{2gL\\sin\\theta}$:',
             equations: [
-              'x = \\int_0^{t_f} v\\,dt = v\\,t_f = \\sqrt{2gL\\sin\\theta}\\sqrt{\\frac{2H}{g}} = 2\\sqrt{HL\\sin\\theta}',
+              'x = v\\,t = \\sqrt{2gL\\sin\\theta}\\cdot\\sqrt{\\frac{2H}{g}} = \\sqrt{4HL\\sin\\theta} = 2\\sqrt{HL\\sin\\theta}',
             ],
-            note: 'Part (d) on the original worksheet (comparing a rolling disk vs. hoop) is crossed out per your class instructions; toggle the HL / AP C Rolling Extension above if you want to explore rolling dynamics too.',
+            note: 'Notice $g$ cancels out completely—the landing distance would be identical on the Moon!',
           },
         ],
         finalAnswer: 'x = 2\\sqrt{HL\\sin\\theta}',
@@ -645,27 +508,17 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         id: 'a',
         label: '(a) [Rolling]',
         prompt:
-          'AP C / HL Extension: Derive the acceleration of the center of mass of the thin hoop ($I = MR^2$) rolling without slipping down the ramp.',
-        extensionBadge: 'AP C / HL Rolling Extension ($I = MR^2$)',
+          'Rolling Comparison: Derive the acceleration of the center of mass of the thin hoop ($I = MR^2$) rolling without slipping.',
         steps: [
           {
             id: '8ra-1',
             phase: 'Principle',
-            title: 'Coupled Translation & Rotation Equations',
+            title: 'Energy Split for a Rolling Hoop ($I = MR^2$)',
             explanation:
-              'Static friction $f_s$ points up the ramp, opposing gravity along the ramp while providing clockwise torque $\\tau = f_s R$ about the hoop’s center. Apply no-slip kinematic constraint $\\frac{d\\omega}{dt} = \\frac{a}{R}$.',
+              'For a thin hoop rolling without slipping ($\\omega = v/R$), rotational kinetic energy equals translational kinetic energy: $E_{k,\\text{rot}} = \\frac{1}{2}(MR^2)(v/R)^2 = \\frac{1}{2}Mv^2$. So total $E_k = Mv^2$ (twice a sliding block!), which cuts the acceleration in half:',
             equations: [
-              '\\text{Translation: } M g\\sin\\theta - f_s = M a',
-              '\\text{Rotation: } \\tau = f_s R = I\\frac{d\\omega}{dt} = (MR^2)\\left(\\frac{a}{R}\\right) \\implies f_s = M a',
-            ],
-          },
-          {
-            id: '8ra-2',
-            phase: 'Result',
-            title: 'Eliminate $f_s$ and Solve for $a$',
-            explanation: 'Substitute $f_s = Ma$ into the translational equation.',
-            equations: [
-              'M g\\sin\\theta - Ma = Ma \\implies M g\\sin\\theta = 2Ma \\implies a = \\frac{1}{2}g\\sin\\theta',
+              'Mg(s\\sin\\theta) = \\frac{1}{2}Mv^2 + \\frac{1}{2}Mv^2 = Mv^2 \\implies v^2 = g\\sin\\theta\\cdot s',
+              '\\text{Compare to } v^2 = 2as \\implies a = \\frac{1}{2}g\\sin\\theta',
             ],
           },
         ],
@@ -674,27 +527,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'b',
         label: '(b) [Rolling]',
-        prompt:
-          'AP C / HL Extension: Derive the center-of-mass speed $v$ of the rolling hoop at the bottom of the ramp.',
-        extensionBadge: 'AP C / HL Rolling Extension ($I = MR^2$)',
+        prompt: 'Rolling Comparison: Derive the speed $v$ of the rolling hoop at the bottom of the ramp.',
         steps: [
           {
             id: '8rb-1',
-            phase: 'Integral Setup',
-            title: 'Integrate Chain-Rule Kinematics $v\\frac{dv}{ds} = \\frac{1}{2}g\\sin\\theta$',
-            explanation: 'Integrate from $(s = 0, v = 0)$ to $(s = L, v)$.',
-            equations: [
-              '\\int_0^v v\'\\,dv\' = \\int_0^L \\frac{1}{2}g\\sin\\theta\\,ds',
-            ],
-          },
-          {
-            id: '8rb-2',
-            phase: 'Result',
-            title: 'Evaluate Antiderivatives and Solve for $v$',
-            explanation: 'Half of the gravitational work goes into rotational kinetic energy, cutting $v^2$ in half compared to sliding.',
-            equations: [
-              '\\frac{1}{2}v^2 = \\frac{1}{2}gL\\sin\\theta \\implies v = \\sqrt{gL\\sin\\theta}',
-            ],
+            phase: 'Evaluation',
+            title: 'Apply Energy Conservation at $s = L$',
+            explanation: 'Since $MgL\\sin\\theta = \\frac{1}{2}Mv^2 + \\frac{1}{2}Mv^2 = Mv^2$:',
+            equations: ['v = \\sqrt{gL\\sin\\theta}'],
           },
         ],
         finalAnswer: 'v = \\sqrt{gL\\sin\\theta}',
@@ -702,118 +542,82 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'c',
         label: '(c) [Rolling]',
-        prompt:
-          'AP C / HL Extension: Derive the horizontal landing distance $x$ for the rolling hoop.',
-        extensionBadge: 'AP C / HL Rolling Extension ($I = MR^2$)',
+        prompt: 'Rolling Comparison: Derive the horizontal landing distance $x$ for the rolling hoop.',
         steps: [
           {
             id: '8rc-1',
             phase: 'Result',
-            title: 'Integrate Horizontal Speed Over Flight Time $t_f = \\sqrt{2H/g}$',
-            explanation:
-              'Vertical fall time is still $t_f = \\sqrt{2H/g}$ (from $y(t) = H + \\int_0^t (-gt\')\\,dt\' = 0$), so integrating $v_x = \\sqrt{gL\\sin\\theta}$ yields a shorter landing range by a factor of $1/\\sqrt{2}$.',
+            title: 'Multiply Rolling Speed by the Same Fall Time $t = \\sqrt{2H/g}$',
+            explanation: 'Vertical fall time is unchanged, so:',
             equations: [
-              'x_{\\text{hoop}} = \\int_0^{t_f} v\\,dt = \\sqrt{gL\\sin\\theta}\\sqrt{\\frac{2H}{g}} = \\sqrt{2HL\\sin\\theta}',
+              'x_{\\text{roll}} = \\sqrt{gL\\sin\\theta}\\cdot\\sqrt{\\frac{2H}{g}} = \\sqrt{2HL\\sin\\theta}',
             ],
           },
         ],
-        finalAnswer: 'x_{\\text{hoop}} = \\sqrt{2HL\\sin\\theta}',
+        finalAnswer: 'x_{\\text{roll}} = \\sqrt{2HL\\sin\\theta}',
       },
     ],
     quiz: [
       {
         id: 'q8-1',
-        question: 'In the IB SL Non-Rotating solution, why does gravitational acceleration $g$ cancel out of the landing distance $x = 2\\sqrt{HL\\sin\\theta}$?',
+        question:
+          'If this exact ramp-and-table experiment is performed on the Moon (where $g_{\\text{Moon}} = g/6$), how does the horizontal landing distance $x$ change?',
         options: [
-          'Because gravity does not act on the table.',
-          'Because launch speed scales as $\\sqrt{g}$ while fall time scales as $1/\\sqrt{g}$, so their product $v\\,t_f$ is independent of $g$!',
-          'Because $H$ is measured in meters.',
-          'Because $\\sin\\theta$ cancels $g$.',
+          'It becomes $6\\times$ larger.',
+          'It stays completely unchanged ($x = 2\\sqrt{HL\\sin\\theta}$ does not depend on $g$).',
+          'It becomes $\\sqrt{6}\\times$ smaller.',
+          'It becomes $6\\times$ smaller.',
         ],
         correctIndex: 1,
         explanation:
-          'Higher $g$ speeds up the launch ($v \\propto \\sqrt{g}$) by the exact same factor that it shortens the fall time ($t_f \\propto 1/\\sqrt{g}$), so the landing spot is the same even on the Moon!',
+          'Lower $g$ slows the launch speed by $\\sqrt{g}$, but increases the fall time by $1/\\sqrt{g}$, so $g$ cancels out identically!',
         steps: [
           {
-            label: 'Step 1: Identify how $v$ and $t_f$ depend on $g$ from their integrals',
-            content:
-              'Integrating $v\\frac{dv}{ds} = g\\sin\\theta$ from $s = 0$ to $L$ gives the horizontal launch speed $v$, while integrating $a_y = -g$ twice from $y(0) = H$ to $y(t_f) = 0$ gives the fall time $t_f$.',
-            equation: 'v = \\sqrt{2gL\\sin\\theta} \\propto g^{1/2}, \\qquad t_f = \\sqrt{\\frac{2H}{g}} \\propto g^{-1/2}',
-          },
-          {
-            label: 'Step 2: Integrate constant horizontal speed over $[0, t_f]$',
-            content:
-              'With $a_x = 0$, the landing distance is $x = \\int_0^{t_f} v\\,dt = v\\,t_f$. Multiply the two square roots explicitly so the $g$ factors cancel inside the radical.',
-            equation: 'x = \\int_0^{t_f} v\\,dt = \\sqrt{2gL\\sin\\theta}\\sqrt{\\frac{2H}{g}} = \\sqrt{\\frac{4gHL\\sin\\theta}{g}} = 2\\sqrt{HL\\sin\\theta}',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the distractors',
-            content:
-              'Option B is correct: stronger gravity boosts launch speed by $\\sqrt{g}$ and shortens flight time by the exact reciprocal $1/\\sqrt{g}$, leaving $x$ independent of $g$. Option A is false (gravity acts throughout the ramp and flight), and Options C–D are physically and dimensionally invalid.',
+            label: 'Step 1: Check $g$-Dependence in $x = v\\,t$',
+            content: 'Multiply launch speed $v \\propto \\sqrt{g}$ by fall time $t \\propto 1/\\sqrt{g}$:',
+            equation: 'x = \\sqrt{2gL\\sin\\theta}\\cdot\\sqrt{\\frac{2H}{g}} = 2\\sqrt{HL\\sin\\theta}',
           },
         ],
       },
       {
         id: 'q8-2',
-        question: 'If you toggle ON the HL / AP C Rolling Hoop extension ($I = MR^2$), how does the landing distance compare to the non-rotating sliding distance?',
+        question:
+          'Compared to the non-rotating IB SL object, where does a rolling thin hoop ($I = MR^2$) land on the floor?',
         options: [
-          'It lands farther by a factor of $\\sqrt{2}$.',
-          'It lands at the exact same spot.',
-          'It lands closer by a factor of $1/\\sqrt{2}$ ($\\approx 70.7\\%$) because half of its potential energy goes into rotational kinetic energy.',
-          'It does not reach the bottom of the ramp.',
+          'At the exact same distance.',
+          'Closer to the table by a factor of $1/\\sqrt{2} \\approx 0.71$.',
+          'Farther by a factor of $\\sqrt{2}$.',
+          'Half as far ($0.50\\times$).',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
         explanation:
-          '$x_{\\text{hoop}} = \\sqrt{2HL\\sin\\theta} = \\frac{1}{\\sqrt{2}}\\left(2\\sqrt{HL\\sin\\theta}\\right) \\approx 0.707\\,x_{\\text{slide}}$.',
+          'Half of the hoop’s gravitational energy goes into spinning, so its launch speed is $1/\\sqrt{2}$ times the sliding speed, making its landing range $1/\\sqrt{2}$ as far.',
         steps: [
           {
-            label: 'Step 1: Compare ramp accelerations for sliding vs. rolling hoop',
-            content:
-              'For a thin hoop ($I = MR^2$) rolling without slipping ($\\frac{d\\omega}{dt} = \\frac{a}{R}$), static friction produces torque $f_s R = (MR^2)(a/R) \\implies f_s = Ma$. Substituting into $Mg\\sin\\theta - f_s = Ma$ halves the ramp acceleration.',
-            equation: 'a_{\\text{hoop}} = \\frac{1}{2}g\\sin\\theta = \\frac{1}{2}a_{\\text{slide}}',
-          },
-          {
-            label: 'Step 2: Integrate $v\\frac{dv}{ds} = a$ and form the range ratio',
-            content:
-              'Integrating $\\int_0^v v\'\\,dv\' = \\int_0^L a\\,ds$ yields $v_{\\text{hoop}} = \\sqrt{gL\\sin\\theta} = \\frac{1}{\\sqrt{2}}v_{\\text{slide}}$. Because vertical fall time $t_f = \\sqrt{2H/g}$ is unchanged by rotation, the horizontal range scales identically.',
-            equation: '\\frac{x_{\\text{hoop}}}{x_{\\text{slide}}} = \\frac{v_{\\text{hoop}}\\,t_f}{v_{\\text{slide}}\\,t_f} = \\frac{\\sqrt{gL\\sin\\theta}}{\\sqrt{2gL\\sin\\theta}} = \\frac{1}{\\sqrt{2}} \\approx 0.707',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the "same spot" and reversed-ratio traps',
-            content:
-              'Option C is correct: half of the gravitational work $MgL\\sin\\theta$ is stored as rotational kinetic energy $\\frac{1}{2}I\\omega^2 = \\frac{1}{2}Mv^2$, cutting $v^2$ in half and shrinking the landing distance to $70.7\\%$. Option B ignores rotational energy, while Option A inverts the ratio.',
+            label: 'Step 1: Ratio of Horizontal Ranges',
+            content: 'Divide rolling range by sliding range:',
+            equation: '\\frac{x_{\\text{roll}}}{x_{\\text{slide}}} = \\frac{\\sqrt{2HL\\sin\\theta}}{2\\sqrt{HL\\sin\\theta}} = \\frac{1}{\\sqrt{2}}',
           },
         ],
       },
       {
         id: 'q8-3',
-        question: 'Without using SUVAT, which integral sequence derives the fall time $t_f = \\sqrt{2H/g}$ from $a_y = -g$?',
+        question:
+          'Which IB SL SUVAT equation gives the fall time $t$ from the horizontal tabletop of height $H$?',
         options: [
-          'Differentiate $H$ twice with respect to $t$.',
-          'Integrate $v_y(t) = \\int_0^t (-g)\\,dt\' = -gt$, then integrate $y(t) = H + \\int_0^t (-gt\')\\,dt\' = H - \\frac{1}{2}gt^2$, and set $y(t_f) = 0$.',
-          'Integrate $F = mg$ over $x$.',
-          'Set $v_y = H/t$.',
+          '$H = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$',
+          '$H = vt$',
+          '$v = gH$',
+          '$t = H/g$',
         ],
-        correctIndex: 1,
+        correctIndex: 0,
         explanation:
-          'Two definite time integrals from $0$ to $t$ derive $y(t) = H - \\frac{1}{2}gt^2$ rigorously from $a_y = \\frac{d^2y}{dt^2} = -g$.',
+          'Vertical and horizontal projectile motions are independent. With $u_y = 0$, $s = ut + \\frac{1}{2}at^2$ simplifies to $H = \\frac{1}{2}gt^2$.',
         steps: [
           {
-            label: 'Step 1: Integrate vertical acceleration once to find $v_y(t)$',
-            content:
-              'Leaving the horizontal tabletop gives $v_y(0) = 0$. Integrate $\\frac{dv_y}{dt} = -g$ from $0$ to $t$.',
-            equation: 'v_y(t) = v_y(0) + \\int_0^t (-g)\\,dt\' = 0 - g\\Big[t\'\\Big]_0^t = -gt',
-          },
-          {
-            label: 'Step 2: Integrate vertical velocity to find $y(t)$ and solve $y(t_f) = 0$',
-            content:
-              'Using $\\frac{dy}{dt} = v_y(t)$ with initial height $y(0) = H$, integrate $-gt\'$ from $0$ to $t$ and set the floor impact height $y(t_f) = 0$.',
-            equation: 'y(t) = H + \\int_0^t (-gt\')\\,dt\' = H - g\\left[\\frac{t\'^2}{2}\\right]_0^t = H - \\frac{1}{2}gt^2 = 0 \\implies t_f = \\sqrt{\\frac{2H}{g}}',
-          },
-          {
-            label: 'Step 3: Conclude and rule out differentiation and constant-speed traps',
-            content:
-              'Option B states the exact two-step definite integral derivation from $a_y = \\frac{d^2y}{dt^2} = -g$. Option A differentiates constant $H$ (giving $0$) instead of integrating $a_y$, and Option D wrongly assumes constant vertical speed ($v_y = H/t$), which fails whenever $a_y \\neq 0$.',
+            label: 'Step 1: Apply Vertical SUVAT with $u_y = 0$',
+            content: 'Substitute $s = H$, $u_y = 0$, and $a_y = g$:',
+            equation: 'H = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
           },
         ],
       },
@@ -821,34 +625,39 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc8-1',
-        front: 'IB SL Default (Non-Rotating) Ramp + Projectile Results',
-        back: 'Acceleration $a = g\\sin\\theta$, bottom speed from $\\int_0^v v\'\\,dv\' = \\int_0^L g\\sin\\theta\\,ds$, and horizontal range $x = v\\sqrt{2H/g}$.',
-        equation: 'v = \\sqrt{2gL\\sin\\theta}, \\qquad x = 2\\sqrt{HL\\sin\\theta}',
+        front: 'Two-step IB SL solution for the Ramp → Table Edge Projectile (Problem 8)',
+        back: '1) Ramp speed from energy or SUVAT: $v = \\sqrt{2gL\\sin\\theta}$. 2) Fall time from vertical SUVAT: $t = \\sqrt{2H/g}$. Multiply $x = vt$.',
+        equation: 'x = 2\\sqrt{HL\\sin\\theta}',
       },
       {
         id: 'fc8-2',
-        front: 'AP C / HL Rolling Hoop ($I = MR^2$) Comparison',
-        back: 'Rotational inertia halves the acceleration down the ramp ($a = \\frac{1}{2}g\\sin\\theta$) and reduces bottom speed and range by $1/\\sqrt{2}$.',
-        equation: 'v_{\\text{hoop}} = \\sqrt{gL\\sin\\theta}, \\qquad x_{\\text{hoop}} = \\sqrt{2HL\\sin\\theta}',
+        front: 'Why does gravity $g$ cancel out of the landing distance $x$?',
+        back: 'Stronger gravity makes the object exit faster ($v \\propto \\sqrt{g}$) but fall to the floor sooner ($t \\propto 1/\\sqrt{g}$); the two effects cancel exactly.',
+        equation: 'x = \\sqrt{2gL\\sin\\theta}\\sqrt{\\frac{2H}{g}} = 2\\sqrt{HL\\sin\\theta}',
       },
     ],
   },
+
+  // =========================================================================
+  // PROBLEM 9: BLOCK PULLED AT ANGLE θ & LIFTOFF
+  // =========================================================================
   {
     id: 9,
     slug: 'angled-pull-friction-liftoff',
     title: 'Block Pulled at Angle $\\theta$ & Liftoff',
-    subtitle: 'Angled Friction Equilibrium, Integral Kinematics Graphs & Liftoff Threshold',
+    subtitle: 'Force Resolution, Normal Reaction, Kinetic Friction, SUVAT Graphs & Liftoff',
     worksheetTag: 'Mech 1 — Angled Pull & Liftoff',
     ibTopics: ['A.1', 'A.2'],
     ibAlignmentSummary:
-      'A.1 Calculus Graphs ($v = \\int a\\,dt$, $x = \\int v\\,dt$), A.2 Forces, Kinetic Friction & Contact Threshold.',
-    calculusPreview: 'v(t) = \\int_0^t a_1\\,dt\' = a_1 t, \\quad x(t) = \\int_0^t a_1 t\'\\,dt\' = \\frac{1}{2}a_1 t^2, \\quad a_{\\max} = g\\cot\\theta',
+      'IB SL A.2 Force Components, Normal Force & Friction ($F_f = \\mu_k N$), Liftoff Threshold ($N = 0$), and A.1 Constant-Acceleration SUVAT Graphs.',
+    calculusPreview:
+      'N = mg - F_1\\sin\\theta, \\qquad \\mu_k = \\frac{F_1\\cos\\theta - ma_1}{mg - F_1\\sin\\theta}, \\qquad F_{\\max} = \\frac{mg}{\\sin\\theta}',
     statement:
       'A block of mass $m$ is pulled along a rough horizontal surface by a constant applied force of magnitude $F_1$ that acts at an angle $\\theta$ above the horizontal. The acceleration of the block is $a_1$. Express all algebraic answers in terms of $m$, $F_1$, $\\theta$, $a_1$, and fundamental constants.',
     givenSummary: [
       'Block mass $m$ on rough horizontal surface (kinetic friction coefficient $\\mu_k$)',
-      'Constant applied force $F_1$ directed at angle $\\theta$ above the $+x$ horizontal',
-      'Observed horizontal acceleration $a_1$; starts from rest at $x(0) = 0, v(0) = 0$ for part (d)',
+      'Constant pull force $F_1$ at angle $\\theta$ above the horizontal',
+      'Observed horizontal acceleration $a_1$; starts from rest ($u = 0$) at $t = 0$ for part (d)',
     ],
     parts: [
       {
@@ -859,13 +668,13 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '9a-1',
             phase: 'Diagram',
-            title: 'Free-Body Diagram of the Block',
+            title: 'Four Forces Acting on the Pulled Block',
             explanation:
-              'Draw only actual forces (never resolve components onto the official FBD as extra arrows): downward weight $mg$, upward normal force $N$, leftward kinetic friction $f_k = \\mu_k N$, and applied pull $F_1$ at angle $\\theta$ above the $+x$ axis.',
+              'Draw the four actual physical forces (do not draw components as extra arrows on an IB exam FBD—keep them dashed if shown for working): **Weight $mg$** down, **Normal force $N$** up, **Kinetic friction $f_k$** left, and **Applied force $F_1$** up-right at angle $\\theta$.',
             diagramType: 'fbd-p9',
           },
         ],
-        finalAnswer: 'mg\\;(\\downarrow), \\quad N\\;(\\uparrow), \\quad f_k\\;(\\leftarrow), \\quad F_1\\;(\\text{at angle } \\theta \\text{ above } +x)',
+        finalAnswer: '\\text{Weight } mg\\downarrow,\\; \\text{Normal } N\\uparrow,\\; \\text{Friction } f_k\\leftarrow,\\; \\text{Pull } F_1\\text{ at angle }\\theta',
       },
       {
         id: 'b',
@@ -875,22 +684,11 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '9b-1',
             phase: 'Principle',
-            title: 'Vertical Equilibrium ($\\frac{d^2y}{dt^2} = 0$)',
+            title: 'Vertical Equilibrium ($\\sum F_y = 0$)',
             explanation:
-              'While the block slides along the horizontal surface, its vertical acceleration is zero: $\\sum F_y = m\\frac{d^2y}{dt^2} = 0$.',
-            equations: [
-              'N + F_1\\sin\\theta - mg = 0',
-            ],
-          },
-          {
-            id: '9b-2',
-            phase: 'Result',
-            title: 'Solve for Normal Force $N$',
-            explanation:
-              'Notice that the upward component $F_1\\sin\\theta$ reduces the normal force below $mg$ (which also reduces kinetic friction!).',
-            equations: [
-              'N = mg - F_1\\sin\\theta',
-            ],
+              'While the block slides along the surface without lifting off, vertical acceleration is zero ($a_y = 0$). Resolve $F_1$ into upward component $F_1\\sin\\theta$ and horizontal component $F_1\\cos\\theta$:',
+            equations: ['N + F_1\\sin\\theta = mg \\implies N = mg - F_1\\sin\\theta'],
+            note: 'Pulling upward reduces the normal force below $mg$, which also reduces kinetic friction!',
           },
         ],
         finalAnswer: 'N = mg - F_1\\sin\\theta',
@@ -898,25 +696,24 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'c',
         label: '(c)',
-        prompt: 'Derive an expression for the coefficient of kinetic friction $\\mu_k$ between the block and the surface.',
+        prompt:
+          'Derive an expression for the coefficient of kinetic friction $\\mu_k$ between the block and the surface.',
         steps: [
           {
             id: '9c-1',
             phase: 'Principle',
-            title: 'Horizontal Newton’s Second Law',
+            title: 'Apply Horizontal Newton’s Second Law ($\\sum F_x = ma_1$)',
             explanation:
-              'Equate horizontal net force $F_1\\cos\\theta - f_k$ to $m\\frac{d^2x}{dt^2} = m a_1$.',
-            equations: [
-              'F_1\\cos\\theta - \\mu_k N = m a_1',
-            ],
+              'Horizontally, $F_1\\cos\\theta$ pulls forward while kinetic friction $f_k = \\mu_k N$ opposes motion:',
+            equations: ['F_1\\cos\\theta - \\mu_k N = m a_1'],
           },
           {
             id: '9c-2',
             phase: 'Result',
-            title: 'Substitute $N = mg - F_1\\sin\\theta$ and Isolate $\\mu_k$',
-            explanation: 'Rearrange for $\\mu_k N$ and divide by $N$.',
+            title: 'Substitute $N = mg - F_1\\sin\\theta$ and Solve for $\\mu_k$',
+            explanation: 'Isolate $\\mu_k$:',
             equations: [
-              '\\mu_k = \\frac{F_1\\cos\\theta - m a_1}{N} = \\frac{F_1\\cos\\theta - m a_1}{mg - F_1\\sin\\theta}',
+              '\\mu_k N = F_1\\cos\\theta - m a_1 \\implies \\mu_k = \\frac{F_1\\cos\\theta - m a_1}{mg - F_1\\sin\\theta}',
             ],
           },
         ],
@@ -926,164 +723,104 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         id: 'd',
         label: '(d)',
         prompt:
-          'Sketch graphs of the speed $v(t)$ and displacement $x(t)$ of the block as functions of time $t$ if the block started from rest at $x = 0$ and $t = 0$.',
+          'Sketch graphs of the speed $v(t)$ and displacement $x(t)$ of the block as functions of time $t$ if the block started from rest at $x = 0, t = 0$.',
         steps: [
           {
             id: '9d-1',
-            phase: 'Integral Setup',
-            title: 'Derive $v(t)$ and $x(t)$ by Definite Integration (Zero SUVAT)',
+            phase: 'Principle',
+            title: 'Apply IB SL SUVAT Equations for Constant Acceleration $a_1$',
             explanation:
-              'Since acceleration $a(t) = a_1$ is constant and $v(0) = 0, x(0) = 0$, integrate $a_1$ once to get velocity and a second time to get displacement.',
+              'With $u = 0$ and constant acceleration $a_1$, IB SL SUVAT directly gives both functions of time:',
             equations: [
-              'v(t) = 0 + \\int_0^t a_1\\,dt\' = a_1\\Big[t\'\\Big]_0^t = a_1 t',
-              'x(t) = 0 + \\int_0^t v(t\')\\,dt\' = \\int_0^t a_1 t\'\\,dt\' = a_1\\left[\\frac{t\'^2}{2}\\right]_0^t = \\frac{1}{2}a_1 t^2',
+              'v(t) = u + a_1 t = a_1 t \\quad (\\text{straight line through origin, gradient } a_1)',
+              'x(t) = ut + \\frac{1}{2}a_1 t^2 = \\frac{1}{2}a_1 t^2 \\quad (\\text{upward parabola, flat tangent at } t = 0)',
             ],
           },
           {
             id: '9d-2',
             phase: 'Diagram',
-            title: 'Calculus Sketch of $v(t)$ (Linear) and $x(t)$ (Parabolic)',
+            title: 'Sketches of $v(t)$ and $x(t)$',
             explanation:
-              '$v(t) = a_1 t$ is a straight line through the origin with constant slope $a_1$. $x(t) = \\frac{1}{2}a_1 t^2$ is an upward-opening parabola starting horizontally at the origin (since slope $\\frac{dx}{dt}|_{t=0} = v(0) = 0$) with monotonically increasing tangent slope.',
+              'Note the gentle calculus check: the gradient of $x(t)$ is $v(t) = a_1 t$ (starts at $0$ and gets steeper), and the area under the $v(t)$ triangle is $\\frac{1}{2}(t)(a_1 t) = \\frac{1}{2}a_1 t^2 = x(t)$!',
             diagramType: 'sketch-p9',
           },
         ],
-        finalAnswer: 'v(t) = a_1 t \\;(\\text{line}), \\qquad x(t) = \\frac{1}{2}a_1 t^2 \\;(\\text{parabola})',
+        finalAnswer: 'v(t) = a_1 t \\;(\\text{linear}), \\qquad x(t) = \\frac{1}{2}a_1 t^2 \\;(\\text{parabolic})',
       },
       {
         id: 'e',
         label: '(e)',
         prompt:
-          'If the applied force is large enough, the block will lose contact with the surface. Derive an expression for the magnitude of the greatest acceleration $a_{\\max}$ that the block can have and still maintain contact with the ground.',
+          'If the applied force is large enough, the block will lose contact with the surface. Derive an expression for the magnitude of the greatest acceleration $a_{\\max}$ the block can have and still maintain contact with the ground.',
         steps: [
           {
             id: '9e-1',
             phase: 'Principle',
-            title: 'Identify the Liftoff Contact Threshold ($N \\to 0$)',
+            title: 'Liftoff Threshold Occurs When Normal Force Drops to Zero ($N = 0$)',
             explanation:
-              'Because the floor can only push upward ($N \\ge 0$), the block remains in contact only while $N = mg - F_1\\sin\\theta \\ge 0$. At the threshold of liftoff, $N \\to 0$.',
-            equations: [
-              'mg - F_{1,\\max}\\sin\\theta = 0 \\implies F_{1,\\max} = \\frac{mg}{\\sin\\theta}',
-            ],
+              'Just as the block is about to lift off the floor, contact vanishes so $N = 0$—which also makes friction $f_k = \\mu_k N = 0$!',
+            equations: ['N = mg - F_{\\max}\\sin\\theta = 0 \\implies F_{\\max} = \\frac{mg}{\\sin\\theta}'],
           },
           {
             id: '9e-2',
-            phase: 'Substitution',
-            title: 'Kinetic Friction Vanishes at Liftoff ($f_k = \\mu_k N = 0$)',
-            explanation:
-              'As $N \\to 0$, kinetic friction $f_k = \\mu_k N$ also drops to $0$! Substitute $F_{1,\\max}$ and $f_k = 0$ into the horizontal Newton’s Second Law.',
-            equations: [
-              'm a_{\\max} = F_{1,\\max}\\cos\\theta - 0 = \\left(\\frac{mg}{\\sin\\theta}\\right)\\cos\\theta = mg\\cot\\theta',
-            ],
-          },
-          {
-            id: '9e-3',
             phase: 'Result',
-            title: 'Cancel $m$ to Obtain $a_{\\max}$',
+            title: 'Find Maximum Horizontal Acceleration $a_{\\max}$',
             explanation:
-              'Remarkably, $a_{\\max}$ is completely independent of both the mass $m$ AND the friction coefficient $\\mu_k$!',
+              'Plug $F_{\\max}$ and $f_k = 0$ into horizontal Newton’s Second Law ($F_{\\max}\\cos\\theta = m a_{\\max}$):',
             equations: [
-              'a_{\\max} = g\\cot\\theta = \\frac{g}{\\tan\\theta}',
+              'm a_{\\max} = F_{\\max}\\cos\\theta = \\left(\\frac{mg}{\\sin\\theta}\\right)\\cos\\theta \\implies a_{\\max} = g\\cot\\theta = \\frac{g}{\\tan\\theta}',
             ],
+            note: 'Notice $\\mu_k$ disappears completely because friction drops to zero at liftoff!',
           },
         ],
-        finalAnswer: 'a_{\\max} = g\\cot\\theta',
+        finalAnswer: 'a_{\\max} = g\\cot\\theta = \\frac{g}{\\tan\\theta}',
       },
     ],
     quiz: [
       {
         id: 'q9-1',
-        question: 'Why does the maximum horizontal acceleration before liftoff, $a_{\\max} = g\\cot\\theta$, NOT depend on $\\mu_k$?',
+        question: 'Why does the friction coefficient $\\mu_k$ vanish from $a_{\\max} = g\\cot\\theta$ at liftoff?',
         options: [
-          'Because friction is always zero on horizontal surfaces.',
-          'Because at the liftoff threshold $N \\to 0$, which makes kinetic friction $f_k = \\mu_k N = 0$ regardless of $\\mu_k$.',
-          'Because $\\mu_k$ cancels with $\\sin\\theta$.',
-          'Because the block is already airborne.',
+          'Because friction turns into static friction.',
+          'Because at the instant of liftoff $N = 0$, so kinetic friction $f_k = \\mu_k N = 0$.',
+          'Because $\\cos\\theta = 0$.',
+          'Because mass cancels friction.',
         ],
         correctIndex: 1,
-        explanation:
-          'Right as the block is about to lift off, $N = 0$, so $f_k = \\mu_k(0) = 0$. Only the horizontal pull component $F_{1,\\max}\\cos\\theta = mg\\cot\\theta$ remains!',
+        explanation: 'At the liftoff threshold $N \\to 0$, so $f_k = \\mu_k N \\to 0$ regardless of how rough the floor is.',
         steps: [
           {
-            label: 'Step 1: Apply vertical equilibrium at the liftoff contact threshold',
-            content:
-              'While on the surface, $\\sum F_y = m\\frac{d^2y}{dt^2} = 0$ gives $N = mg - F_1\\sin\\theta$. Because the floor cannot pull downward ($N \\ge 0$), liftoff begins precisely as $N \\to 0$.',
-            equation: 'N \\to 0 \\implies mg - F_{1,\\max}\\sin\\theta = 0 \\implies F_{1,\\max} = \\frac{mg}{\\sin\\theta}',
-          },
-          {
-            label: 'Step 2: Substitute $N = 0$ into friction and horizontal Newton’s Second Law',
-            content:
-              'Since kinetic friction is $f_k = \\mu_k N$, taking $N \\to 0$ forces $f_k \\to 0$ for any finite $\\mu_k$, leaving only the horizontal pull component in $\\sum F_x = m\\frac{d^2x}{dt^2}$.',
-            equation: 'f_k = \\mu_k(0) = 0 \\implies m a_{\\max} = F_{1,\\max}\\cos\\theta - 0 = \\frac{mg\\cos\\theta}{\\sin\\theta} \\implies a_{\\max} = g\\cot\\theta',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the distractor explanations',
-            content:
-              'Option B is correct: $\\mu_k$ drops out because it multiplies $N = 0$ at the verge of liftoff. Option A is false (friction is nonzero whenever $N > 0$ on a rough surface), and Option C invents a nonexistent algebraic cancellation between $\\mu_k$ and $\\sin\\theta$.',
+            label: 'Step 1: Set $N = 0$ at Liftoff',
+            content: 'With $N = 0$, both $f_k = \\mu_k(0) = 0$ and $F_{\\max} = mg/\\sin\\theta$.',
+            equation: 'a_{\\max} = \\frac{F_{\\max}\\cos\\theta}{m} = g\\cot\\theta',
           },
         ],
       },
       {
         id: 'q9-2',
-        question: 'On the $x(t)$ graph in part (d), what must the tangent slope $\\frac{dx}{dt}$ be at $t = 0$?',
-        options: [
-          '$a_1$',
-          'Zero (horizontal tangent), because the block starts from rest: $v(0) = \\left.\\frac{dx}{dt}\\right|_{t=0} = 0$.',
-          'Infinite (vertical tangent)',
-          '$-g$',
-        ],
+        question: 'On the $x(t) = \\frac{1}{2}a_1 t^2$ graph starting from rest, what is the slope at $t = 0$?',
+        options: ['$a_1$', 'Zero (horizontal tangent, since initial velocity $u = 0$)', '$\\frac{1}{2}a_1$', 'Undefined'],
         correctIndex: 1,
         explanation:
-          'The slope of $x(t)$ is $v(t) = a_1 t$. At $t = 0$, the slope is $0$, so the parabola must start flat at the origin and curve upward.',
+          'The gradient of an $x$–$t$ graph is velocity $v = dx/dt$. Since the block starts from rest ($v(0) = 0$), the curve leaves the origin horizontally!',
         steps: [
           {
-            label: 'Step 1: Integrate constant acceleration $a_1$ twice from rest',
-            content:
-              'With $v(0) = 0$ and $x(0) = 0$, integrate $\\frac{dv}{dt} = a_1$ and $\\frac{dx}{dt} = v(t)$ explicitly from $0$ to $t$.',
-            equation: 'v(t) = \\int_0^t a_1\\,dt\' = a_1 t, \\qquad x(t) = \\int_0^t a_1 t\'\\,dt\' = \\frac{1}{2}a_1 t^2',
-          },
-          {
-            label: 'Step 2: Differentiate $x(t)$ and evaluate the tangent slope at $t = 0$',
-            content:
-              'The tangent slope of the position graph is $\\frac{dx}{dt} = v(t)$. Evaluate this derivative at $t = 0$.',
-            equation: '\\left.\\frac{dx}{dt}\\right|_{t=0} = \\left.\\frac{d}{dt}\\left(\\frac{1}{2}a_1 t^2\\right)\\right|_{t=0} = a_1(0) = 0',
-          },
-          {
-            label: 'Step 3: Conclude and avoid the $v(t)$-vs-$x(t)$ slope trap',
-            content:
-              'Option B is correct: the parabola $x(t) = \\frac{1}{2}a_1 t^2$ has a horizontal tangent (slope $0$) at the origin. Option A ($a_1$) is the classic graph trap of confusing the slope of the $v(t)$ line ($\\frac{dv}{dt} = a_1$) with the initial slope of $x(t)$ ($v(0) = 0$).',
+            label: 'Step 1: Gradient of $x(t)$ Equals Velocity $v(t)$',
+            content: 'At $t = 0$, $v(0) = a_1(0) = 0$, so the tangent to $x(t)$ is flat at the origin.',
           },
         ],
       },
       {
         id: 'q9-3',
-        question: 'If the pull angle $\\theta = 45^\\circ$, what is the greatest horizontal acceleration the block can achieve without lifting off the surface?',
-        options: [
-          '$0$',
-          '$\\frac{1}{2}g$',
-          '$g$',
-          '$2g$',
-        ],
+        question: 'If the block is pulled at $\\theta = 45^\\circ$, what is the greatest horizontal acceleration before liftoff?',
+        options: ['$0$', '$0.5g$', '$g$', '$2g$'],
         correctIndex: 2,
-        explanation:
-          'At $\\theta = 45^\\circ$, $\\cot(45^\\circ) = 1$, so $a_{\\max} = g\\cot(45^\\circ) = g \\approx 9.8\\text{ m s}^{-2}$.',
+        explanation: 'At $\\theta = 45^\\circ$, $\\cot 45^\\circ = 1$, so $a_{\\max} = g$.',
         steps: [
           {
-            label: 'Step 1: Recall the liftoff acceleration expression from $N \\to 0$',
-            content:
-              'At the verge of liftoff, $F_{1,\\max} = \\frac{mg}{\\sin\\theta}$ and $f_k = 0$, so horizontal Newton’s Second Law ($m a_{\\max} = F_{1,\\max}\\cos\\theta$) gives $a_{\\max} = g\\cot\\theta$.',
-            equation: 'a_{\\max} = \\frac{F_{1,\\max}\\cos\\theta}{m} = \\frac{(mg/\\sin\\theta)\\cos\\theta}{m} = g\\cot\\theta = \\frac{g}{\\tan\\theta}',
-          },
-          {
-            label: 'Step 2: Substitute $\\theta = 45^\\circ$ and evaluate',
-            content:
-              'At $45^\\circ$, $\\sin(45^\\circ) = \\cos(45^\\circ) = \\frac{\\sqrt{2}}{2}$, so their ratio $\\cot(45^\\circ)$ equals $1$.',
-            equation: 'a_{\\max} = g\\cot(45^\\circ) = g \\cdot \\frac{\\sqrt{2}/2}{\\sqrt{2}/2} = g \\approx 9.8\\text{ m s}^{-2}',
-          },
-          {
-            label: 'Step 3: Conclude and verify with component symmetry',
-            content:
-              'Option C ($g$) is correct: at $45^\\circ$, the upward and horizontal components of $\\mathbf{F}_1$ are equal, so just as $F_{1,y}$ reaches $mg$ to lift the block, $F_{1,x}$ also equals $mg$, giving $a_{\\max} = mg/m = g$. Option B ($\\frac{1}{2}g$) comes from mistakenly multiplying $\\sin(45^\\circ)\\cos(45^\\circ) = \\frac{1}{2}$ instead of dividing.',
+            label: 'Step 1: Evaluate $a_{\\max} = g\\cot\\theta$ at $45^\\circ$',
+            content: 'Since $\\tan 45^\\circ = 1$:',
+            equation: 'a_{\\max} = g\\cot 45^\\circ = g',
           },
         ],
       },
@@ -1091,34 +828,39 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc9-1',
-        front: 'Angled pull normal force & liftoff threshold',
-        back: 'Vertical equilibrium gives $N = mg - F_1\\sin\\theta$. Liftoff begins when $N \\to 0$, causing $f_k = \\mu_k N \\to 0$ as well.',
-        equation: 'F_{1,\\max} = \\frac{mg}{\\sin\\theta} \\implies a_{\\max} = g\\cot\\theta',
+        front: 'Normal force & liftoff threshold for a block pulled upward at angle $\\theta$',
+        back: 'Vertical equilibrium gives $N = mg - F_1\\sin\\theta$. Liftoff happens when $N = 0 \\implies F_{\\max} = mg/\\sin\\theta$ and $a_{\\max} = g\\cot\\theta$.',
+        equation: 'N = mg - F_1\\sin\\theta, \\qquad a_{\\max} = g\\cot\\theta',
       },
       {
         id: 'fc9-2',
-        front: 'Calculus relationship between $a(t), v(t), x(t)$ for constant $a_1$ from rest',
-        back: 'Integrate twice from $0$ to $t$ — zero SUVAT needed!',
-        equation: 'v(t) = \\int_0^t a_1\\,dt\' = a_1 t, \\qquad x(t) = \\int_0^t a_1 t\'\\,dt\' = \\frac{1}{2}a_1 t^2',
+        front: 'Shape of $v(t)$ and $x(t)$ for constant acceleration $a_1$ from rest',
+        back: 'Use IB SL SUVAT: $v(t) = a_1 t$ is a straight line with slope $a_1$; $x(t) = \\frac{1}{2}a_1 t^2$ is an upward parabola starting with zero slope.',
+        equation: 'v(t) = a_1 t, \\qquad x(t) = \\frac{1}{2}a_1 t^2',
       },
     ],
   },
+
+  // =========================================================================
+  // PROBLEM 10: MARS GLOBAL SURVEYOR ORBITS
+  // =========================================================================
   {
     id: 10,
     slug: 'mars-global-surveyor-orbits',
     title: 'Mars Global Surveyor Orbits',
-    subtitle: 'Circular Orbits, Radial Potential Energy Integral & Elliptical Angular Momentum',
+    subtitle: 'Circular Orbit Radius, Planetary Mass, Total Orbital Energy & Elliptical Speed',
     worksheetTag: 'Mech 2 — Mars Global Surveyor',
-    ibTopics: ['D.1', 'A.3'],
+    ibTopics: ['A.2', 'A.3', 'D.1'],
     ibAlignmentSummary:
-      'D.1 Gravitational Fields, Circular Orbits, Gravitational Potential Energy $U(r) = -\\int_\\infty^r F\\,dr$, Angular Momentum Conservation.',
-    calculusPreview: 'U(r) = -\\int_\\infty^r \\left(-\\frac{GM_M m}{r\'^2}\\right)dr\' = -\\frac{GM_M m}{r}, \\quad \\frac{d\\mathbf{L}}{dt} = \\mathbf{0}',
+      'IB SL D.1 Universal Gravitation & Circular Orbits ($v = 2\\pi r/T$, $GMm/r^2 = mv^2/r$, $E = -GMm/2r$) + Elliptical Conservation of Angular Momentum ($r_p v_p = r_a v_a$).',
+    calculusPreview:
+      'r = \\frac{vT}{2\\pi}, \\qquad M_M = \\frac{v^2 r}{G}, \\qquad E = -\\frac{1}{2}mv^2 = -\\frac{GM_M m}{2r}',
     statement:
       'In March 1999 the Mars Global Surveyor (GS) entered its final orbit about Mars, sending data back to Earth. Assume a circular orbit with a period of $1.18 \\times 10^2\\text{ minutes} = 7.08 \\times 10^3\\text{ s}$ and orbital speed of $3.40 \\times 10^3\\text{ m s}^{-1}$. The mass of the GS is $930\\text{ kg}$ and the radius of Mars is $3.43 \\times 10^6\\text{ m}$.',
     givenSummary: [
-      'Orbital period $T = 7.08 \\times 10^3\\text{ s}$, orbital speed $v = 3.40 \\times 10^3\\text{ m s}^{-1}$',
+      'Orbital period $T = 7.08 \\times 10^3\\text{ s}$, circular orbital speed $v = 3.40 \\times 10^3\\text{ m s}^{-1}$',
       'Spacecraft mass $m = 930\\text{ kg}$, Mars radius $R_M = 3.43 \\times 10^6\\text{ m}$',
-      'Gravitational constant $G = 6.67 \\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}$',
+      'IB Data Booklet constant $G = 6.67 \\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}$',
       'Part (e) elliptical altitudes above surface: closest $3.71 \\times 10^5\\text{ m}$ (with $v_p = 3.40 \\times 10^3\\text{ m s}^{-1}$), furthest $4.36 \\times 10^5\\text{ m}$',
     ],
     parts: [
@@ -1129,26 +871,17 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '10a-1',
-            phase: 'Integral Setup',
-            title: 'Arc-Length Integral Over One Full Orbital Period $T$',
+            phase: 'Principle',
+            title: 'Use IB SL Circular Speed Formula $v = \\frac{2\\pi r}{T}$',
             explanation:
-              'In a circular orbit of constant speed $v$, integrating speed over one full period $T$ equals the circumference $2\\pi r$.',
+              'In one period $T$, the spacecraft travels one full circumference $2\\pi r$ at constant speed $v$:',
             equations: [
-              '\\int_0^T v\\,dt = 2\\pi r \\implies vT = 2\\pi r \\implies r = \\frac{vT}{2\\pi}',
+              'r = \\frac{vT}{2\\pi} = \\frac{(3.40 \\times 10^3\\text{ m s}^{-1})(7.08 \\times 10^3\\text{ s})}{2\\pi} = 3.83 \\times 10^6\\text{ m}',
             ],
-          },
-          {
-            id: '10a-2',
-            phase: 'Result',
-            title: 'Substitute Numerical Values',
-            explanation: 'Insert $v = 3.40\\times 10^3\\text{ m s}^{-1}$ and $T = 7.08\\times 10^3\\text{ s}$.',
-            equations: [
-              'r = \\frac{(3.40 \\times 10^3\\text{ m s}^{-1})(7.08 \\times 10^3\\text{ s})}{2\\pi} \\approx 3.83 \\times 10^6\\text{ m}',
-            ],
-            note: 'Note: This is $r$ measured from Mars’s center, about $4.0 \\times 10^5\\text{ m}$ ($400\\text{ km}$) above the Martian surface ($R_M = 3.43\\times 10^6\\text{ m}$).',
+            note: 'Sanity check: $r = 3.83 \\times 10^6\\text{ m} > R_M = 3.43 \\times 10^6\\text{ m}$ (about $400\\text{ km}$ altitude above Mars’s surface).',
           },
         ],
-        finalAnswer: 'r \\approx 3.83 \\times 10^6\\text{ m}',
+        finalAnswer: 'r = 3.83 \\times 10^6\\text{ m}',
       },
       {
         id: 'b',
@@ -1158,24 +891,24 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '10b-1',
             phase: 'Principle',
-            title: 'Universal Gravitation Supplies Centripetal Force',
+            title: 'Set Gravitational Force Equal to Centripetal Force',
             explanation:
-              'Equate the inward gravitational force to $m a_r = m v^2 / r$ and cancel spacecraft mass $m$.',
+              'Gravity provides the required centripetal force for the circular orbit:',
             equations: [
-              '\\frac{G M_M m}{r^2} = m\\frac{v^2}{r} \\implies M_M = \\frac{v^2 r}{G}',
+              '\\frac{G M_M m}{r^2} = \\frac{m v^2}{r} \\implies M_M = \\frac{v^2 r}{G}',
             ],
           },
           {
             id: '10b-2',
-            phase: 'Result',
+            phase: 'Evaluation',
             title: 'Substitute $v$, $r$, and $G$',
-            explanation: 'Use $r = 3.83\\times 10^6\\text{ m}$ from part (a) and $G = 6.67\\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}$.',
+            explanation: 'Plug in the values from the prompt and part (a):',
             equations: [
-              'M_M = \\frac{(3.40 \\times 10^3\\text{ m s}^{-1})^2 (3.83 \\times 10^6\\text{ m})}{6.67 \\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}} \\approx 6.64 \\times 10^{23}\\text{ kg}',
+              'M_M = \\frac{(3.40 \\times 10^3)^2(3.83 \\times 10^6)}{6.67 \\times 10^{-11}} = 6.64 \\times 10^{23}\\text{ kg}',
             ],
           },
         ],
-        finalAnswer: 'M_M \\approx 6.64 \\times 10^{23}\\text{ kg}',
+        finalAnswer: 'M_M = 6.64 \\times 10^{23}\\text{ kg}',
       },
       {
         id: 'c',
@@ -1184,200 +917,140 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '10c-1',
-            phase: 'Integral Setup',
-            title: 'Derive Gravitational Potential Energy via Radial Work Integral',
+            phase: 'Principle',
+            title: 'Use IB SL Orbital Energy Formulas ($E = E_k + E_p$)',
             explanation:
-              'With $U(\\infty) = 0$, gravitational potential energy is the negative of the work done by the inward gravitational force $\\mathbf{F}_g = -\\frac{GM_M m}{r\'^2}\\hat{\\mathbf{r}}$ as the spacecraft moves from $\\infty$ to $r$.',
+              'From the IB Data Booklet, $E_k = +\\frac{1}{2}mv^2 = +\\frac{GM_M m}{2r}$ and $E_p = -\\frac{GM_M m}{r}$. Adding them gives the super neat circular-orbit shortcut $E = -E_k = -\\frac{1}{2}mv^2$:',
             equations: [
-              'U(r) = -\\int_{\\infty}^{r} \\mathbf{F}_g(r\') \\cdot d\\mathbf{r}\' = -\\int_{\\infty}^{r} \\left(-\\frac{G M_M m}{r\'^2}\\right)dr\' = G M_M m \\left[-\\frac{1}{r\'}\\right]_{\\infty}^{r} = -\\frac{G M_M m}{r}',
+              'E = E_k + E_p = \\frac{GM_M m}{2r} - \\frac{GM_M m}{r} = -\\frac{GM_M m}{2r} = -\\frac{1}{2}m v^2',
             ],
           },
           {
             id: '10c-2',
-            phase: 'Substitution',
-            title: 'Combine $K = \\int_0^v mv\'\\,dv\'$ and $U(r)$ Using the Circular Orbit Condition',
-            explanation:
-              'From part (b), $\\frac{G M_M}{r} = v^2$, so $U(r) = -mv^2$ while $K = \\int_0^v mv\'\\,dv\' = \\frac{1}{2}mv^2$.',
+            phase: 'Evaluation',
+            title: 'Substitute $m = 930\\text{ kg}$ and $v = 3.40 \\times 10^3\\text{ m s}^{-1}$',
+            explanation: 'Don’t forget the negative sign—every bound orbit has negative total energy!',
             equations: [
-              'E = K + U = \\frac{1}{2}m v^2 - m v^2 = -\\frac{1}{2}m v^2',
-            ],
-          },
-          {
-            id: '10c-3',
-            phase: 'Result',
-            title: 'Evaluate Total Mechanical Energy $E$',
-            explanation: 'Plug in $m = 930\\text{ kg}$ and $v = 3.40\\times 10^3\\text{ m s}^{-1}$. The negative sign confirms a gravitationally bound orbit.',
-            equations: [
-              'E = -\\frac{1}{2}(930\\text{ kg})(3.40 \\times 10^3\\text{ m s}^{-1})^2 \\approx -5.38 \\times 10^9\\text{ J}',
+              'E = -\\frac{1}{2}(930)(3.40 \\times 10^3)^2 = -5.38 \\times 10^9\\text{ J}',
             ],
           },
         ],
-        finalAnswer: 'E \\approx -5.38 \\times 10^9\\text{ J}',
+        finalAnswer: 'E = -5.38 \\times 10^9\\text{ J}',
       },
       {
         id: 'd',
         label: '(d)',
         prompt:
-          'If the GS was to be placed in a lower circular orbit (closer to the surface of Mars), would the new orbital period be greater than or less than the given period? Justify your answer.',
+          'If the GS was to be placed in a lower circular orbit (closer to the surface of Mars), would the new orbital period be greater than, less than, or equal to the original period? Justify your answer.',
         steps: [
           {
             id: '10d-1',
             phase: 'Principle',
-            title: 'Derive Kepler’s Third Law from Centripetal Gravity',
+            title: 'Use Kepler’s Third Law ($T^2 \\propto r^3$)',
             explanation:
-              'Substitute $v = \\frac{2\\pi r}{T}$ into $\\frac{G M_M}{r^2} = \\frac{v^2}{r}$ and solve for $T$.',
-            equations: [
-              '\\frac{G M_M}{r^2} = \\frac{4\\pi^2 r^2}{r T^2} \\implies T^2 = \\frac{4\\pi^2}{G M_M}r^3 \\implies T = 2\\pi\\sqrt{\\frac{r^3}{G M_M}}',
-            ],
+              'Combining $v = \\frac{2\\pi r}{T}$ with $v = \\sqrt{\\frac{GM_M}{r}}$ yields IB SL Kepler’s Third Law:',
+            equations: ['T = 2\\pi\\sqrt{\\frac{r^3}{G M_M}} \\implies T \\propto r^{3/2}'],
           },
           {
             id: '10d-2',
             phase: 'Result',
-            title: 'Compare Lower Orbit Period',
+            title: 'Smaller Radius Means a Shorter Period',
             explanation:
-              '**Less than** the given period. Since $T \\propto r^{3/2}$, a smaller orbital radius $r$ means both a shorter circumference AND a faster orbital speed $v = \\sqrt{GM_M/r}$, yielding a strictly shorter period $T$.',
-            equations: [
-              'r_{\\text{new}} < r \\implies T_{\\text{new}} < T',
-            ],
+              'A lower orbit has a smaller radius $r$, so the spacecraft travels a shorter circumference **and** moves faster ($v = \\sqrt{GM_M/r}$ increases). Therefore the new orbital period is **less than** the original period.',
           },
         ],
-        finalAnswer: '\\text{Less than (since } T \\propto r^{3/2}\\text{)}',
+        finalAnswer: '\\text{Less than — since } T = 2\\pi\\sqrt{\\frac{r^3}{GM_M}}, \\text{ smaller } r \\implies \\text{smaller } T.',
       },
       {
         id: 'e',
         label: '(e)',
         prompt:
-          'In fact, the orbit the GS entered was slightly elliptical with its closest approach at $3.71 \\times 10^5\\text{ m}$ above the surface and its furthest distance at $4.36 \\times 10^5\\text{ m}$ above the surface. If the speed at closest approach is $3.40 \\times 10^3\\text{ m s}^{-1}$, calculate the speed at the furthest point of the orbit.',
+          'In fact, the orbit the GS entered was slightly elliptical with its closest approach at $3.71 \\times 10^5\\text{ m}$ above the surface (where its speed was $3.40 \\times 10^3\\text{ m s}^{-1}$) and its furthest distance at $4.36 \\times 10^5\\text{ m}$ above the surface. Calculate the speed of the GS at its furthest distance from Mars.',
         steps: [
           {
             id: '10e-1',
             phase: 'Substitution',
-            title: 'Convert Altitudes Above Surface to Center-to-Center Radii',
+            title: 'Add Mars’s Radius $R_M$ to Both Altitudes!',
             explanation:
-              'Crucial step: add Mars’s radius $R_M = 3.43\\times 10^6\\text{ m}$ to each altitude above the surface!',
+              'Orbital radii are ALWAYS measured from the **center** of Mars, not its surface:',
             equations: [
-              'r_p = R_M + 3.71 \\times 10^5\\text{ m} = 3.43 \\times 10^6 + 0.371 \\times 10^6 = 3.801 \\times 10^6\\text{ m}',
-              'r_a = R_M + 4.36 \\times 10^5\\text{ m} = 3.43 \\times 10^6 + 0.436 \\times 10^6 = 3.866 \\times 10^6\\text{ m}',
+              'r_p = R_M + h_p = 3.43 \\times 10^6 + 0.371 \\times 10^6 = 3.801 \\times 10^6\\text{ m}',
+              'r_a = R_M + h_a = 3.43 \\times 10^6 + 0.436 \\times 10^6 = 3.866 \\times 10^6\\text{ m}',
             ],
           },
           {
             id: '10e-2',
-            phase: 'Principle',
-            title: 'Conservation of Angular Momentum from Central Force Torque',
-            explanation:
-              'Gravitational force $\\mathbf{F}_g$ is strictly antiparallel to position vector $\\mathbf{r}$ from Mars’s center, so net torque is identically zero. Integrate $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$.',
-            equations: [
-              '\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}_g = \\mathbf{0} = \\frac{d\\mathbf{L}}{dt} \\implies \\int_{L_p}^{L_a} dL = 0 \\implies L_p = L_a',
-            ],
-          },
-          {
-            id: '10e-3',
             phase: 'Result',
-            title: 'Apply $m r_p v_p = m r_a v_a$ at the Apsides ($\\mathbf{v} \\perp \\mathbf{r}$)',
+            title: 'Apply Conservation of Angular Momentum ($r_p v_p = r_a v_a$)',
             explanation:
-              'At both periapsis and apoapsis, velocity is perpendicular to the radial vector ($\\sin 90^\\circ = 1$). Cancel $m$ and solve for $v_a$.',
+              'At closest (perigee) and furthest (apogee) points, velocity is perpendicular to the radius vector, so $m r_p v_p = m r_a v_a$:',
             equations: [
-              'm r_p v_p = m r_a v_a \\implies v_a = v_p\\frac{r_p}{r_a} = (3.40 \\times 10^3\\text{ m s}^{-1})\\frac{3.801 \\times 10^6\\text{ m}}{3.866 \\times 10^6\\text{ m}} \\approx 3.34 \\times 10^3\\text{ m s}^{-1}',
+              'v_a = v_p\\left(\\frac{r_p}{r_a}\\right) = (3.40 \\times 10^3)\\left(\\frac{3.801 \\times 10^6}{3.866 \\times 10^6}\\right) = 3.34 \\times 10^3\\text{ m s}^{-1}',
             ],
+            note: 'Sanity check: the spacecraft slows down slightly as it climbs further from Mars ($3.34 < 3.40\\times 10^3\\text{ m s}^{-1}$).',
           },
         ],
-        finalAnswer: 'v_a \\approx 3.34 \\times 10^3\\text{ m s}^{-1}',
+        finalAnswer: 'v_a = 3.34 \\times 10^3\\text{ m s}^{-1}',
       },
     ],
     quiz: [
       {
         id: 'q10-1',
-        question: 'In a circular gravitational orbit, how is the total mechanical energy $E = K + U$ related to the kinetic energy $K$?',
+        question:
+          'In a circular orbit where kinetic energy is $E_k = +5.38 \\times 10^9\\text{ J}$, what is the total mechanical energy $E$?',
         options: [
-          '$E = +K$',
-          '$E = -K$',
-          '$E = 0$',
-          '$E = -2K$',
+          '$+5.38 \\times 10^9\\text{ J}$',
+          '$-5.38 \\times 10^9\\text{ J}$',
+          '$-1.08 \\times 10^{10}\\text{ J}$',
+          '$0\\text{ J}$',
         ],
         correctIndex: 1,
         explanation:
-          'Because $U = -\\frac{GM_M m}{r} = -2\\left(\\frac{1}{2}mv^2\\right) = -2K$, we always have $E = K + (-2K) = -K = -\\frac{1}{2}mv^2 < 0$.',
+          'For any circular orbit, $E_p = -2E_k$, so $E = E_k + E_p = -E_k = -5.38 \\times 10^9\\text{ J}$.',
         steps: [
           {
-            label: 'Step 1: Derive $U(r)$ via radial integration and link it to $K$',
-            content:
-              'Integrating the inward gravitational force from $\\infty$ to $r$ gives $U(r) = -\\int_\\infty^r \\left(-\\frac{GM_M m}{r\'^2}\\right)dr\' = -\\frac{GM_M m}{r}$. For a circular orbit, centripetal gravity gives $\\frac{GM_M m}{r^2} = \\frac{mv^2}{r} \\implies \\frac{GM_M m}{r} = mv^2$.',
-            equation: 'K = \\int_0^v mv\'\\,dv\' = \\frac{1}{2}mv^2, \\qquad U = -\\frac{GM_M m}{r} = -mv^2 = -2K',
-          },
-          {
-            label: 'Step 2: Sum $K$ and $U$ to find total mechanical energy $E$',
-            content:
-              'Substitute $U = -2K$ directly into $E = K + U$.',
-            equation: 'E = K + U = K + (-2K) = -K = -\\frac{1}{2}mv^2 < 0',
-          },
-          {
-            label: 'Step 3: Conclude and rule out the sign and factor-of-2 traps',
-            content:
-              'Option B ($E = -K$) is correct: any gravitationally bound circular orbit has negative total energy equal in magnitude to its kinetic energy. Option D ($E = -2K$) confuses total energy $E$ with potential energy $U$, while Option A ($E = +K$) drops the negative sign of $U$.',
+            label: 'Step 1: Use $E = -E_k$ for Circular Orbits',
+            content: 'Since $E_p = -\\frac{GMm}{r} = -2E_k$:',
+            equation: 'E = E_k + (-2E_k) = -E_k = -5.38 \\times 10^9\\text{ J}',
           },
         ],
       },
       {
         id: 'q10-2',
-        question: 'What is the most common numerical trap in part (e) when using $r_p v_p = r_a v_a$?',
+        question:
+          'What is the most common mistake in part (e) when using $r_p v_p = r_a v_a$?',
         options: [
-          'Forgetting to square the velocities.',
-          'Plugging in the altitudes above the surface ($3.71\\times 10^5$ and $4.36\\times 10^5\\text{ m}$) instead of adding $R_M = 3.43\\times 10^6\\text{ m}$ to get center-to-center radii!',
-          'Using $G$ instead of $g$.',
+          'Forgetting to add Mars’s radius $R_M$ to the surface altitudes $h_p$ and $h_a$.',
+          'Forgetting to multiply by $G$.',
+          'Using $930\\text{ kg}$ for mass.',
           'Converting minutes to seconds.',
         ],
-        correctIndex: 1,
+        correctIndex: 0,
         explanation:
-          'Angular momentum $\\mathbf{L} = \\mathbf{r} \\times \\mathbf{p}$ is defined about the center of Mars (the force center), so you MUST add Mars’s radius $R_M$ to the surface altitudes!',
+          'Using altitudes alone ($3.71/4.36$) gives a wildly wrong answer; $r_p$ and $r_a$ must be measured from the center of Mars ($R_M + h$).',
         steps: [
           {
-            label: 'Step 1: Identify the origin of $\\mathbf{r}$ in $\\mathbf{L} = \\mathbf{r} \\times \\mathbf{p}$',
-            content:
-              'Gravitational force points toward Mars’s center, so $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}_g = \\mathbf{0}$ holds only when $r$ is measured from the center of Mars—meaning $r = R_M + h$, not surface altitude $h$ alone.',
-            equation: 'r = R_M + h \\implies L_p = L_a \\iff (R_M + h_p)v_p = (R_M + h_a)v_a',
-          },
-          {
-            label: 'Step 2: Compare the true center-to-center result with the altitude-only trap',
-            content:
-              'Adding $R_M = 3.43\\times 10^6\\text{ m}$ gives $r_p = 3.801\\times 10^6\\text{ m}$ and $r_a = 3.866\\times 10^6\\text{ m}$ (a mild $1.7\\%$ speed decrease), whereas using altitudes $h_p/h_a$ produces an unphysical $15\\%$ drop.',
-            equation: 'v_a = v_p\\frac{3.801\\times 10^6}{3.866\\times 10^6} \\approx 3.34\\times 10^3\\text{ m s}^{-1} \\;\\neq\\; v_p\\frac{3.71\\times 10^5}{4.36\\times 10^5} \\approx 2.89\\times 10^3\\text{ m s}^{-1}',
-          },
-          {
-            label: 'Step 3: Conclude and eliminate the other options',
-            content:
-              'Option B is correct: forgetting to add planetary radius $R_M$ to surface altitudes is the primary orbital-mechanics exam trap. Option A is wrong because angular momentum is linear in $v$ (not $v^2$), and Options C–D do not appear in $r_p v_p = r_a v_a$.',
+            label: 'Step 1: Measure Radius From Planet Center',
+            content: 'Always compute $r = R_M + h$ before taking the ratio $r_p / r_a$.',
           },
         ],
       },
       {
         id: 'q10-3',
-        question: 'Why is angular momentum $\\mathbf{L}$ conserved along an elliptical orbit even though orbital speed $v$ changes?',
+        question: 'Why does orbital speed stay lower at apogee than at perigee in an elliptical orbit?',
         options: [
-          'Because gravitational force is zero.',
-          'Because gravity is a central force ($\\mathbf{F}_g \\parallel \\mathbf{r}$), so $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}_g = \\mathbf{0} = \\frac{d\\mathbf{L}}{dt}$.',
-          'Because kinetic energy is constant.',
-          'Because Mars has no atmosphere.',
+          'Gravity disappears at apogee.',
+          'As the spacecraft climbs to larger $r$, gravitational potential energy increases so kinetic energy (and speed) decreases—matching $r_p v_p = r_a v_a$.',
+          'The mass of Mars decreases.',
+          'Air drag slows it down.',
         ],
         correctIndex: 1,
         explanation:
-          'A central force exerts zero torque about the center of attraction, so $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$ and $\\int d\\mathbf{L} = \\mathbf{0}$ everywhere along the orbit.',
+          'Both conservation of energy ($E_k + E_p = \\text{const}$) and angular momentum ($r v = \\text{const}$ at apsides) confirm speed is smaller at larger $r$.',
         steps: [
           {
-            label: 'Step 1: Compute net torque from the central gravitational force',
-            content:
-              'By Newton’s Second Law for rotation, $\\frac{d\\mathbf{L}}{dt} = \\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}_g$. Because gravity points directly along $-\\hat{\\mathbf{r}}$, the angle between $\\mathbf{r}$ and $\\mathbf{F}_g$ is $180^\\circ$ ($\\sin 180^\\circ = 0$).',
-            equation: '\\frac{d\\mathbf{L}}{dt} = \\boldsymbol{\\tau} = \\mathbf{r} \\times \\left(-\\frac{GM_M m}{r^2}\\hat{\\mathbf{r}}\\right) = \\mathbf{0}',
-          },
-          {
-            label: 'Step 2: Integrate $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$ between any two orbital points',
-            content:
-              'Integrating the zero time derivative from periapsis to apoapsis proves that $\\mathbf{L}$ remains constant even as $r$ increases and $v$ decreases inversely.',
-            equation: '\\int_{t_p}^{t_a} \\frac{d\\mathbf{L}}{dt}\\,dt = \\mathbf{L}_a - \\mathbf{L}_p = \\mathbf{0} \\implies m r_p v_p = m r_a v_a',
-          },
-          {
-            label: 'Step 3: Conclude and eliminate the misconceptions',
-            content:
-              'Option B is correct: zero torque from a central force guarantees $\\frac{d\\mathbf{L}}{dt} = \\mathbf{0}$. Option A is false because $\\mathbf{F}_g \\neq \\mathbf{0}$ is what bends the trajectory and changes speed, and Option C is false because $K = \\frac{1}{2}mv^2$ varies continuously along an elliptical orbit.',
+            label: 'Step 1: Link Larger $r$ to Lower Speed',
+            content: 'From $r_p v_p = r_a v_a$ with $r_a > r_p$, we immediately get $v_a < v_p$.',
           },
         ],
       },
@@ -1385,15 +1058,15 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc10-1',
-        front: 'Gravitational potential energy integral from $\\infty$ to $r$',
-        back: 'Integrate $-\\mathbf{F}_g\\cdot d\\mathbf{r}$ from $\\infty$ to $r$.',
-        equation: 'U(r) = -\\int_\\infty^r \\left(-\\frac{GMm}{r\'^2}\\right)dr\' = -\\frac{GMm}{r}',
+        front: 'Three core IB SL circular orbit relations',
+        back: 'Circumference speed $v = 2\\pi r/T$, gravity = centripetal force $GMm/r^2 = mv^2/r$, and total energy $E = -E_k = -\\frac{GMm}{2r}$.',
+        equation: 'v = \\sqrt{\\frac{GM}{r}}, \\qquad T = 2\\pi\\sqrt{\\frac{r^3}{GM}}, \\qquad E = -\\frac{1}{2}mv^2',
       },
       {
         id: 'fc10-2',
-        front: 'Circular orbit energy relations & elliptical apsides conservation',
-        back: 'Circular: $U = -2K$, $E = -K = -\\frac{1}{2}mv^2$. Elliptical: $\\boldsymbol{\\tau} = \\mathbf{0} \\implies r_p v_p = r_a v_a$ (using center-to-center radii $R_M + h$).',
-        equation: 'v_a = v_p\\frac{R_M + h_p}{R_M + h_a}',
+        front: 'Elliptical orbit speed ratio between closest and furthest points',
+        back: 'Always add the planet’s radius $R$ to surface altitudes first ($r = R + h$), then apply $r_p v_p = r_a v_a$.',
+        equation: 'v_a = v_p\\left(\\frac{R + h_p}{R + h_a}\\right)',
       },
     ],
   },

@@ -47,14 +47,14 @@ export const HubView: React.FC<Props> = ({
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-5 dark:border-white/[0.08]">
         <div className="space-y-1.5">
           <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-            IB Physics SL • First-Principles Mechanics (Zero SUVAT)
+            IB Physics SL • Mechanics &amp; Gravitation
           </div>
           <h1 className="text-2xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-3xl dark:text-white">
             Mechanics Study Guide &amp; Lab
           </h1>
           <p className="max-w-xl text-sm text-slate-500 dark:text-slate-400">
-            All 10 problems typeset in LaTeX with workable interactive diagrams, step-by-step
-            calculus derivations, and RK4 simulations.
+            All 10 problems solved the IB Physics SL way—with gentle calculus only where it helps—plus
+            workable diagrams, full LaTeX steps, and interactive simulations.
           </p>
         </div>
 

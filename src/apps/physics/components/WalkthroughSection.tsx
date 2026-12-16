@@ -196,7 +196,7 @@ export const WalkthroughSection: React.FC<Props> = ({
                 {count === 0 ? (
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 px-4 py-4 dark:border-white/[0.1] dark:bg-white/[0.02]">
                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Attempt the calculus setup first, then reveal step-by-step LaTeX work.
+                      Try setting up the IB Physics SL equation first, then reveal the LaTeX steps.
                     </span>
                     <button
                       type="button"

@@ -151,9 +151,9 @@ const ITEMS: PaletteItem[] = [
   {
     id: 'final-phys',
     group: 'Final — IB Physics SL',
-    title: 'IB Physics SL — Calculus Mechanics Lab Hub',
-    subtitle: 'All 10 calculus-based mechanics problems & 60fps simulations',
-    keywords: 'physics ib sl hub mechanics zero suvat labs',
+    title: 'IB Physics SL — Mechanics Study Guide & Lab',
+    subtitle: 'All 10 IB SL mechanics problems, workable diagrams & simulations',
+    keywords: 'physics ib sl hub mechanics suvat labs diagrams',
     icon: 'phys',
     route: { section: 'final', course: 'physics', subRoute: '' },
   },
