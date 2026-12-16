@@ -1,9 +1,13 @@
 import { IBTopicId } from '../types';
+import type { StepVisualKind } from '../components/StepVisuals';
 
 export interface ReinforcementStep {
   title: string;
   explanation: string;
+  formula?: string;
   equation?: string;
+  equations?: string[];
+  visual?: StepVisualKind;
 }
 
 export interface ReinforcementProblem {
@@ -50,30 +54,51 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Work backward from the horizontal position ($h = \\ell$): use energy conservation to get post-impact speed $v_f$, then use momentum conservation to recover $v_0$.',
     steps: [
       {
-        title: '(a) Find post-impact speed $v_f$ via energy conservation',
+        title: '(a) Stage 2 First (Working Backward): Find Required Post-Impact Speed $v_f$',
         explanation:
-          'To reach $\\theta_{\\max} = 90^\\circ$, the combined mass must rise by $h = \\ell(1 - \\cos 90^\\circ) = \\ell = 1.20\\text{ m}$:',
-        equation:
-          '\\frac{1}{2}(m+M)v_f^2 = (m+M)g\\ell \\implies v_f = \\sqrt{2(9.8)(1.20)} = \\sqrt{23.52} \\approx 4.85\\text{ m s}^{-1}',
+          'To swing up to horizontal ($\\theta_{\\max} = 90^\\circ$), first find the vertical height gain $h = \\ell(1 - \\cos\\theta_{\\max}) = 1.20(1 - 0) = 1.20\\text{ m}$. During the smooth swing, mechanical energy is conserved ($E_{k,\\text{bottom}} = \\Delta E_{p,\\text{top}}$). Notice the combined mass $(m+M)$ cancels out before substituting:',
+        formula:
+          'h = \\ell(1 - \\cos\\theta_{\\max}), \\qquad \\frac{1}{2}(m+M)v_f^2 = (m+M)gh \\implies v_f = \\sqrt{2gh}',
+        visual: 'p1-swing-geometry',
+        equations: [
+          'h = 1.20(1 - \\cos 90^\\circ) = 1.20\\text{ m}',
+          'v_f = \\sqrt{2(9.8)(1.20)} = \\sqrt{23.52} = 4.850\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(a) Recover $v_0$ via conservation of horizontal momentum',
-        explanation: 'Across the inelastic impact, $m v_0 = (m+M)v_f$:',
-        equation:
-          'v_0 = \\frac{m+M}{m}\\,v_f = \\frac{0.40}{0.040}(4.850) = 48.5\\text{ m s}^{-1}',
-      },
-      {
-        title: '(b) Calculate fraction of kinetic energy lost during impact',
+        title: '(a) Stage 1: Recover Launch Speed $v_0$ via Conservation of Momentum',
         explanation:
-          'Compare kinetic energy just before ($\\frac{1}{2}mv_0^2 = 47.0\\text{ J}$) and just after ($\\frac{1}{2}(m+M)v_f^2 = 4.70\\text{ J}$):',
-        equation:
-          '\\text{Fraction lost} = 1 - \\frac{m}{m+M} = 1 - \\frac{0.040}{0.40} = 0.90 = 90\\%',
+          'Across the sticky (completely inelastic) impact, horizontal momentum is conserved while mechanical energy is NOT. Identify $m = 0.040\\text{ kg}$, $M = 0.36\\text{ kg}$ ($m+M = 0.40\\text{ kg}$), $u_2 = 0$, and $v_f = 4.850\\text{ m s}^{-1}$, then solve for $v_0$:',
+        formula: 'm u_1 + M u_2 = (m + M) v_f \\implies v_0 = \\frac{m + M}{m}\\,v_f',
+        visual: 'p1-collision',
+        equations: [
+          'v_0 = \\frac{0.040 + 0.36}{0.040}\\,(4.850) = \\frac{0.40}{0.040}\\,(4.850)',
+          'v_0 = (10)(4.850) = 48.5\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(c) Bottom-of-swing tension via circular motion',
-        explanation: 'At the lowest point, $T - (m+M)g = \\frac{(m+M)v_f^2}{\\ell}$:',
-        equation:
-          'T = (0.40)(9.8) + \\frac{(0.40)(23.52)}{1.20} = 3.92 + 7.84 = 11.8\\text{ N}',
+        title: '(b) Calculate Initial vs. Post-Impact Kinetic Energy & Percentage Lost',
+        explanation:
+          'Compute kinetic energy just before impact ($E_{k,i}$) and immediately after sticking ($E_{k,f}$), then express the energy drop as a percentage of $E_{k,i}$:',
+        formula:
+          'E_k = \\frac{1}{2} m v^2, \\qquad \\%\\text{ lost} = \\frac{E_{k,i} - E_{k,f}}{E_{k,i}} \\times 100\\%',
+        equations: [
+          'E_{k,i} = \\frac{1}{2}(0.040)(48.50)^2 = (0.020)(2352) = 47.04\\text{ J}',
+          'E_{k,f} = \\frac{1}{2}(0.40)(4.850)^2 = (0.20)(23.52) = 4.704\\text{ J}',
+          '\\%\\text{ lost} = \\frac{47.04 - 4.704}{47.04} \\times 100\\% = \\frac{42.34}{47.04} \\times 100\\% = 90\\%',
+        ],
+      },
+      {
+        title: '(c) Bottom-of-Swing Tension via Circular Motion',
+        explanation:
+          'At the lowest point, upward tension $T$ must both support the combined weight $(m+M)g$ AND supply the upward centripetal force $\\frac{(m+M)v_f^2}{\\ell}$:',
+        formula:
+          'T - (m + M)g = \\frac{(m + M)v_f^2}{\\ell} \\implies T = (m + M)g + \\frac{(m + M)v_f^2}{\\ell}',
+        visual: 'p1-bottom-fbd',
+        equations: [
+          'T = (0.40)(9.8) + \\frac{(0.40)(23.52)}{1.20}',
+          'T = 3.92\\text{ N} + 7.84\\text{ N} = 11.76\\text{ N} \\approx 11.8\\text{ N}',
+        ],
       },
     ],
     finalAnswers: [
@@ -105,28 +130,47 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Write full two-body momentum conservation: $m u_b = m v_b + M v_{\\text{block}}$. Only the block of mass $M$ swings!',
     steps: [
       {
-        title: '(a) Conservation of horizontal momentum with pass-through',
-        explanation: 'Both the exiting projectile and the block carry rightward momentum after impact:',
-        equation:
-          'm u_b = m v_b + M v_{\\text{block}} \\implies (0.015)(420 - 120) = 1.50\\,v_{\\text{block}} \\implies v_{\\text{block}} = \\frac{4.50}{1.50} = 3.00\\text{ m s}^{-1}',
+        title: '(a) Two-Body Conservation of Horizontal Momentum (Pass-Through)',
+        explanation:
+          'Because the projectile exits instead of sticking, BOTH bodies keep separate velocities after impact! Keep the exiting projectile term $m v_b$ on the right-hand side, rearrange for $v_{\\text{block}}$, and substitute $m = 0.015\\text{ kg}$, $u_b = 420\\text{ m s}^{-1}$, $v_b = 120\\text{ m s}^{-1}$, $M = 1.50\\text{ kg}$:',
+        formula:
+          'm u_b + M(0) = m v_b + M v_{\\text{block}} \\implies v_{\\text{block}} = \\frac{m(u_b - v_b)}{M}',
+        visual: 'p1-passthrough',
+        equations: [
+          'v_{\\text{block}} = \\frac{(0.015)(420 - 120)}{1.50} = \\frac{(0.015)(300)}{1.50}',
+          'v_{\\text{block}} = \\frac{4.50}{1.50} = 3.00\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(b) Use energy conservation on the swinging block to find $h$ and $\\theta_{\\max}$',
-        explanation: 'All of the block’s kinetic energy converts into gravitational potential energy $Mgh$:',
-        equation:
-          'h = \\frac{v_{\\text{block}}^2}{2g} = \\frac{3.00^2}{2(9.8)} = 0.459\\text{ m}',
+        title: '(b) Find Maximum Vertical Rise $h$ Using Energy Conservation on the Block',
+        explanation:
+          'After the projectile exits, ONLY the block of mass $M$ swings upward. Set its kinetic energy equal to its gravitational potential energy gain, cancel $M$, and solve for $h$:',
+        formula: '\\frac{1}{2} M v_{\\text{block}}^2 = M g h \\implies h = \\frac{v_{\\text{block}}^2}{2g}',
+        equations: [
+          'h = \\frac{(3.00)^2}{2(9.8)} = \\frac{9.00}{19.6} = 0.4592\\text{ m}',
+        ],
       },
       {
-        title: '(b) Convert vertical rise $h$ into angle $\\theta_{\\max}$',
-        explanation: 'Use $h = \\ell(1 - \\cos\\theta_{\\max})$:',
-        equation:
-          '\\cos\\theta_{\\max} = 1 - \\frac{h}{\\ell} = 1 - \\frac{0.459}{1.60} = 0.713 \\implies \\theta_{\\max} = 44.5^\\circ',
+        title: '(b) Convert Vertical Rise $h$ into Swing Angle $\\theta_{\\max}$',
+        explanation:
+          'Use the pendulum triangle relation $h = \\ell(1 - \\cos\\theta_{\\max})$, isolate $\\cos\\theta_{\\max}$, and take $\\arccos$:',
+        formula: 'h = \\ell(1 - \\cos\\theta_{\\max}) \\implies \\cos\\theta_{\\max} = 1 - \\frac{h}{\\ell}',
+        visual: 'p1-swing-geometry',
+        equations: [
+          '\\cos\\theta_{\\max} = 1 - \\frac{0.4592}{1.60} = 1 - 0.2870 = 0.7130',
+          '\\theta_{\\max} = \\arccos(0.7130) = 44.5^\\circ',
+        ],
       },
       {
-        title: '(c) Cord tension at the bottom right after exit',
-        explanation: 'Apply $T - Mg = M v_{\\text{block}}^2 / \\ell$ using only the block mass $M = 1.50\\text{ kg}$:',
-        equation:
-          'T = 1.50\\left(9.8 + \\frac{3.00^2}{1.60}\\right) = 1.50(15.425) = 23.1\\text{ N}',
+        title: '(c) Cord Tension at the Bottom Immediately After Exit',
+        explanation:
+          'Apply circular motion at the lowest point using ONLY the swinging block’s mass $M = 1.50\\text{ kg}$ (do not add $m$!):',
+        formula: 'T - M g = \\frac{M v_{\\text{block}}^2}{\\ell} \\implies T = M\\left(g + \\frac{v_{\\text{block}}^2}{\\ell}\\right)',
+        visual: 'p1-bottom-fbd',
+        equations: [
+          'T = 1.50\\left(9.8 + \\frac{3.00^2}{1.60}\\right) = 1.50(9.8 + 5.625)',
+          'T = 1.50(15.425) = 23.14\\text{ N} \\approx 23.1\\text{ N}',
+        ],
       },
     ],
     finalAnswers: [
@@ -162,21 +206,33 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Start from $m\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx$, then integrate between any two speeds $v_1$ and $v_2$.',
     steps: [
       {
-        title: '(a) Initial deceleration from Newton’s 2nd Law',
-        explanation: 'At $t = 0$, $v = 4.5\\text{ m s}^{-1}$ so $F_0 = -bu$:',
-        equation: '|a_0| = \\frac{b u}{m} = \\frac{(60)(4.5)}{240} = 1.13\\text{ m s}^{-2}',
-      },
-      {
-        title: '(b) Partial coasting distance from $4.5\\text{ m s}^{-1}$ to $1.5\\text{ m s}^{-1}$',
+        title: '(a) Initial Deceleration Magnitude via Newton’s Second Law',
         explanation:
-          'Canceling $dt$ in $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$ gives $m\\,dv = -b\\,dx$, so $\\Delta x = \\frac{m(v_1 - v_2)}{b}$:',
-        equation:
-          '\\Delta x = \\frac{240(4.5 - 1.5)}{60} = 4(3.0) = 12.0\\text{ m}',
+          'At the instant paddling stops, the kayak moves at $v = u = 4.5\\text{ m s}^{-1}$, so the drag force has magnitude $F_0 = b u$. Divide by mass $m = 240\\text{ kg}$:',
+        formula: 'F_{\\text{net}} = m a \\implies |a_0| = \\frac{b u}{m}',
+        equations: [
+          'F_0 = (60\\text{ kg s}^{-1})(4.5\\text{ m s}^{-1}) = 270\\text{ N}',
+          '|a_0| = \\frac{270\\text{ N}}{240\\text{ kg}} = 1.125\\text{ m s}^{-2} \\approx 1.13\\text{ m s}^{-2}',
+        ],
       },
       {
-        title: '(c) Total stopping distance ($v_2 = 0$)',
-        explanation: 'Set final speed to zero:',
-        equation: 'x_{\\max} = \\frac{m u}{b} = \\frac{240(4.5)}{60} = 18.0\\text{ m}',
+        title: '(b) Partial Coasting Distance Using Gentle Linear-Drag Calculus ($m\\,dv = -b\\,dx$)',
+        explanation:
+          'Acceleration is NOT constant (drag weakens as $v$ drops), so SUVAT fails. Write $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$, cancel $dt$, and integrate from $v_1 = 4.5\\text{ m s}^{-1}$ to $v_2 = 1.5\\text{ m s}^{-1}$:',
+        formula: 'm\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\int_{v_1}^{v_2} dv = -b\\int_{0}^{\\Delta x} dx \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
+        visual: 'p2-linear-drag',
+        equations: [
+          '\\Delta x = \\frac{240(4.5 - 1.5)}{60} = \\frac{240(3.0)}{60}',
+          '\\Delta x = (4.0)(3.0) = 12.0\\text{ m}',
+        ],
+      },
+      {
+        title: '(c) Total Stopping Distance ($v_2 = 0$)',
+        explanation: 'Apply the exact same formula from $v_1 = 4.5\\text{ m s}^{-1}$ down to rest $v_2 = 0$:',
+        formula: 'x_{\\max} = \\frac{m(u - 0)}{b} = \\frac{m u}{b}',
+        equations: [
+          'x_{\\max} = \\frac{(240)(4.5)}{60} = (4.0)(4.5) = 18.0\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [
@@ -208,23 +264,36 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Depth $0.25R$ below the surface is $r = 0.75R$ from the center; altitude $R$ above the surface is $r = 2R$ from the center!',
     steps: [
       {
-        title: '(a) Gravity at depth $0.25R$ below the surface ($r = 0.75R$)',
+        title: '(a) Convert Depth Below Surface to Center Radius $r$, Then Apply Linear Interior Law',
         explanation:
-          'Because $r$ is measured from the center, depth $d = 0.25R$ means $r = R - 0.25R = 0.75R$. Inside a uniform sphere, $g(r) \\propto r$:',
-        equation: 'g(0.75R) = 0.75\\,g_0 = 0.75(2.4) = 1.8\\text{ m s}^{-2}',
+          'Watch the depth trap! Radius $r$ is always measured from the **center** of the asteroid. A depth $d = 0.25R$ below the surface sits at $r = R - 0.25R = 0.75R$. Inside a uniform sphere, only the enclosed inner sphere pulls on you, so $g(r)$ scales linearly with $r$:',
+        formula: 'r = R - d \\qquad \\text{and} \\qquad g_{\\text{inside}}(r) = g_0\\left(\\frac{r}{R}\\right)',
+        visual: 'p2-shell-sphere',
+        equations: [
+          'r = R - 0.25R = 0.75R',
+          'g(0.75R) = (2.4\\text{ m s}^{-2})\\left(\\frac{0.75R}{R}\\right) = (2.4)(0.75) = 1.8\\text{ m s}^{-2}',
+        ],
       },
       {
-        title: '(b) Gravity at altitude $R$ above the surface ($r = 2R$)',
+        title: '(b) Convert Altitude Above Surface to Center Radius $r$, Then Apply Inverse-Square Law',
         explanation:
-          'Distance from center is $r = R + R = 2R$. Outside the asteroid, apply the inverse-square law:',
-        equation: 'g(2R) = g_0\\left(\\frac{R}{2R}\\right)^2 = \\frac{1}{4}(2.4) = 0.60\\text{ m s}^{-2}',
+          'An altitude $h = R$ above the surface puts you at $r = R + R = 2R$ from the center. Outside the asteroid, apply IB SL inverse-square gravitation:',
+        formula: 'r = R + h \\qquad \\text{and} \\qquad g_{\\text{outside}}(r) = g_0\\left(\\frac{R}{r}\\right)^2',
+        equations: [
+          'r = R + R = 2R',
+          'g(2R) = (2.4\\text{ m s}^{-2})\\left(\\frac{R}{2R}\\right)^2 = (2.4)\\left(\\frac{1}{4}\\right) = 0.60\\text{ m s}^{-2}',
+        ],
       },
       {
-        title: '(c) Find BOTH radii where $g = 0.60\\text{ m s}^{-2} = \\frac{1}{4}g_0$',
+        title: '(c) Solve Both Branches of $g(r)$ to Find the Twin Locations Where $g = 0.60\\text{ m s}^{-2}$',
         explanation:
-          'The $g(r)$ curve rises linearly inside and falls as $1/r^2$ outside, so any value below $g_0$ occurs twice:',
-        equation:
-          '\\text{Inside: } \\frac{r_1}{R} = \\frac{1}{4} \\implies r_1 = 0.25R; \\qquad \\text{Outside: } \\left(\\frac{R}{r_2}\\right)^2 = \\frac{1}{4} \\implies r_2 = 2.0R',
+          'Notice $0.60\\text{ m s}^{-2} = \\frac{0.60}{2.4}g_0 = \\frac{1}{4}g_0$. Draw a horizontal line at $\\frac{1}{4}g_0$ across the $g(r)$ curve: it hits once on the rising straight line inside ($r_1 < R$) and once on the falling $1/r^2$ curve outside ($r_2 > R$):',
+        formula: '\\frac{r_1}{R} = \\frac{g}{g_0} \\quad (r_1 < R) \\qquad \\text{and} \\qquad \\left(\\frac{R}{r_2}\\right)^2 = \\frac{g}{g_0} \\quad (r_2 > R)',
+        visual: 'p2-twin-gravity',
+        equations: [
+          '\\text{Inside: } \\frac{r_1}{R} = \\frac{0.60}{2.4} = \\frac{1}{4} \\implies r_1 = 0.25R',
+          '\\text{Outside: } \\left(\\frac{R}{r_2}\\right)^2 = \\frac{1}{4} \\implies \\frac{R}{r_2} = \\frac{1}{2} \\implies r_2 = 2.0R',
+        ],
       },
     ],
     finalAnswers: [
@@ -259,17 +328,26 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Use $b_1 v_{t1}^2 = mg$. The instant $b$ jumps to $9 b_1$, drag jumps to $9 mg$ upward while weight is still $mg$ downward!',
     steps: [
       {
-        title: '(a) Find new terminal speed using $v_t = \\sqrt{mg/b}$',
-        explanation: 'Since $v_t \\propto 1/\\sqrt{b}$, multiplying $b$ by $9$ divides terminal speed by $\\sqrt{9} = 3$:',
-        equation:
-          'v_{t2} = \\sqrt{\\frac{mg}{9 b_1}} = \\frac{1}{3}\\sqrt{\\frac{mg}{b_1}} = \\frac{45}{3} = 15\\text{ m s}^{-1}',
+        title: '(a) Compare Old and New Terminal Speeds Using $v_t = \\sqrt{mg/b}$',
+        explanation:
+          'At terminal speed, quadratic drag balances weight ($bv_t^2 = mg$). Write the ratio of new terminal speed $v_{t2}$ to old terminal speed $v_{t1}$ and substitute $b_2 = 9 b_1$:',
+        formula: 'b v_t^2 = m g \\implies v_t = \\sqrt{\\frac{mg}{b}} \\implies \\frac{v_{t2}}{v_{t1}} = \\sqrt{\\frac{b_1}{b_2}}',
+        equations: [
+          '\\frac{v_{t2}}{v_{t1}} = \\sqrt{\\frac{b_1}{9 b_1}} = \\sqrt{\\frac{1}{9}} = \\frac{1}{3}',
+          'v_{t2} = \\frac{1}{3}(45\\text{ m s}^{-1}) = 15\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(b) Apply Newton’s 2nd Law the instant the chute opens',
+        title: '(b) Find Instantaneous Upward Drag Force and Acceleration at Chute Opening',
         explanation:
-          'At $v = 45\\text{ m s}^{-1}$, initial drag equaled $b_1 v_{t1}^2 = mg$. Increasing $b$ by $9\\times$ immediately makes upward drag $F_d = 9mg$:',
-        equation:
-          'F_{\\text{net, up}} = F_d - mg = 9mg - mg = 8mg \\implies a = 8g = 8(9.8) = 78.4\\text{ m s}^{-2}\\text{ upward}',
+          'Just before opening, she was at terminal speed $v_{t1}$, so $b_1 v_{t1}^2 = mg$. The instant the chute opens, her speed is still $v_{t1} = 45\\text{ m s}^{-1}$ while $b$ jumps to $9b_1$—making upward drag $F_d = 9(b_1 v_{t1}^2) = 9mg$! Take **upward as positive** and apply Newton’s Second Law:',
+        formula: 'F_{\\text{net, up}} = F_d - m g = m a \\qquad \\text{with } F_d = b_2 v_{t1}^2',
+        visual: 'p3-parachute-shock',
+        equations: [
+          'F_d = (9 b_1) v_{t1}^2 = 9(b_1 v_{t1}^2) = 9mg',
+          'm a = 9mg - mg = 8mg \\implies a = 8g',
+          'a = 8(9.8\\text{ m s}^{-2}) = 78.4\\text{ m s}^{-2}\\text{ upward}',
+        ],
       },
     ],
     finalAnswers: [
@@ -300,21 +378,37 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'At terminal speed $bv_t^2 = mg$. For part (c), compare initial potential energy $mgh$ with final kinetic energy $\\frac{1}{2}mv_t^2$.',
     steps: [
       {
-        title: '(a) Solve for $b$ from $mg = bv_t^2$',
-        explanation: 'At terminal speed, upward drag balances weight:',
-        equation:
-          'b = \\frac{mg}{v_t^2} = \\frac{(0.025)(9.8)}{22^2} = \\frac{0.245}{484} = 5.06 \\times 10^{-4}\\text{ kg m}^{-1}',
+        title: '(a) Solve for Drag Coefficient $b$ (and Deduce SI Units) at Terminal Speed',
+        explanation:
+          'At terminal speed $v_t = 22\\text{ m s}^{-1}$, net force is zero, so upward quadratic drag equals downward weight. Rearrange for $b$ before substituting $m = 0.025\\text{ kg}$ and $g = 9.8\\text{ m s}^{-2}$:',
+        formula: 'F_{\\text{net}} = 0 \\implies b v_t^2 = m g \\implies b = \\frac{m g}{v_t^2}',
+        visual: 'p3-fbd-falling',
+        equations: [
+          'b = \\frac{(0.025\\text{ kg})(9.8\\text{ m s}^{-2})}{(22\\text{ m s}^{-1})^2} = \\frac{0.245\\text{ N}}{484\\text{ m}^2\\text{ s}^{-2}}',
+          'b = 5.06 \\times 10^{-4}\\text{ kg m}^{-1} \\quad \\left(\\text{since } \\frac{\\text{kg m s}^{-2}}{\\text{m}^2\\text{ s}^{-2}} = \\text{kg m}^{-1}\\right)',
+        ],
       },
       {
-        title: '(b) Acceleration at $v = 11\\text{ m s}^{-1} = \\frac{1}{2}v_t$',
-        explanation: 'Use $a = g\\bigl(1 - (v/v_t)^2\\bigr)$:',
-        equation: 'a = 9.8\\left(1 - \\left(\\frac{11}{22}\\right)^2\\right) = 9.8(0.75) = 7.35\\text{ m s}^{-2}',
+        title: '(b) Downward Acceleration at $v = 11\\text{ m s}^{-1} = \\frac{1}{2}v_t$',
+        explanation:
+          'Apply Newton’s Second Law downward ($ma = mg - bv^2$), divide by $m$, and substitute $b/m = g/v_t^2$ to see how cleanly the speed ratio works:',
+        formula: 'm a = m g - b v^2 \\implies a = g\\left(1 - \\frac{v^2}{v_t^2}\\right)',
+        equations: [
+          'a = 9.8\\left(1 - \\left(\\frac{11}{22}\\right)^2\\right) = 9.8\\left(1 - \\frac{1}{4}\\right)',
+          'a = 9.8(0.75) = 7.35\\text{ m s}^{-2}\\text{ downward}',
+        ],
       },
       {
-        title: '(c) Energy dissipated by air drag via energy conservation',
-        explanation: 'Subtract final kinetic energy from initial gravitational potential energy:',
-        equation:
-          'E_{\\text{diss}} = mgh - \\frac{1}{2}mv_t^2 = (0.025)(9.8)(400) - \\frac{1}{2}(0.025)(22^2) = 98.0 - 6.05 = 92.0\\text{ J}',
+        title: '(c) Total Thermal Energy Dissipated via Conservation of Energy',
+        explanation:
+          'Compare initial gravitational potential energy at $h = 400\\text{ m}$ with final kinetic energy at $v_t = 22\\text{ m s}^{-1}$—the difference went into heating the air:',
+        formula: 'E_{p,\\text{top}} = E_{k,\\text{bottom}} + E_{\\text{diss}} \\implies E_{\\text{diss}} = mgh - \\frac{1}{2}m v_t^2',
+        visual: 'p3-energy-bar',
+        equations: [
+          'E_{p,\\text{top}} = (0.025)(9.8)(400) = 98.0\\text{ J}',
+          'E_{k,\\text{bottom}} = \\frac{1}{2}(0.025)(22)^2 = (0.0125)(484) = 6.05\\text{ J}',
+          'E_{\\text{diss}} = 98.0 - 6.05 = 91.95\\text{ J} \\approx 92.0\\text{ J}',
+        ],
       },
     ],
     finalAnswers: [
@@ -350,22 +444,36 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Compute trapezoid area $J = \\frac{1}{2}(b_1 + b_2)h$, assign a NEGATIVE sign because the bumper pushes opposite to $+u$, then use $J = m(v - u)$.',
     steps: [
       {
-        title: '(a) Impulse equals area of the trapezoid under $F(t)$',
-        explanation: 'Add the two side triangles and middle rectangle (or use $\\frac{1}{2}(b_1 + b_2)h$):',
-        equation:
-          '|J| = \\frac{1}{2}(0.08 + 0.04)(30) = (0.06)(30) = 1.80\\text{ N s}',
+        title: '(a) Compute Impulse Magnitude as the Trapezoid Area Under $F(t)$',
+        explanation:
+          'Impulse equals the area under the force–time graph ($J = \\int F\\,dt$). Here the pulse is a trapezoid with bottom base $b_1 = 0.02 + 0.04 + 0.02 = 0.08\\text{ s}$, flat top $b_2 = 0.04\\text{ s}$, and height $F_{\\max} = 30\\text{ N}$:',
+        formula: '|J| = \\text{Area}_{\\text{trapezoid}} = \\frac{1}{2}(b_1 + b_2)\\,F_{\\max}',
+        visual: 'p4-trapezoid-impulse',
+        equations: [
+          '|J| = \\frac{1}{2}(0.08\\text{ s} + 0.04\\text{ s})(30\\text{ N})',
+          '|J| = \\frac{1}{2}(0.12)(30) = (0.06)(30) = 1.80\\text{ N s}',
+        ],
       },
       {
-        title: '(b) Find signed rebound velocity via $J = m(v - u)$',
-        explanation: 'Since the bumper pushes in the negative direction, $J = -1.80\\text{ N s}$:',
-        equation:
-          '-1.80 = 1.5(v - 0.80) \\implies v - 0.80 = -1.20 \\implies v = -0.40\\text{ m s}^{-1}',
+        title: '(b) Predict Signed Rebound Velocity Using the Impulse–Momentum Theorem',
+        explanation:
+          'Because the bumper pushes **opposite** to the cart’s positive incoming velocity $u = +0.80\\text{ m s}^{-1}$, the signed impulse is **negative**: $J = -1.80\\text{ N s}$. Substitute into $J = m(v - u)$ and solve for $v$:',
+        formula: 'J = \\Delta p = m(v - u) \\implies v = u + \\frac{J}{m}',
+        visual: 'p4-rebound-vectors',
+        equations: [
+          '-1.80 = 1.5(v - 0.80) \\implies v - 0.80 = \\frac{-1.80}{1.5} = -1.20',
+          'v = +0.80 - 1.20 = -0.40\\text{ m s}^{-1}\\text{ (rebounds backward)}',
+        ],
       },
       {
-        title: '(c) Kinetic energy lost in the collision',
-        explanation: 'Compare initial and final kinetic energy:',
-        equation:
-          'E_{\\text{lost}} = \\frac{1}{2}(1.5)(0.80)^2 - \\frac{1}{2}(1.5)(-0.40)^2 = 0.48 - 0.12 = 0.36\\text{ J}',
+        title: '(c) Calculate Kinetic Energy Lost in the Impact',
+        explanation: 'Compute $E_{k,i}$ and $E_{k,f}$ separately using $m = 1.5\\text{ kg}$, then subtract:',
+        formula: 'E_k = \\frac{1}{2}m v^2, \\qquad E_{\\text{lost}} = E_{k,i} - E_{k,f}',
+        equations: [
+          'E_{k,i} = \\frac{1}{2}(1.5)(0.80)^2 = (0.75)(0.64) = 0.48\\text{ J}',
+          'E_{k,f} = \\frac{1}{2}(1.5)(-0.40)^2 = (0.75)(0.16) = 0.12\\text{ J}',
+          'E_{\\text{lost}} = 0.48 - 0.12 = 0.36\\text{ J}',
+        ],
       },
     ],
     finalAnswers: [
@@ -397,19 +505,32 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Watch the millisecond conversion! Remember that a triangle of area $J = \\frac{1}{2}F_{\\max}\\Delta t$ has peak height equal to TWICE its average height.',
     steps: [
       {
-        title: '(a) Impulse equals change in momentum',
-        explanation: 'Start from $J = \\Delta p = m(v - u)$:',
-        equation: 'J = (0.046)(65 - 0) = 2.99\\text{ N s}',
+        title: '(a) Impulse Equals Change in Momentum ($J = \\Delta p$)',
+        explanation:
+          'Substitute $m = 0.046\\text{ kg}$, initial speed $u = 0$, and launch speed $v = 65\\text{ m s}^{-1}$ into the impulse–momentum theorem:',
+        formula: 'J = \\Delta p = m(v - u)',
+        equations: [
+          'J = (0.046\\text{ kg})(65\\text{ m s}^{-1} - 0) = 2.99\\text{ N s}',
+        ],
       },
       {
-        title: '(b) Average force from $F_{\\text{avg}} = J / \\Delta t$',
-        explanation: 'Convert $0.50\\text{ ms} = 5.0 \\times 10^{-4}\\text{ s}$:',
-        equation: 'F_{\\text{avg}} = \\frac{2.99}{5.0 \\times 10^{-4}} = 5.98 \\times 10^3\\text{ N} \\approx 6.0\\text{ kN}',
+        title: '(b) Average Force $F_{\\text{avg}}$ (Convert Milliseconds to Seconds First!)',
+        explanation:
+          'First convert $\\Delta t = 0.50\\text{ ms} = 0.50 \\times 10^{-3}\\text{ s} = 5.0 \\times 10^{-4}\\text{ s}$, then divide impulse by contact time:',
+        formula: 'J = F_{\\text{avg}}\\,\\Delta t \\implies F_{\\text{avg}} = \\frac{J}{\\Delta t}',
+        equations: [
+          'F_{\\text{avg}} = \\frac{2.99\\text{ N s}}{5.0 \\times 10^{-4}\\text{ s}} = 5.98 \\times 10^3\\text{ N} \\approx 6.0 \\times 10^3\\text{ N}',
+        ],
       },
       {
-        title: '(c) Peak force from triangular area $J = \\frac{1}{2}F_{\\max}\\Delta t$',
-        explanation: 'Solve for $F_{\\max}$:',
-        equation: 'F_{\\max} = \\frac{2J}{\\Delta t} = 2 F_{\\text{avg}} = 1.20 \\times 10^4\\text{ N} \\approx 12\\text{ kN}',
+        title: '(c) Peak Force $F_{\\max}$ of the Triangular Pulse',
+        explanation:
+          'A triangle of base $\\Delta t$ and height $F_{\\max}$ has area $\\frac{1}{2}F_{\\max}\\Delta t$. Setting this equal to $J = F_{\\text{avg}}\\Delta t$ shows that peak force is exactly **twice** the average force:',
+        formula: 'J = \\frac{1}{2} F_{\\max}\\,\\Delta t \\implies F_{\\max} = \\frac{2J}{\\Delta t} = 2 F_{\\text{avg}}',
+        visual: 'p4-triangle-impulse',
+        equations: [
+          'F_{\\max} = 2(5.98 \\times 10^3\\text{ N}) = 1.196 \\times 10^4\\text{ N} \\approx 1.2 \\times 10^4\\text{ N}',
+        ],
       },
     ],
     finalAnswers: [
@@ -444,23 +565,34 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Write $Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}I(v/R)^2$ for part (a), then compare total energy at the top with $\\frac{1}{2}kx_{\\max}^2$ at full stop for part (b).',
     steps: [
       {
-        title: '(a) Solid cylinder speed at bottom ($I = \\frac{1}{2}MR^2$)',
-        explanation: 'Substitute $I = \\frac{1}{2}MR^2$ and $\\omega = v/R$ into conservation of energy:',
-        equation:
-          'Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{4}Mv^2 = \\frac{3}{4}Mv^2 \\implies v_{\\text{cyl}} = \\sqrt{\\frac{4}{3}(9.8)(1.50)} = 4.43\\text{ m s}^{-1}',
-      },
-      {
-        title: '(a) Hollow hoop speed at bottom ($I = MR^2$)',
-        explanation: 'For the hoop, rotational energy equals translational energy:',
-        equation:
-          'Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}Mv^2 = Mv^2 \\implies v_{\\text{hoop}} = \\sqrt{(9.8)(1.50)} = 3.83\\text{ m s}^{-1}',
-      },
-      {
-        title: '(b) Maximum spring compression for BOTH objects',
+        title: '(a) Solid Cylinder Speed at Bottom ($I = \\frac{1}{2}MR^2$)',
         explanation:
-          'At maximum compression, BOTH objects come completely to rest ($v = 0, \\omega = 0$), so all initial gravitational energy $Mgh = 29.4\\text{ J}$ is stored in the spring—yielding the exact same compression!',
-        equation:
-          'Mgh = \\frac{1}{2}k x_{\\max}^2 \\implies x_{\\max} = \\sqrt{\\frac{2(2.0)(9.8)(1.50)}{400}} = 0.383\\text{ m}',
+          'Write full rolling energy conservation first, substitute $I = \\frac{1}{2}MR^2$ and $\\omega = v/R$, cancel $M$ and $R^2$, then plug in $g = 9.8\\text{ m s}^{-2}$ and $h = 1.50\\text{ m}$:',
+        formula: 'M g h = \\frac{1}{2}M v^2 + \\frac{1}{2} I \\omega^2 \\qquad \\text{with } \\omega = \\frac{v}{R}',
+        visual: 'p5-rolling-energy',
+        equations: [
+          'M g h = \\frac{1}{2}M v^2 + \\frac{1}{2}\\left(\\frac{1}{2}M R^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{2}M v^2 + \\frac{1}{4}M v^2 = \\frac{3}{4}M v^2',
+          'v_{\\text{cyl}} = \\sqrt{\\frac{4}{3}g h} = \\sqrt{\\frac{4}{3}(9.8)(1.50)} = \\sqrt{19.6} = 4.43\\text{ m s}^{-1}',
+        ],
+      },
+      {
+        title: '(a) Hollow Hoop Speed at Bottom ($I = MR^2$)',
+        explanation:
+          'Repeat with $I = MR^2$. Because all of a hoop’s mass is on the rim, rotational energy equals translational energy ($50/50$ split), leaving it slower than the cylinder:',
+        formula: 'M g h = \\frac{1}{2}M v^2 + \\frac{1}{2}(M R^2)\\left(\\frac{v}{R}\\right)^2 = M v^2',
+        equations: [
+          'g h = v_{\\text{hoop}}^2 \\implies v_{\\text{hoop}} = \\sqrt{g h}',
+          'v_{\\text{hoop}} = \\sqrt{(9.8)(1.50)} = \\sqrt{14.7} = 3.83\\text{ m s}^{-1}',
+        ],
+      },
+      {
+        title: '(b) Maximum Spring Compression — Why Both Give the EXACT Same $x_{\\max}$!',
+        explanation:
+          'At maximum compression, BOTH objects come completely to rest ($v = 0$ AND $\\omega = 0$). All initial gravitational energy $Mgh = (2.0)(9.8)(1.50) = 29.4\\text{ J}$—translational AND rotational combined—empties into the spring:',
+        formula: 'E_{p,\\text{top}} = E_{H,\\text{spring}} \\implies M g h = \\frac{1}{2}k x_{\\max}^2 \\implies x_{\\max} = \\sqrt{\\frac{2Mgh}{k}}',
+        equations: [
+          'x_{\\max} = \\sqrt{\\frac{2(2.0)(9.8)(1.50)}{400}} = \\sqrt{\\frac{58.8}{400}} = \\sqrt{0.147} = 0.383\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [
@@ -490,25 +622,33 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
     hint: 'Compute stored elastic energy $E_H = \\frac{1}{2}kx^2 = 10.0\\text{ J}$ first. On the flat floor, total kinetic energy is $\\frac{7}{10}Mv^2$; at the peak of the ramp, all $10.0\\text{ J}$ becomes $Mgh_{\\max}$.',
     steps: [
       {
-        title: 'Compute initial elastic potential energy $E_H$',
-        explanation: 'Apply IB SL elastic energy formula:',
-        equation: 'E_H = \\frac{1}{2}k x^2 = \\frac{1}{2}(320)(0.25)^2 = 10.0\\text{ J}',
+        title: 'Step 1: Compute Initial Elastic Potential Energy Stored in the Spring',
+        explanation:
+          'Start with the IB SL elastic potential energy formula and plug in $k = 320\\text{ N m}^{-1}$ and $x = 0.25\\text{ m}$:',
+        formula: 'E_H = \\frac{1}{2} k x^2',
+        equations: [
+          'E_H = \\frac{1}{2}(320)(0.25)^2 = (160)(0.0625) = 10.0\\text{ J}',
+        ],
       },
       {
-        title: '(a) Find flat-floor rolling speed $v$',
-        explanation: 'Equate $E_H$ to translational plus rotational kinetic energy ($I = \\frac{2}{5}MR^2$):',
-        equation:
-          '\\frac{1}{2}Mv^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{7}{10}Mv^2 = 10.0\\text{ J}',
+        title: '(a) Combine Translational and Rotational Kinetic Energy on the Flat Floor',
+        explanation:
+          'As the spring uncoils, all $10.0\\text{ J}$ splits into translational AND rotational kinetic energy of the solid sphere ($I = \\frac{2}{5}MR^2$, $\\omega = v/R$). Simplify the fraction before substituting $M = 1.2\\text{ kg}$:',
+        formula: 'E_H = \\frac{1}{2}M v^2 + \\frac{1}{2} I \\omega^2 \\qquad \\text{with } I = \\frac{2}{5}MR^2,\\; \\omega = \\frac{v}{R}',
+        visual: 'p5-rolling-energy',
+        equations: [
+          'E_H = \\frac{1}{2}M v^2 + \\frac{1}{2}\\left(\\frac{2}{5}M R^2\\right)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{2}M v^2 + \\frac{1}{5}M v^2 = \\frac{7}{10}M v^2',
+          'v = \\sqrt{\\frac{10 E_H}{7 M}} = \\sqrt{\\frac{10(10.0)}{7(1.2)}} = \\sqrt{\\frac{100}{8.4}} = \\sqrt{11.90} = 3.45\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(a) Solve for $v$',
-        explanation: 'Substitute $M = 1.2\\text{ kg}$:',
-        equation: 'v = \\sqrt{\\frac{10(10.0)}{7(1.2)}} = \\sqrt{11.90} = 3.45\\text{ m s}^{-1}',
-      },
-      {
-        title: '(b) Maximum vertical height $h_{\\max}$ on the ramp',
-        explanation: 'At the turnaround point, both $v = 0$ and $\\omega = 0$, so $Mgh_{\\max} = 10.0\\text{ J}$:',
-        equation: 'h_{\\max} = \\frac{10.0}{(1.2)(9.8)} = 0.850\\text{ m}',
+        title: '(b) Find Maximum Vertical Height $h_{\\max}$ on the Ramp',
+        explanation:
+          'At the highest point on the ramp, BOTH translation and rotation stop ($v = 0, \\omega = 0$). So all $10.0\\text{ J}$ of original spring energy has converted cleanly into gravitational potential energy $M g h_{\\max}$:',
+        formula: 'E_H = M g h_{\\max} \\implies h_{\\max} = \\frac{E_H}{M g}',
+        equations: [
+          'h_{\\max} = \\frac{10.0\\text{ J}}{(1.2\\text{ kg})(9.8\\text{ m s}^{-2})} = \\frac{10.0}{11.76} = 0.850\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [

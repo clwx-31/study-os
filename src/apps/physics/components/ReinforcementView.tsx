@@ -15,6 +15,7 @@ import {
   type ReinforcementProblem,
 } from '../data/reinforcementProblems';
 import { MathBlock, RichMathText } from './MathText';
+import { StepVisual } from './StepVisuals';
 
 interface Props {
   initialParentFilter?: number | null;
@@ -308,7 +309,18 @@ export const ReinforcementView: React.FC<Props> = ({
                             <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                               <RichMathText text={step.explanation} />
                             </p>
+                            {step.formula && (
+                              <MathBlock
+                                tex={step.formula}
+                                label="Formula Used (Before Substituting)"
+                                className="border-violet-300/80! bg-violet-50/70! dark:border-violet-500/35! dark:bg-violet-950/35!"
+                              />
+                            )}
+                            {step.visual && <StepVisual kind={step.visual} />}
                             {step.equation && <MathBlock tex={step.equation} />}
+                            {step.equations?.map((eq, eqIdx) => (
+                              <MathBlock key={eqIdx} tex={eq} />
+                            ))}
                           </li>
                         ))}
                       </ol>

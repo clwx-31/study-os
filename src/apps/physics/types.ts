@@ -1,3 +1,5 @@
+import type { StepVisualKind } from './components/StepVisuals';
+
 export type IBTopicId = 'A.1' | 'A.2' | 'A.3' | 'D.1';
 
 export type StepPhase =
@@ -22,7 +24,9 @@ export interface WalkthroughStep {
   phase: StepPhase;
   title: string;
   explanation: string;
+  formula?: string;
   equations?: string[];
+  visual?: StepVisualKind;
   diagramType?: StepDiagramType;
   note?: string;
 }

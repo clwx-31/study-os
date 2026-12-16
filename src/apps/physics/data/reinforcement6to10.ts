@@ -27,27 +27,44 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Find $x_B$ and $x_S$ over the same slip time $t$ using $s = \\frac{u+v}{2}t$. The crate’s relative slide across the cart is $L_{\\min} = x_B - x_S$!',
     steps: [
       {
-        title: '(a) Common final speed via conservation of momentum',
-        explanation: 'No horizontal external force acts on the crate–cart system on frictionless ice:',
-        equation:
-          'M_B v_0 = (M_B + M_S)v_f \\implies v_f = \\frac{(1.0)(6.0)}{1.0 + 2.0} = 2.0\\text{ m s}^{-1}',
+        title: '(a) Common Final Speed via Conservation of Horizontal Momentum',
+        explanation:
+          'On frictionless ice, no net horizontal external force acts on the **crate + cart** system (internal friction forces cancel). Rearrange for $v_f$, then plug in $M_B = 1.0\\text{ kg}$, $M_S = 2.0\\text{ kg}$, $v_0 = 6.0\\text{ m s}^{-1}$:',
+        formula: 'M_B v_0 + M_S(0) = (M_B + M_S)v_f \\implies v_f = \\frac{M_B v_0}{M_B + M_S}',
+        equations: [
+          'v_f = \\frac{(1.0)(6.0)}{1.0 + 2.0} = \\frac{6.0}{3.0} = 2.0\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(b) Find friction, accelerations, and slip time $t$ via SUVAT',
-        explanation: 'Friction $f_k = \\mu_k M_B g = (0.30)(1.0)(9.8) = 2.94\\text{ N}$ slows the crate and speeds up the cart:',
-        equation:
-          'a_S = \\frac{f_k}{M_S} = \\frac{2.94}{2.0} = 1.47\\text{ m s}^{-2} \\implies t = \\frac{v_f - 0}{a_S} = \\frac{2.0}{1.47} = 1.36\\text{ s}',
+        title: '(b) Calculate Friction Force, Cart Acceleration $a_S$, and Slip Time $t$',
+        explanation:
+          'First find kinetic friction $f_k = \\mu_k M_B g$. By Newton’s 3rd Law, $+f_k$ accelerates the cart from $u_S = 0$ to $v_f = 2.0\\text{ m s}^{-1}$. Use IB SL SUVAT $v = u + at$ to find the slip time $t$:',
+        formula: 'f_k = \\mu_k M_B g, \\qquad a_S = \\frac{f_k}{M_S}, \\qquad v_f = u_S + a_S t',
+        visual: 'p6-slip-fbd',
+        equations: [
+          'f_k = (0.30)(1.0)(9.8) = 2.94\\text{ N}',
+          'a_S = \\frac{2.94\\text{ N}}{2.0\\text{ kg}} = 1.47\\text{ m s}^{-2}',
+          't = \\frac{v_f - 0}{a_S} = \\frac{2.0}{1.47} = 1.361\\text{ s} \\approx 1.36\\text{ s}',
+        ],
       },
       {
-        title: '(c) Relative sliding distance $L_{\\min} = x_B - x_S$',
-        explanation: 'Use IB SL SUVAT $s = \\frac{u+v}{2}t$ for both bodies:',
-        equation:
-          'x_B = \\frac{6.0 + 2.0}{2}(1.361) = 5.44\\text{ m}, \\quad x_S = \\frac{0 + 2.0}{2}(1.361) = 1.36\\text{ m}',
+        title: '(c) Find Both Ground Displacements ($x_B$ and $x_S$) via IB SL SUVAT',
+        explanation:
+          'Because both accelerations are constant during the $1.361\\text{ s}$ slip, use the average-velocity SUVAT equation $s = \\frac{u + v}{2}t$ for the crate ($6.0 \\to 2.0\\text{ m s}^{-1}$) and for the cart ($0 \\to 2.0\\text{ m s}^{-1}$):',
+        formula: 's = \\left(\\frac{u + v}{2}\\right)t',
+        equations: [
+          'x_B = \\left(\\frac{6.0 + 2.0}{2}\\right)(1.361) = (4.0)(1.361) = 5.442\\text{ m}',
+          'x_S = \\left(\\frac{0 + 2.0}{2}\\right)(1.361) = (1.0)(1.361) = 1.361\\text{ m}',
+        ],
       },
       {
-        title: '(c) Subtract to find minimum cart length',
-        explanation: 'The crate slides $x_B - x_S$ relative to the cart’s deck:',
-        equation: 'L_{\\min} = x_B - x_S = 5.44 - 1.36 = 4.08\\text{ m}',
+        title: '(c) Subtract to Find Relative Sliding Distance (Minimum Cart Length)',
+        explanation:
+          'While the crate travels $5.44\\text{ m}$ over the ice, the cart deck moves $1.36\\text{ m}$ forward underneath it—so the crate slides only the difference across the deck:',
+        formula: 'L_{\\min} = x_B - x_S',
+        equations: [
+          'L_{\\min} = 5.442 - 1.361 = 4.081\\text{ m} \\approx 4.08\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [
@@ -79,22 +96,35 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Remember friction does NEGATIVE work on the slowing crate and POSITIVE work on the accelerating cart; their sum equals the net kinetic energy lost by the system!',
     steps: [
       {
-        title: '(a) Negative work by friction on the crate',
-        explanation: 'Friction points opposite to the crate’s rightward displacement ($\\cos 180^\\circ = -1$):',
-        equation:
-          'W_B = -f_k x_B = -(2.94)(5.442) = -16.0\\text{ J} = \\frac{1}{2}(1.0)(2.0^2 - 6.0^2)',
+        title: '(a) Negative Work Done by Friction on the Crate ($W_B$) & $\\Delta E_{k,B}$ Check',
+        explanation:
+          'On the crate, friction points **left** while the crate slides **right** ($\\theta = 180^\\circ, \\cos 180^\\circ = -1$). Compute $W_B$ and verify it equals $\\Delta E_{k,B}$:',
+        formula: 'W_B = f_k\\,x_B\\cos 180^\\circ = -f_k x_B, \\qquad \\Delta E_{k,B} = \\frac{1}{2}M_B(v_f^2 - v_0^2)',
+        visual: 'p6-slip-fbd',
+        equations: [
+          'W_B = -(2.94\\text{ N})(5.442\\text{ m}) = -16.0\\text{ J}',
+          '\\Delta E_{k,B} = \\frac{1}{2}(1.0)(2.0^2 - 6.0^2) = (0.5)(4.0 - 36.0) = -16.0\\text{ J} \\;\\checkmark',
+        ],
       },
       {
-        title: '(b) Positive work by friction on the cart',
-        explanation: 'Friction pushes the cart forward in the direction of its motion ($\\cos 0^\\circ = +1$):',
-        equation:
-          'W_S = +f_k x_S = +(2.94)(1.361) = +4.0\\text{ J} = \\frac{1}{2}(2.0)(2.0^2 - 0)',
+        title: '(b) Positive Work Done by Friction on the Cart ($W_S$) & $\\Delta E_{k,S}$ Check',
+        explanation:
+          'On the cart, Newton’s 3rd Law friction points **right**—in the exact same direction as its displacement ($\\theta = 0^\\circ, \\cos 0^\\circ = +1$). Compute $W_S$ and verify against $\\Delta E_{k,S}$:',
+        formula: 'W_S = f_k\\,x_S\\cos 0^\\circ = +f_k x_S, \\qquad \\Delta E_{k,S} = \\frac{1}{2}M_S(v_f^2 - 0^2)',
+        equations: [
+          'W_S = +(2.94\\text{ N})(1.361\\text{ m}) = +4.0\\text{ J}',
+          '\\Delta E_{k,S} = \\frac{1}{2}(2.0)(2.0^2 - 0) = (1.0)(4.0) = +4.0\\text{ J} \\;\\checkmark',
+        ],
       },
       {
-        title: '(c) Net internal work equals $-f_k L_{\\min}$ (heat generated)',
-        explanation: 'Add both works together and compare to total kinetic energy lost:',
-        equation:
-          'W_B + W_S = -16.0 + 4.0 = -12.0\\text{ J} = -f_k(x_B - x_S) = -(2.94)(4.082) = -12.0\\text{ J}',
+        title: '(c) Sum Internal Works to Prove $E_{\\text{thermal}} = f_k L_{\\min}$',
+        explanation:
+          'Add the negative work on the crate and the positive work on the cart, then factor out $-f_k$ to see why thermal energy depends on the **relative** slide $L_{\\min} = x_B - x_S$ (not $x_B$ alone!):',
+        formula: 'W_{\\text{net, internal}} = W_B + W_S = -f_k x_B + f_k x_S = -f_k(x_B - x_S) = -f_k L_{\\min}',
+        equations: [
+          'W_B + W_S = -16.0\\text{ J} + 4.0\\text{ J} = -12.0\\text{ J}',
+          'E_{\\text{thermal}} = f_k L_{\\min} = (2.94\\text{ N})(4.082\\text{ m}) = 12.0\\text{ J} \\;\\checkmark',
+        ],
       },
     ],
     finalAnswers: [
@@ -130,21 +160,33 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Plot $F$ vs. $x^3$ for a straight line of slope $B$. Then integrate $W = \\int_0^{0.25} Bx^3\\,dx = \\frac{1}{4}B(0.25)^4$.',
     steps: [
       {
-        title: '(a) Linearization and constant $B$ with units',
-        explanation: 'Plot $F$ on the y-axis vs. $x^3$ on the x-axis. Compute $B = F / x^3$:',
-        equation: 'B = \\frac{64\\text{ N}}{(0.20\\text{ m})^3} = \\frac{64}{0.0080} = 8.0 \\times 10^3\\text{ N m}^{-3}',
+        title: '(a) Linearize $F(x) = Bx^3$ and Calculate $B$ with Proper SI Units',
+        explanation:
+          'Match $F = B(x^3) + 0$ to $y = mX + c$: plot **$F$ (N) on the y-axis vs. $x^3$ ($\\text{m}^3$) on the x-axis** to get a straight line through $(0,0)$ of gradient $B$. Solve $B = F / x^3$ at $x = 0.20\\text{ m}$:',
+        formula: 'F = B x^3 \\implies B = \\frac{F}{x^3}',
+        equations: [
+          'B = \\frac{64\\text{ N}}{(0.20\\text{ m})^3} = \\frac{64\\text{ N}}{0.0080\\text{ m}^3} = 8.0 \\times 10^3\\text{ N m}^{-3}',
+        ],
       },
       {
-        title: '(b) Area under $F(x) = Bx^3$ via gentle power-rule integral',
-        explanation: 'Integrate from $x = 0$ to $x = 0.25\\text{ m}$:',
-        equation:
-          'W = \\int_0^{0.25} 8000\\,x^3\\,dx = \\left[2000\\,x^4\\right]_0^{0.25} = 2000(0.25)^4 = 7.81\\text{ J}',
+        title: '(b) Area Under Cubic $F(x) = Bx^3$ via Gentle Power-Rule Integral',
+        explanation:
+          'Work equals the area under the curved $F$–$x$ graph from $0$ to $x_{\\max} = 0.25\\text{ m}$. Apply the power rule $\\int x^3\\,dx = \\frac{1}{4}x^4$:',
+        formula: 'W = \\int_{0}^{x_{\\max}} B x^3\\,dx = \\left[\\frac{1}{4}B x^4\\right]_{0}^{x_{\\max}} = \\frac{1}{4}B x_{\\max}^4',
+        visual: 'p7-nonlinear-area',
+        equations: [
+          'W = \\frac{1}{4}(8000)(0.25)^4 = (2000)(0.003906)',
+          'W = 7.8125\\text{ J} \\approx 7.81\\text{ J}',
+        ],
       },
       {
-        title: '(c) Impact speed via IB SL conservation of energy',
-        explanation: 'Set initial kinetic energy equal to stored elastic energy $7.81\\text{ J}$:',
-        equation:
-          '\\frac{1}{2}(4.0)v_0^2 = 7.8125 \\implies v_0 = \\sqrt{\\frac{2(7.8125)}{4.0}} = 1.98\\text{ m s}^{-1}',
+        title: '(c) Impact Speed via IB SL Conservation of Energy',
+        explanation:
+          'On a frictionless track, the $4.0\\text{ kg}$ trolley’s initial kinetic energy converts entirely into the $7.8125\\text{ J}$ of work stored in the bumper:',
+        formula: '\\frac{1}{2} m v_0^2 = W \\implies v_0 = \\sqrt{\\frac{2W}{m}}',
+        equations: [
+          'v_0 = \\sqrt{\\frac{2(7.8125)}{4.0}} = \\sqrt{\\frac{15.625}{4.0}} = \\sqrt{3.906} = 1.98\\text{ m s}^{-1}',
+        ],
       },
     ],
     finalAnswers: [
@@ -175,22 +217,34 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Evaluate the antiderivative $U(x) = 100x^2 + 300x^3$ at BOTH endpoints and subtract: $W = U(0.20) - U(0.10)$.',
     steps: [
       {
-        title: '(a) Integrate $F(x) = 200x + 900x^2$ between $0.10\\text{ m}$ and $0.20\\text{ m}$',
-        explanation: 'Apply the power rule term by term:',
-        equation:
+        title: '(a) Set Up the Definite Integral from $x_1 = 0.10\\text{ m}$ to $x_2 = 0.20\\text{ m}$',
+        explanation:
+          'Work equals the area under $F(x) = 200x + 900x^2$ strictly **between** $x_1 = 0.10\\text{ m}$ and $x_2 = 0.20\\text{ m}$. Apply the power rule term by term ($\\int x\\,dx = \\frac{1}{2}x^2$ and $\\int x^2\\,dx = \\frac{1}{3}x^3$):',
+        formula: 'W = \\int_{x_1}^{x_2} F(x)\\,dx = \\int_{x_1}^{x_2} (k x + A x^2)\\,dx = \\left[\\frac{1}{2}k x^2 + \\frac{1}{3}A x^3\\right]_{x_1}^{x_2}',
+        visual: 'p7-nonlinear-area',
+        equations: [
           'W = \\int_{0.10}^{0.20} (200x + 900x^2)\\,dx = \\Big[100x^2 + 300x^3\\Big]_{0.10}^{0.20}',
+        ],
       },
       {
-        title: '(a) Evaluate upper minus lower limit',
-        explanation: 'Do not forget to subtract the lower limit at $x = 0.10\\text{ m}$:',
-        equation:
-          'W = \\bigl(100(0.04) + 300(0.008)\\bigr) - \\bigl(100(0.01) + 300(0.001)\\bigr) = 6.40 - 1.30 = 5.10\\text{ J}',
+        title: '(a) Evaluate Upper Limit Minus Lower Limit (Watch Both Endpoints!)',
+        explanation:
+          'Evaluate the antiderivative $U(x) = 100x^2 + 300x^3$ at $x_2 = 0.20\\text{ m}$ and at $x_1 = 0.10\\text{ m}$, then subtract:',
+        formula: 'W = U(x_2) - U(x_1)',
+        equations: [
+          'U(0.20) = 100(0.20)^2 + 300(0.20)^3 = 100(0.04) + 300(0.008) = 4.00 + 2.40 = 6.40\\text{ J}',
+          'U(0.10) = 100(0.10)^2 + 300(0.10)^3 = 100(0.01) + 300(0.001) = 1.00 + 0.30 = 1.30\\text{ J}',
+          'W = 6.40\\text{ J} - 1.30\\text{ J} = 5.10\\text{ J}',
+        ],
       },
       {
-        title: '(b) Speed at $x = 0.10\\text{ m}$ via energy conservation',
-        explanation: 'The $5.10\\text{ J}$ released by the spring converts directly into kinetic energy of the $1.0\\text{ kg}$ block:',
-        equation:
-          '\\frac{1}{2}(1.0)v^2 = 5.10 \\implies v = \\sqrt{10.2} = 3.19\\text{ m s}^{-1}',
+        title: '(b) Block Speed at $x = 0.10\\text{ m}$ via Conservation of Energy',
+        explanation:
+          'As the spring expands from $0.20\\text{ m}$ back to $0.10\\text{ m}$, it releases that exact $5.10\\text{ J}$ of stored energy into the $1.0\\text{ kg}$ block’s kinetic energy:',
+        formula: '\\frac{1}{2} m v^2 = \\Delta U = 5.10\\text{ J} \\implies v = \\sqrt{\\frac{2\\Delta U}{m}}',
+        equations: [
+          'v = \\sqrt{\\frac{2(5.10)}{1.0}} = \\sqrt{10.2} = 3.19\\text{ m s}^{-1}',
+        ],
       },
     ],
     finalAnswers: [
@@ -224,21 +278,35 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'On an incline, normal force is $N = mg\\cos\\theta$, so $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$. Then use IB SL SUVAT for both the ramp and the vertical drop!',
     steps: [
       {
-        title: '(a) Acceleration down the rough incline',
-        explanation: 'Resolve forces along and perpendicular to the ramp ($N = mg\\cos\\theta$, $f_k = \\mu_k mg\\cos\\theta$):',
-        equation:
-          'a = g(\\sin 30^\\circ - \\mu_k\\cos 30^\\circ) = 9.8(0.500 - 0.15 \\times 0.866) = 3.63\\text{ m s}^{-2}',
+        title: '(a) Resolve Incline Forces With Friction to Find Acceleration $a$',
+        explanation:
+          'Perpendicular to the ramp, $N = mg\\cos\\theta$, so up-ramp kinetic friction is $f_k = \\mu_k N = \\mu_k mg\\cos\\theta$. Along the ramp, down-ramp gravity $mg\\sin\\theta$ opposes friction. Cancel $m$ and substitute $\\theta = 30^\\circ, \\mu_k = 0.15$:',
+        formula: 'm g\\sin\\theta - \\mu_k m g\\cos\\theta = m a \\implies a = g(\\sin\\theta - \\mu_k\\cos\\theta)',
+        visual: 'p8-ramp-fbd',
+        equations: [
+          'a = 9.8(\\sin 30^\\circ - 0.15\\cos 30^\\circ) = 9.8(0.500 - 0.15 \\times 0.8660)',
+          'a = 9.8(0.500 - 0.1299) = 9.8(0.3701) = 3.627\\text{ m s}^{-2} \\approx 3.63\\text{ m s}^{-2}',
+        ],
       },
       {
-        title: '(a) Bottom speed via IB SL SUVAT ($v^2 = u^2 + 2as$)',
-        explanation: 'Starting from rest ($u = 0$) over $L = 2.0\\text{ m}$:',
-        equation: 'v = \\sqrt{2(3.627)(2.0)} = \\sqrt{14.51} = 3.81\\text{ m s}^{-1}',
+        title: '(a) Find Launch Speed $v$ at the Bottom via IB SL SUVAT',
+        explanation:
+          'Acceleration down the ramp is constant, with $u = 0$, $a = 3.627\\text{ m s}^{-2}$, and $s = L = 2.0\\text{ m}$:',
+        formula: 'v^2 = u^2 + 2 a s \\implies v = \\sqrt{2 a L}',
+        equations: [
+          'v = \\sqrt{0 + 2(3.627)(2.0)} = \\sqrt{14.51} = 3.809\\text{ m s}^{-1} \\approx 3.81\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(b) Fall time and horizontal landing range via projectile SUVAT',
-        explanation: 'Vertical fall time depends only on table height $H = 1.25\\text{ m}$:',
-        equation:
-          't = \\sqrt{\\frac{2H}{g}} = \\sqrt{\\frac{2(1.25)}{9.8}} = 0.505\\text{ s} \\implies x = vt = (3.81)(0.505) = 1.92\\text{ m}',
+        title: '(b) Fall Time $t$ and Horizontal Range $x$ via Projectile SUVAT',
+        explanation:
+          'Leaving the horizontal table ($u_y = 0$, $s_y = H = 1.25\\text{ m}$), find fall time $t$ from vertical SUVAT first, then multiply by constant horizontal launch speed $v$:',
+        formula: 'H = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t',
+        visual: 'p8-projectile-split',
+        equations: [
+          't = \\sqrt{\\frac{2(1.25)}{9.8}} = \\sqrt{0.2551} = 0.5051\\text{ s}',
+          'x = (3.809\\text{ m s}^{-1})(0.5051\\text{ s}) = 1.924\\text{ m} \\approx 1.92\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [
@@ -268,16 +336,25 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Find fall time $t = \\sqrt{2H/g}$ first, divide $x/t$ to get required speed $v$, then use $v^2 = 2gL\\sin\\theta$ to isolate $L$.',
     steps: [
       {
-        title: '(a) Fall time and required horizontal speed $v$',
-        explanation: 'Use vertical SUVAT $H = \\frac{1}{2}gt^2$ to get $t$, then $v = x/t$:',
-        equation:
-          't = \\sqrt{\\frac{2(0.80)}{9.8}} = 0.404\\text{ s} \\implies v = \\frac{1.60}{0.404} = 3.96\\text{ m s}^{-1}',
+        title: '(a) Work Backward: Find Fall Time $t$ and Required Launch Speed $v$',
+        explanation:
+          'Vertical drop time depends only on table height $H = 0.80\\text{ m}$ ($u_y = 0$). Once we know $t$, divide the target range $x = 1.60\\text{ m}$ by $t$ to get the exact horizontal launch speed needed:',
+        formula: 'H = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t \\implies v = \\frac{x}{t}',
+        visual: 'p8-projectile-split',
+        equations: [
+          't = \\sqrt{\\frac{2(0.80)}{9.8}} = \\sqrt{0.1633} = 0.4041\\text{ s}',
+          'v = \\frac{1.60\\text{ m}}{0.4041\\text{ s}} = 3.960\\text{ m s}^{-1} \\approx 3.96\\text{ m s}^{-1}',
+        ],
       },
       {
-        title: '(b) Solve for release distance $L$ up the ramp',
-        explanation: 'Use energy conservation $mg(L\\sin\\theta) = \\frac{1}{2}mv^2$ (or $x = 2\\sqrt{HL\\sin\\theta}$):',
-        equation:
-          'L = \\frac{v^2}{2g\\sin 37^\\circ} = \\frac{3.96^2}{2(9.8)(0.60)} = \\frac{15.68}{11.76} = 1.33\\text{ m}',
+        title: '(b) Solve for Required Release Distance $L$ Up the Frictionless Ramp',
+        explanation:
+          'Along the frictionless ramp of angle $\\theta = 37^\\circ$, vertical drop is $h = L\\sin\\theta$. Use energy conservation ($mgh = \\frac{1}{2}mv^2$, canceling $m$) to isolate $L$:',
+        formula: 'm g(L\\sin\\theta) = \\frac{1}{2}m v^2 \\implies L = \\frac{v^2}{2g\\sin\\theta}',
+        visual: 'p8-ramp-fbd',
+        equations: [
+          'L = \\frac{(3.960)^2}{2(9.8)(0.60)} = \\frac{15.68}{11.76} = 1.333\\text{ m} \\approx 1.33\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [
@@ -312,20 +389,31 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Because the vertical component $F\\sin 30^\\circ$ points DOWNWARD, the floor must support BOTH weight $mg$ AND $F\\sin 30^\\circ$!',
     steps: [
       {
-        title: '(a) Vertical equilibrium with downward push component',
-        explanation: 'Upward normal force balances both weight and the downward push component:',
-        equation: 'N = mg + F\\sin 30^\\circ = (10)(9.8) + 80(0.50) = 98 + 40 = 138\\text{ N}',
-      },
-      {
-        title: '(b) Kinetic friction and horizontal Newton’s 2nd Law',
-        explanation: 'Compute $f_k = \\mu_k N$ and apply $F\\cos 30^\\circ - f_k = ma$:',
-        equation:
-          'f_k = (0.40)(138) = 55.2\\text{ N} \\implies a = \\frac{80\\cos 30^\\circ - 55.2}{10} = \\frac{69.3 - 55.2}{10} = 1.41\\text{ m s}^{-2}',
-      },
-      {
-        title: '(c) Physical comparison with pulling upward',
+        title: '(a) Vertical Equilibrium With a DOWNWARD Push Component (Sign Flip!)',
         explanation:
-          'Pushing downward increases $N$ above $mg$, which directly enlarges friction $f_k = \\mu_k N$. Because $N = mg + F\\sin\\theta$ only grows larger as $F$ increases, $N$ can never reach $0$, so liftoff can never happen.',
+          'Because the push is directed $30^\\circ$ **below** the horizontal, its vertical component $F\\sin\\theta$ points **downward**—adding to the crate’s weight $mg$! Therefore the floor must push upward with $N = mg + F\\sin\\theta$:',
+        formula: '\\sum F_y = 0 \\implies N - mg - F\\sin\\theta = 0 \\implies N = mg + F\\sin\\theta',
+        visual: 'p9-pull-vs-push',
+        equations: [
+          'N = (10)(9.8) + 80\\sin 30^\\circ = 98 + 80(0.50)',
+          'N = 98 + 40 = 138\\text{ N}',
+        ],
+      },
+      {
+        title: '(b) Calculate Kinetic Friction $f_k$ and Horizontal Acceleration $a$',
+        explanation:
+          'First compute $f_k = \\mu_k N$ using our enlarged normal force $138\\text{ N}$, then apply horizontal Newton’s Second Law ($F\\cos\\theta - f_k = ma$):',
+        formula: 'f_k = \\mu_k N, \\qquad F\\cos\\theta - f_k = m a \\implies a = \\frac{F\\cos\\theta - f_k}{m}',
+        equations: [
+          'f_k = (0.40)(138\\text{ N}) = 55.2\\text{ N}',
+          'F\\cos 30^\\circ = 80(0.8660) = 69.28\\text{ N}',
+          'a = \\frac{69.28 - 55.2}{10} = \\frac{14.08}{10} = 1.41\\text{ m s}^{-2}',
+        ],
+      },
+      {
+        title: '(c) Physical Comparison: Higher Friction & Impossible Liftoff',
+        explanation:
+          'Pushing downward increases $N = mg + F\\sin\\theta$ strictly above $mg$, which directly increases kinetic friction $f_k = \\mu_k N$. Moreover, as $F$ grows, $N$ only becomes **larger**—it can never drop to zero, so liftoff is physically impossible when pushing downward.',
       },
     ],
     finalAnswers: [
@@ -356,26 +444,44 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'For liftoff, set $N = mg - F_{\\max}\\sin 37^\\circ = 0$. For part (b), verify $50\\text{ N} < F_{\\max}$, compute $N$ and $f_k$, then apply IB SL SUVAT!',
     steps: [
       {
-        title: '(a) Liftoff pull force $F_{\\max}$ ($N = 0$)',
-        explanation: 'Set $N = mg - F_{\\max}\\sin 37^\\circ = 0$:',
-        equation: 'F_{\\max} = \\frac{mg}{\\sin 37^\\circ} = \\frac{(5.0)(9.8)}{0.60} = 81.7\\text{ N}',
+        title: '(a) Liftoff Pull Force $F_{\\max}$ (Condition: $N = 0$)',
+        explanation:
+          'The sled lifts off the snow the instant the upward rope component $F_{\\max}\\sin\\theta$ equals the sled’s full weight $mg$, making normal force $N = 0$:',
+        formula: 'N = mg - F_{\\max}\\sin\\theta = 0 \\implies F_{\\max} = \\frac{mg}{\\sin\\theta}',
+        visual: 'p9-pull-vs-push',
+        equations: [
+          'F_{\\max} = \\frac{(5.0)(9.8)}{0.60} = \\frac{49.0}{0.60} = 81.67\\text{ N} \\approx 81.7\\text{ N}',
+        ],
       },
       {
-        title: '(b) Normal force, friction, and acceleration at $F = 50\\text{ N}$',
-        explanation: 'Since $50\\text{ N} < 81.7\\text{ N}$, the sled stays on the snow:',
-        equation:
-          'N = 49 - 50(0.60) = 19\\text{ N}, \\quad f_k = 0.25(19) = 4.75\\text{ N}',
+        title: '(b) Compute Normal Force $N$ and Friction $f_k$ at $F = 50\\text{ N}$',
+        explanation:
+          'Check contact first: since $50\\text{ N} < 81.7\\text{ N}$, the sled stays firmly on the snow! Compute $N = mg - F\\sin 37^\\circ$ and then $f_k = \\mu_k N$:',
+        formula: 'N = mg - F\\sin\\theta, \\qquad f_k = \\mu_k N',
+        equations: [
+          'N = (5.0)(9.8) - 50(0.60) = 49.0 - 30.0 = 19.0\\text{ N}',
+          'f_k = (0.25)(19.0\\text{ N}) = 4.75\\text{ N}',
+        ],
       },
       {
-        title: '(b) Horizontal acceleration via Newton’s 2nd Law',
-        explanation: 'Resolve horizontal forces:',
-        equation: 'a = \\frac{50(0.80) - 4.75}{5.0} = \\frac{35.25}{5.0} = 7.05\\text{ m s}^{-2}',
+        title: '(b) Horizontal Acceleration via Newton’s Second Law',
+        explanation:
+          'Use the horizontal pull component $F\\cos 37^\\circ = 50(0.80) = 40.0\\text{ N}$ minus backward friction $4.75\\text{ N}$:',
+        formula: 'F\\cos\\theta - f_k = m a \\implies a = \\frac{F\\cos\\theta - f_k}{m}',
+        equations: [
+          'a = \\frac{50(0.80) - 4.75}{5.0} = \\frac{40.0 - 4.75}{5.0} = \\frac{35.25}{5.0} = 7.05\\text{ m s}^{-2}',
+        ],
       },
       {
-        title: '(b) Final speed and distance after $3.0\\text{ s}$ via IB SL SUVAT',
-        explanation: 'Starting from rest ($u = 0$):',
-        equation:
-          'v = at = (7.05)(3.0) = 21.2\\text{ m s}^{-1}, \\qquad s = \\frac{1}{2}at^2 = \\frac{1}{2}(7.05)(3.0)^2 = 31.7\\text{ m}',
+        title: '(b) Final Speed $v$ and Distance $s$ After $3.0\\text{ s}$ via IB SL SUVAT',
+        explanation:
+          'Because acceleration $a = 7.05\\text{ m s}^{-2}$ is constant and the sled starts from rest ($u = 0$), apply both time-based SUVAT formulas:',
+        formula: 'v = u + a t \\qquad \\text{and} \\qquad s = u t + \\frac{1}{2}a t^2',
+        visual: 'p9-suvat-graphs',
+        equations: [
+          'v = 0 + (7.05)(3.0) = 21.15\\text{ m s}^{-1} \\approx 21.2\\text{ m s}^{-1}',
+          's = 0 + \\frac{1}{2}(7.05)(3.0)^2 = (3.525)(9.0) = 31.73\\text{ m} \\approx 31.7\\text{ m}',
+        ],
       },
     ],
     finalAnswers: [
@@ -411,21 +517,34 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Combine $\\frac{GM_E m}{r^2} = \\frac{mv^2}{r}$ with $v = \\frac{2\\pi r}{T}$ to get $r^3 = \\frac{GM_E T^2}{4\\pi^2}$. Remember $h = r - R_E$ and $E = -\\frac{1}{2}mv^2$!',
     steps: [
       {
-        title: '(a) Solve for $r$ via Kepler’s Third Law',
-        explanation: 'Isolate $r^3$ from $T^2 = \\frac{4\\pi^2}{GM_E}r^3$:',
-        equation:
-          'r = \\left(\\frac{G M_E T^2}{4\\pi^2}\\right)^{1/3} = \\left(\\frac{(6.67\\times 10^{-11})(5.97\\times 10^{24})(86\\,400)^2}{4\\pi^2}\\right)^{1/3} = 4.22 \\times 10^7\\text{ m}',
+        title: '(a) Derive and Solve Kepler’s Third Law for Orbital Radius $r$',
+        explanation:
+          'Combine gravity = centripetal force ($\\frac{GM_E m}{r^2} = \\frac{mv^2}{r}$) with circular speed ($v = \\frac{2\\pi r}{T}$) to eliminate $v$, isolate $r^3$, and take the cube root:',
+        formula: '\\frac{G M_E}{r^2} = \\frac{4\\pi^2 r}{T^2} \\implies r = \\left(\\frac{G M_E T^2}{4\\pi^2}\\right)^{1/3}',
+        visual: 'p10-circular-orbit',
+        equations: [
+          'r^3 = \\frac{(6.67\\times 10^{-11})(5.97\\times 10^{24})(86\\,400)^2}{4\\pi^2} = \\frac{2.972 \\times 10^{24}}{39.48} = 7.528 \\times 10^{22}\\text{ m}^3',
+          'r = (7.528 \\times 10^{22})^{1/3} = 4.223 \\times 10^7\\text{ m} \\approx 4.22 \\times 10^7\\text{ m}',
+        ],
       },
       {
-        title: '(b) Subtract Earth’s radius $R_E$ for surface altitude',
-        explanation: 'Altitude is measured from the surface, not the center:',
-        equation: 'h = r - R_E = 4.223 \\times 10^7 - 0.637 \\times 10^7 = 3.59 \\times 10^7\\text{ m}\\;(35\\,900\\text{ km})',
+        title: '(b) Subtract Earth’s Radius $R_E$ to Find Altitude Above the Surface',
+        explanation:
+          'Kepler’s Third Law always gives distance $r$ from Earth’s **center**! Subtract $R_E = 6.37 \\times 10^6\\text{ m} = 0.637 \\times 10^7\\text{ m}$ to get surface altitude $h$:',
+        formula: 'h = r - R_E',
+        equations: [
+          'h = 4.223 \\times 10^7 - 0.637 \\times 10^7 = 3.586 \\times 10^7\\text{ m} \\approx 3.59 \\times 10^7\\text{ m}\\;(35\\,900\\text{ km})',
+        ],
       },
       {
-        title: '(c) Orbital speed and total mechanical energy',
-        explanation: 'Use $v = 2\\pi r / T$ and the circular-orbit energy shortcut $E = -\\frac{1}{2}mv^2$:',
-        equation:
-          'v = \\frac{2\\pi(4.223\\times 10^7)}{86\\,400} = 3.07 \\times 10^3\\text{ m s}^{-1}, \\qquad E = -\\frac{1}{2}(1200)(3071)^2 = -5.66 \\times 10^9\\text{ J}',
+        title: '(c) Compute Circular Speed $v$ and Bound Total Energy $E$',
+        explanation:
+          'First find orbital speed from circumference over period, then apply the circular-orbit total energy shortcut $E = -E_k = -\\frac{1}{2}mv^2$:',
+        formula: 'v = \\frac{2\\pi r}{T} \\qquad \\text{and} \\qquad E = -\\frac{G M_E m}{2r} = -\\frac{1}{2}m v^2',
+        equations: [
+          'v = \\frac{2\\pi(4.223 \\times 10^7\\text{ m})}{86\\,400\\text{ s}} = 3071\\text{ m s}^{-1} = 3.07 \\times 10^3\\text{ m s}^{-1}',
+          'E = -\\frac{1}{2}(1200)(3071)^2 = -(600)(9.431 \\times 10^6) = -5.66 \\times 10^9\\text{ J}',
+        ],
       },
     ],
     finalAnswers: [
@@ -457,26 +576,43 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Compute $E_1 = -\\frac{GMm}{2r_1}$ and $E_2 = -\\frac{GMm}{2r_2}$, then take $\\Delta E = E_2 - E_1$ (watch the double negative—moving to a higher orbit requires POSITIVE work!).',
     steps: [
       {
-        title: '(a) Compute total energy in both orbits and take $\\Delta E = E_2 - E_1$',
-        explanation: 'Use $E = -\\frac{GMm}{2r}$ (since $r_2 = 2r_1$, $E_2 = \\frac{1}{2}E_1$):',
-        equation:
-          'E_1 = -\\frac{(6.67\\times 10^{-11})(4.0\\times 10^{24})(500)}{2(8.0\\times 10^6)} = -8.34 \\times 10^9\\text{ J}, \\quad E_2 = -4.17 \\times 10^9\\text{ J}',
+        title: '(a) Compute Total Circular Orbital Energy $E_1$ and $E_2$',
+        explanation:
+          'Apply the IB Data Booklet total circular orbit energy formula $E = -\\frac{GMm}{2r}$. Since $r_2 = 2 r_1$, notice $E_2$ is exactly half as negative as $E_1$:',
+        formula: 'E = E_k + E_p = -\\frac{G M m}{2r}',
+        visual: 'p10-circular-orbit',
+        equations: [
+          'E_1 = -\\frac{(6.67\\times 10^{-11})(4.0\\times 10^{24})(500)}{2(8.0\\times 10^6)} = -\\frac{1.334 \\times 10^{17}}{1.60 \\times 10^7} = -8.338 \\times 10^9\\text{ J}',
+          'E_2 = \\frac{1}{2}E_1 = -4.169 \\times 10^9\\text{ J}',
+        ],
       },
       {
-        title: '(a) Minimum thruster work $\\Delta E$',
-        explanation: 'Subtract initial energy from final energy:',
-        equation:
-          '\\Delta E = E_2 - E_1 = (-4.17 \\times 10^9) - (-8.34 \\times 10^9) = +4.17 \\times 10^9\\text{ J}',
+        title: '(a) Find Minimum Thruster Work $\\Delta E = E_2 - E_1$ (Watch Double Negative!)',
+        explanation:
+          'Subtract initial energy from final energy—boosting to a higher orbit moves $E$ closer to $0$, so the thrusters must do **positive** work:',
+        formula: 'W_{\\text{thrusters}} = \\Delta E = E_2 - E_1',
+        equations: [
+          '\\Delta E = (-4.169 \\times 10^9) - (-8.338 \\times 10^9) = +4.169 \\times 10^9\\text{ J} \\approx +4.17 \\times 10^9\\text{ J}',
+        ],
       },
       {
-        title: '(b) Orbital period ratio via Kepler’s Third Law ($T \\propto r^{3/2}$)',
-        explanation: 'Since $r_2 / r_1 = 2$:',
-        equation: '\\frac{T_2}{T_1} = \\left(\\frac{r_2}{r_1}\\right)^{3/2} = 2^{3/2} = 2\\sqrt{2} \\approx 2.83',
+        title: '(b) Orbital Period Ratio via Kepler’s Third Law ($T \\propto r^{3/2}$)',
+        explanation:
+          'Take the ratio of $T = 2\\pi\\sqrt{r^3/(GM)}$ for the two orbits so $2\\pi$, $G$, and $M$ all cancel cleanly, then plug in $r_2 / r_1 = 2$:',
+        formula: 'T^2 \\propto r^3 \\implies \\frac{T_2}{T_1} = \\left(\\frac{r_2}{r_1}\\right)^{3/2}',
+        equations: [
+          '\\frac{T_2}{T_1} = 2^{3/2} = \\sqrt{2^3} = \\sqrt{8} = 2\\sqrt{2} \\approx 2.83',
+        ],
       },
       {
-        title: '(c) Speed ratio in elliptical transfer orbit',
-        explanation: 'By conservation of angular momentum at perigee and apogee ($r_p v_p = r_a v_a$):',
-        equation: '\\frac{v_p}{v_a} = \\frac{r_a}{r_p} = \\frac{r_2}{r_1} = 2.0',
+        title: '(c) Speed Ratio in Elliptical Transfer Orbit via Angular Momentum Conservation',
+        explanation:
+          'At closest approach ($r_p = r_1$) and furthest distance ($r_a = r_2$), velocity is perpendicular to the radius vector, so $m r_p v_p = m r_a v_a$. Cancel $m$ and solve for $v_p / v_a$:',
+        formula: 'm r_p v_p = m r_a v_a \\implies \\frac{v_p}{v_a} = \\frac{r_a}{r_p}',
+        visual: 'p10-elliptical-apsides',
+        equations: [
+          '\\frac{v_p}{v_a} = \\frac{r_2}{r_1} = \\frac{1.6 \\times 10^7\\text{ m}}{8.0 \\times 10^6\\text{ m}} = 2.0',
+        ],
       },
     ],
     finalAnswers: [

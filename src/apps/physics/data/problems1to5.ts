@@ -34,36 +34,45 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Principle',
             title: 'Split into Two Stages: Collision (Momentum) then Swing (Energy)',
             explanation:
-              'Never apply energy conservation across an inelastic impact because thermal energy and sound are lost as the dart embeds. Instead, use **conservation of linear momentum** during the instant of impact, then **conservation of mechanical energy** during the smooth swing upward.',
+              'Never apply energy conservation across an inelastic impact because thermal energy and sound are lost as the dart embeds. Instead, solve **backward** or **stage-by-stage**: use **conservation of linear momentum** across the brief impact, then **conservation of mechanical energy** across the smooth pendulum swing.',
+            formula:
+              '\\text{Stage 1 (Impact): } \\sum p_{\\text{before}} = \\sum p_{\\text{after}} \\qquad | \\qquad \\text{Stage 2 (Swing): } E_{k,\\text{bottom}} = \\Delta E_{p,\\text{top}}',
           },
           {
             id: '1a-2',
             phase: 'Substitution',
             title: 'Stage 1 — Conservation of Horizontal Momentum Across Impact',
             explanation:
-              'During the brief collision, no net horizontal external force acts on the dart–block system, so total horizontal momentum before impact equals total momentum immediately after:',
+              'During the tiny instant of impact, no net horizontal external force acts on the dart–block system. Identify the initial masses and velocities: dart has mass $m$ and speed $v_0$; block has mass $M_0$ and initial speed $u_2 = 0$. After sticking together, the combined mass $(m + M_0)$ moves at common speed $v_f$. Substitute into the momentum conservation law and isolate $v_0$:',
+            formula: 'm_1 u_1 + m_2 u_2 = (m_1 + m_2) v_f',
+            visual: 'p1-collision',
             equations: [
-              'p_{\\text{before}} = p_{\\text{after}} \\implies m v_0 = (m + M_0) v_f',
+              'm v_0 + M_0(0) = (m + M_0) v_f',
+              'm v_0 = (m + M_0) v_f',
               'v_0 = \\frac{m + M_0}{m}\\,v_f',
             ],
+            note: 'We now have $v_0$ in terms of $v_f$. Next, we use the swing geometry and energy conservation to find $v_f$.',
           },
           {
             id: '1a-3',
             phase: 'Concept',
-            title: 'Stage 2 — Geometry of the Vertical Rise $h$',
+            title: 'Stage 2a — Right-Triangle Geometry for Vertical Height Rise $h$',
             explanation:
-              'At the lowest point, the block is a distance $\\ell$ below the pivot. At angle $\\theta_{\\max}$, its vertical distance below the pivot is $\\ell\\cos\\theta_{\\max}$, so its vertical height gain is:',
-            equations: ['h = \\ell - \\ell\\cos\\theta_{\\max} = \\ell(1 - \\cos\\theta_{\\max})'],
+              'At the lowest point, the block hangs a full cord length $\\ell$ below the pivot. When the cord swings out to angle $\\theta_{\\max}$, drop a horizontal line to the vertical axis to form a right triangle of hypotenuse $\\ell$: the adjacent vertical leg below the pivot is $\\ell\\cos\\theta_{\\max}$. Subtract this from the full length $\\ell$ to get the vertical rise $h$:',
+            formula: 'h = \\ell - y = \\ell - \\ell\\cos\\theta_{\\max}',
+            visual: 'p1-swing-geometry',
+            equations: ['h = \\ell(1 - \\cos\\theta_{\\max})'],
           },
           {
             id: '1a-4',
             phase: 'Evaluation',
-            title: 'Apply Conservation of Mechanical Energy to the Swing',
+            title: 'Stage 2b — Conservation of Mechanical Energy During the Swing',
             explanation:
-              'Cord tension always acts perpendicular to the circular path ($W_T = T s\\cos 90^\\circ = 0$), so all kinetic energy just after impact converts into gravitational potential energy at the top:',
+              'Once the dart is embedded, only gravity and cord tension act. Cord tension is always perpendicular to the circular path ($W_T = T s\\cos 90^\\circ = 0$), so total mechanical energy is conserved. Set kinetic energy at the bottom equal to gravitational potential energy gained at the highest point (where $v = 0$), substitute $M_{\\text{tot}} = m + M_0$ and $h = \\ell(1 - \\cos\\theta_{\\max})$, cancel $(m + M_0)$, and solve for $v_f$:',
+            formula: 'E_k = \\Delta E_p \\implies \\frac{1}{2} M_{\\text{tot}} v_f^2 = M_{\\text{tot}} g h',
             equations: [
-              'E_{k,\\text{bottom}} = \\Delta E_{p,\\text{top}}',
-              '\\frac{1}{2}(m + M_0)v_f^2 = (m + M_0)g\\ell(1 - \\cos\\theta_{\\max})',
+              '\\frac{1}{2}(m + M_0)v_f^2 = (m + M_0)g\\,\\ell(1 - \\cos\\theta_{\\max})',
+              '\\frac{1}{2} v_f^2 = g\\ell(1 - \\cos\\theta_{\\max}) \\implies v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})',
               'v_f = \\sqrt{2g\\ell(1 - \\cos\\theta_{\\max})}',
             ],
             note: 'Notice that the combined mass $(m + M_0)$ cancels cleanly from both sides of the swing energy equation.',
@@ -71,9 +80,10 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '1a-5',
             phase: 'Result',
-            title: 'Substitute $v_f$ Back into Momentum Conservation',
+            title: 'Combine Stage 1 and Stage 2 to Solve for $v_0$',
             explanation:
-              'Substitute $v_f$ into $v_0 = \\frac{m+M_0}{m}v_f$ to obtain the dart’s launch speed purely in terms of the allowed variables:',
+              'Substitute our swing expression $v_f = \\sqrt{2g\\ell(1 - \\cos\\theta_{\\max})}$ back into the Stage 1 momentum equation $v_0 = \\frac{m+M_0}{m}v_f$:',
+            formula: 'v_0 = \\frac{m + M_0}{m}\\,v_f',
             equations: ['v_0 = \\frac{m + M_0}{m}\\sqrt{2g\\ell(1 - \\cos\\theta_{\\max})}'],
           },
         ],
@@ -88,29 +98,37 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '1b-1',
             phase: 'Principle',
-            title: 'Circular Motion at the Lowest Point of the Swing',
+            title: 'Newton’s Second Law for Circular Motion at the Bottom of the Arc',
             explanation:
-              'With negligible air resistance, the block returns to the bottom with the same speed $v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$. At the bottom, tension $T$ pulls upward toward the center and weight $(m+M_0)g$ pulls downward. By IB SL circular motion ($F_{\\text{net}} = F_c = \\frac{mv^2}{r}$):',
-            equations: ['T - (m + M_0)g = \\frac{(m + M_0)v_f^2}{\\ell}'],
+              'With negligible air resistance, the block swings back to the lowest point with the same speed $v_f$ (where $v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$). Look at the forces along the radial (vertical) line: tension $T$ pulls **upward toward the pivot**, while weight $(m+M_0)g$ pulls **downward away from the pivot**. Because the block is moving along a circle of radius $r = \\ell$, the net inward force must equal the centripetal force:',
+            formula: 'F_{\\text{net, toward center}} = F_c = \\frac{M_{\\text{tot}} v^2}{r}',
+            visual: 'p1-bottom-fbd',
+            equations: [
+              'T - (m + M_0)g = \\frac{(m + M_0)v_f^2}{\\ell}',
+              'T = (m + M_0)g + \\frac{(m + M_0)v_f^2}{\\ell}',
+            ],
           },
           {
             id: '1b-2',
             phase: 'Substitution',
-            title: 'Substitute $v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$',
+            title: 'Substitute $v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$ and Cancel $\\ell$',
             explanation:
-              'Plug in $v_f^2$ and cancel $\\ell$ to simplify the centripetal term:',
+              'Replace $v_f^2$ directly using our Part (a) energy result, cancel the cord length $\\ell$ from numerator and denominator, and factor out the common weight $(m + M_0)g$:',
+            formula: 'v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})',
             equations: [
               'T = (m + M_0)g + \\frac{(m + M_0)\\cdot 2g\\ell(1 - \\cos\\theta_{\\max})}{\\ell}',
+              'T = (m + M_0)g + 2(m + M_0)g(1 - \\cos\\theta_{\\max})',
               'T = (m + M_0)g\\bigl[1 + 2(1 - \\cos\\theta_{\\max})\\bigr]',
             ],
           },
           {
             id: '1b-3',
             phase: 'Result',
-            title: 'Simplify the Tension Expression',
-            explanation: 'Combine the constants inside the brackets:',
+            title: 'Expand and Combine Terms Inside the Brackets',
+            explanation:
+              'Distribute the $2$ inside the brackets ($1 + 2 - 2\\cos\\theta_{\\max} = 3 - 2\\cos\\theta_{\\max}$) to get the clean final result:',
             equations: ['T = (m + M_0)g(3 - 2\\cos\\theta_{\\max})'],
-            note: 'Sanity check: if $\\theta_{\\max} = 0^\\circ$ (hanging at rest), $\\cos 0^\\circ = 1 \\implies T = (m+M_0)g$. If $\\theta_{\\max} = 90^\\circ$, $T = 3(m+M_0)g$.',
+            note: 'Sanity check: if $\\theta_{\\max} = 0^\\circ$ (hanging at rest), $\\cos 0^\\circ = 1 \\implies T = (m+M_0)g$. If $\\theta_{\\max} = 90^\\circ$, $\\cos 90^\\circ = 0 \\implies T = 3(m+M_0)g$.',
           },
         ],
         finalAnswer: 'T = (m + M_0)g(3 - 2\\cos\\theta_{\\max})',
@@ -126,20 +144,25 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Concept',
             title: 'Method A (Simplest IB Lab): Horizontal Projectile Launch',
             explanation:
-              'Fire the dart horizontally from a known tabletop height $H$ above the floor (measured with the **meter stick**) and measure the horizontal landing range $R$ on the floor. No stopwatch is needed!',
+              'Fire the dart horizontally from a measured tabletop height $H$ above the floor (using the **meter stick**) and measure the horizontal landing range $R$ on the floor. Split motion into independent vertical SUVAT ($u_y = 0, a_y = g$) and constant horizontal speed ($a_x = 0$). No stopwatch reaction-time error!',
+            formula: 's_y = u_y t + \\frac{1}{2} a_y t^2 \\qquad \\text{and} \\qquad s_x = v_0 t',
+            visual: 'p8-projectile-split',
             equations: [
-              '\\text{Vertical SUVAT } (u_y = 0): \\quad H = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
-              '\\text{Horizontal } (a_x = 0): \\quad R = v_0 t \\implies v_0 = R\\sqrt{\\frac{g}{2H}}',
+              '\\text{Vertical } (u_y = 0): \\quad H = 0 + \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
+              '\\text{Horizontal } (a_x = 0): \\quad R = v_0 t \\implies v_0 = \\frac{R}{t} = R\\sqrt{\\frac{g}{2H}}',
             ],
           },
           {
             id: '1c-2',
             phase: 'Concept',
-            title: 'Method B (Using the Spring): Calibrate $k$, then Use Energy',
+            title: 'Method B (Using the Spring): Calibrate $k$, then Use Momentum + Elastic Energy',
             explanation:
-              'Hang known masses $m_i$ from the **spring** and measure static extensions $\\Delta x_i$ with the meter stick. Plot $m_i g$ vs. $\\Delta x_i$; the slope gives $k$. Then mount the spring horizontally, fire the dart into a block attached to the spring, measure max compression $x_{\\max}$, and apply momentum + elastic energy conservation:',
+              'First calibrate the spring using Hooke’s law: hang known masses $m_i$ from the **spring**, measure static extensions $\\Delta x_i$, and take the slope of $m_i g$ vs. $\\Delta x_i$ to get $k$. Next, mount the spring horizontally, fire the dart into a block attached to the spring, measure maximum compression $x_{\\max}$, and apply momentum conservation followed by elastic energy conservation:',
+            formula:
+              'F = k\\Delta x, \\qquad m v_0 = (m + M_0)v_f, \\qquad \\frac{1}{2}(m+M_0)v_f^2 = \\frac{1}{2}k x_{\\max}^2',
             equations: [
-              '\\frac{1}{2}(m+M_0)v_f^2 = \\frac{1}{2}k x_{\\max}^2 \\implies v_0 = \\frac{m+M_0}{m}\\sqrt{\\frac{k}{m+M_0}}\\,x_{\\max}',
+              'v_f = \\sqrt{\\frac{k}{m + M_0}}\\,x_{\\max}',
+              'v_0 = \\frac{m + M_0}{m}\\,v_f = \\frac{m + M_0}{m}\\sqrt{\\frac{k}{m + M_0}}\\,x_{\\max}',
             ],
           },
           {
@@ -147,7 +170,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Concept',
             title: 'Control Uncertainties for Full IB Lab Marks',
             explanation:
-              'Repeat at least 5 trials to calculate a mean and reduce random uncertainty, verify the gun barrel is level using the protractor, and avoid human reaction-time error from a stopwatch.',
+              'Repeat at least 5 trials to calculate a mean range $\\bar{R}$ and reduce random uncertainty, verify the gun barrel is strictly horizontal ($0^\\circ$) using the protractor, and avoid human reaction-time uncertainty from a handheld stopwatch.',
           },
         ],
         finalAnswer:
@@ -280,38 +303,46 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '2-1d-1',
             phase: 'Principle',
-            title: 'Why SUVAT Cannot Be Used Here',
+            title: 'Start with Newton’s Second Law — Why SUVAT Fails Here',
             explanation:
-              'Because the retarding force $F = -bv$ shrinks as the dart slows down, the acceleration $a = -\\frac{b}{m}v$ is **not constant**. This is a great place for one short, clean calculus step using $v = \\frac{dx}{dt}$!',
-            equations: ['F_{\\text{net}} = ma \\implies m\\frac{dv}{dt} = -b\\,v = -b\\frac{dx}{dt}'],
+              'Because the retarding force $F = -bv$ shrinks continuously as the dart slows down, acceleration $a = -\\frac{b}{m}v$ is **not constant**, so SUVAT cannot be used. Instead, substitute $a = \\frac{dv}{dt}$ and $v = \\frac{dx}{dt}$ directly into Newton’s Second Law:',
+            formula: 'F_{\\text{net}} = m a \\qquad \\text{with } a = \\frac{dv}{dt} \\text{ and } v = \\frac{dx}{dt}',
+            visual: 'p2-linear-drag',
+            equations: [
+              'm\\frac{dv}{dt} = -b\\,v',
+              'm\\frac{dv}{dt} = -b\\frac{dx}{dt}',
+            ],
           },
           {
             id: '2-1d-2',
             phase: 'Integral Setup',
-            title: 'Cancel $dt$ — Velocity and Position Are Simply Proportional!',
+            title: 'Cancel $dt$ — Tiny Changes in Speed and Position Are Proportional',
             explanation:
-              'Since $v = \\frac{dx}{dt}$, both sides are time derivatives. Multiplying by $dt$ gives a super simple direct relationship between a tiny change in speed $dv$ and a tiny step forward $dx$:',
-            equations: ['m\\,dv = -b\\,dx'],
-            note: 'No messy exponentials or logarithms needed—just add up all the tiny changes from start to stop!',
+              'Both sides are derivatives with respect to time $t$. Multiplying through by $dt$ eliminates time completely and relates each tiny speed drop $dv$ directly to each tiny step forward $dx$:',
+            formula: 'm\\,dv = -b\\,dx',
+            equations: ['\\int_{v_i}^{v_f} m\\,dv = \\int_{x_i}^{x_f} (-b)\\,dx'],
+            note: 'No messy exponentials or logarithms needed—just add up all tiny changes from entry to stop!',
           },
           {
             id: '2-1d-3',
             phase: 'Evaluation',
-            title: 'Sum (Integrate) from Entry $(v = v_0, x = 0)$ to Stop $(v = 0, x = x_{\\max})$',
+            title: 'Evaluate the Definite Integrals from Entry to Stop',
             explanation:
-              'Adding up all changes $dv$ from $v_0$ to $0$ gives $(0 - v_0) = -v_0$, and adding up $dx$ from $0$ to $x_{\\max}$ gives $x_{\\max}$:',
+              'Plug in the boundary limits: at entry, $x_i = 0$ and $v_i = v_0$; at full stop, $x_f = x_{\\max}$ and $v_f = 0$. Since $m$ and $b$ are constants, pull them outside the integrals:',
+            formula: '\\int_{a}^{b} du = b - a',
             equations: [
               'm\\int_{v_0}^{0} dv = -b\\int_{0}^{x_{\\max}} dx',
-              'm(0 - v_0) = -b\\,x_{\\max} \\implies -mv_0 = -b\\,x_{\\max}',
+              'm(0 - v_0) = -b(x_{\\max} - 0)',
+              '-m v_0 = -b\\,x_{\\max}',
             ],
           },
           {
             id: '2-1d-4',
             phase: 'Result',
-            title: 'Solve for Maximum Penetration Distance $x_{\\max}$',
-            explanation: 'Divide both sides by $-b$:',
+            title: 'Divide by $-b$ to Isolate $x_{\\max}$',
+            explanation: 'Cancel the minus signs and divide both sides by $b$:',
             equations: ['x_{\\max} = \\frac{mv_0}{b}'],
-            note: 'Unit check: $\\frac{\\text{kg}\\cdot\\text{m s}^{-1}}{\\text{kg s}^{-1}} = \\text{m}$. Doubling $v_0$ doubles the penetration depth.',
+            note: 'Unit check: $\\frac{\\text{kg}\\cdot\\text{m s}^{-1}}{\\text{kg s}^{-1}} = \\text{m}$. Doubling $v_0$ doubles $x_{\\max}$ (linear scaling, unlike constant friction where $x \\propto v_0^2$).',
           },
         ],
         finalAnswer: 'x_{\\max} = \\frac{mv_0}{b}',
@@ -327,27 +358,31 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Principle',
             title: 'Shell Result: Only Mass Inside Radius $r$ Pulls on the Ball',
             explanation:
-              'By symmetry of a uniform sphere, all the spherical shells **outside** radius $r$ cancel out completely. Only the inner sphere of radius $r$ pulls the ball toward the planet’s center.',
+              'By symmetry of a uniform spherical planet, the gravitational pulls from all mass in the outer shell ($r$ to $R$) cancel out identically to zero. Only the inner sphere of radius $r$ acts on the ball, pulling it as if its entire enclosed mass $M_{\\text{enc}}$ were concentrated at the center:',
+            formula: 'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2} \\quad (\\text{minus sign} = \\text{inward toward } r = 0)',
+            visual: 'p2-shell-sphere',
           },
           {
             id: '2-2a-2',
             phase: 'Substitution',
-            title: 'Find the Enclosed Mass Using Density $\\rho = M/V$',
+            title: 'Express Enclosed Mass $M_{\\text{enc}}$ Using Density and Sphere Volume',
             explanation:
-              'Using the volume of a sphere $V = \\frac{4}{3}\\pi r^3$ and uniform density $\\rho$:',
-            equations: ['M_{\\text{enc}} = \\rho V = \\frac{4}{3}\\pi\\rho r^3'],
+              'Relate mass to uniform density $\\rho$ and the volume of the inner sphere of radius $r$:',
+            formula: 'M = \\rho V \\qquad \\text{and} \\qquad V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3',
+            equations: ['M_{\\text{enc}} = \\rho\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{4}{3}\\pi\\rho r^3'],
           },
           {
             id: '2-2a-3',
             phase: 'Evaluation',
-            title: 'Substitute $M_{\\text{enc}}$ into IB SL Universal Gravitation',
+            title: 'Substitute $M_{\\text{enc}}$ into Universal Gravitation and Simplify $r^3 / r^2$',
             explanation:
-              'Apply $F_g = \\frac{GM_{\\text{enc}}m}{r^2}$ (with a minus sign because gravity pulls radially inward toward $r = 0$):',
+              'Plug $M_{\\text{enc}} = \\frac{4}{3}\\pi\\rho r^3$ into $F(r) = -\\frac{G M_{\\text{enc}} m}{r^2}$ and cancel $r^2$:',
+            formula: 'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2}',
             equations: [
-              'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2} = -\\frac{G\\left(\\frac{4}{3}\\pi\\rho r^3\\right)m}{r^2}',
-              'F(r) = -\\frac{4}{3}\\pi G\\rho m r',
+              'F(r) = -\\frac{G\\left(\\frac{4}{3}\\pi\\rho r^3\\right)m}{r^2}',
+              'F(r) = -\\frac{4}{3}\\pi G\\rho m \\cdot \\frac{r^3}{r^2} = -\\frac{4}{3}\\pi G\\rho m r',
             ],
-            note: 'Notice $F \\propto -r$ matches Hooke’s law ($F = -kx$)—so a ball dropped down the tunnel executes Simple Harmonic Motion!',
+            note: 'Notice $F \\propto -r$ has the exact same form as Hooke’s law ($F = -kx$)—so a ball dropped down the tunnel executes Simple Harmonic Motion!',
           },
         ],
         finalAnswer: 'F(r) = -\\frac{4}{3}\\pi G\\rho m r \\quad (0 \\le r \\le R)',
@@ -361,18 +396,22 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '2-2b-1',
             phase: 'Concept',
-            title: 'Region 1 — Inside the Planet ($0 \\le r \\le R$): Straight Line',
+            title: 'Region 1 — Inside the Planet ($0 \\le r \\le R$): Linear Growth to Peak $F_R$',
             explanation:
-              'Inside the planet, $|F(r)| = \\frac{4}{3}\\pi G\\rho m r$ increases **linearly** from $F(0) = 0$ at the center to a maximum value $F_R = \\frac{GMm}{R^2}$ at the surface $r = R$.',
+              'From Mech 2(a), the force magnitude grows linearly from $0$ at the center to its peak surface value $F_R = \\frac{GMm}{R^2}$ at $r = R$:',
+            formula: '|F(r)| = F_R\\left(\\frac{r}{R}\\right) \\quad (0 \\le r \\le R)',
+            equations: ['|F(0)| = 0, \\qquad |F(0.5R)| = 0.5 F_R, \\qquad |F(R)| = F_R'],
           },
           {
             id: '2-2b-2',
             phase: 'Concept',
-            title: 'Region 2 — Outside the Planet ($r \\ge R$): Inverse-Square Curve',
+            title: 'Region 2 — Outside the Planet ($r \\ge R$): Inverse-Square Decay',
             explanation:
-              'Outside the planet, all of the planet’s mass $M$ is enclosed, so standard IB SL gravitation gives $|F(r)| = \\frac{GMm}{r^2} = F_R\\left(\\frac{R}{r}\\right)^2$:',
+              'Outside the planet, the entire planet mass $M$ is enclosed, so Newton’s universal gravitation gives an inverse-square decay. Compute exact reference points at $2R, 3R, 4R, 5R$:',
+            formula: '|F(r)| = \\frac{GMm}{r^2} = F_R\\left(\\frac{R}{r}\\right)^2 \\quad (r \\ge R)',
             equations: [
-              '|F(2R)| = \\frac{1}{4}F_R, \\quad |F(3R)| = \\frac{1}{9}F_R, \\quad |F(4R)| = \\frac{1}{16}F_R, \\quad |F(5R)| = \\frac{1}{25}F_R',
+              '|F(2R)| = F_R\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}F_R, \\qquad |F(3R)| = \\frac{1}{9}F_R',
+              '|F(4R)| = \\frac{1}{16}F_R, \\qquad |F(5R)| = \\frac{1}{25}F_R',
             ],
           },
           {
@@ -380,7 +419,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Diagram',
             title: 'Sketch of $F(r)$ from $r = 0$ to $r = 5R$',
             explanation:
-              'Plot a straight diagonal line from $(0,0)$ to $(R, F_R)$ (or $-F_R$ if signed), joined smoothly at $r = R$ to a $1/r^2$ curve approaching zero:',
+              'Join the straight diagonal segment from $(0,0)$ to $(R, F_R)$ to the smooth $1/r^2$ hyperbola approaching zero asymptotically as $r \\to \\infty$:',
             diagramType: 'sketch-p2',
           },
         ],
@@ -515,17 +554,21 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '3b-1',
             phase: 'Principle',
-            title: 'Apply IB SL Newton’s Second Law ($F_{\\text{net}} = ma$)',
+            title: 'Write Newton’s Second Law for the Falling Ball',
             explanation:
-              'Taking downward as positive, the net force on the falling ball is $F_{\\text{net}} = mg - bv^2$, giving:',
-            equations: ['a = \\frac{F_{\\text{net}}}{m} = g - \\frac{b}{m}v^2'],
+              'Choose **downward as positive** (the direction of motion). The downward weight is $+mg$ and upward air drag is $-bv^2$. Divide by $m$ to express $a$ explicitly as a function of speed $v$:',
+            formula: 'F_{\\text{net}} = m a \\implies a = \\frac{F_{\\text{down}} - F_{\\text{up}}}{m}',
+            equations: [
+              'm a = mg - bv^2',
+              'a = \\frac{mg - bv^2}{m} = g - \\frac{b}{m}v^2',
+            ],
           },
           {
             id: '3b-2',
             phase: 'Result',
-            title: 'Acceleration Decreases from $g$ to $0$',
+            title: 'Trace What Happens as Speed $v$ Increases',
             explanation:
-              'As the ball falls, its speed $v$ increases, so the upward drag $bv^2$ increases while weight $mg$ stays constant. Therefore the net downward force $mg - bv^2$ shrinks, and the magnitude of acceleration **decreases** continuously from $g$ down to $0$ at terminal speed.',
+              'At release ($v = 0$), drag is zero so $a = g$. As the ball accelerates downward, $v$ increases, causing the subtracted term $\\frac{b}{m}v^2$ to grow while $g$ stays constant. Therefore the magnitude of acceleration **decreases** smoothly from $g$ down to $0$ at terminal speed.',
           },
         ],
         finalAnswer: '\\text{Decreases — as } v \\text{ rises, } bv^2 \\text{ grows, so } a = g - \\frac{b}{m}v^2 \\to 0.',
@@ -539,10 +582,14 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '3c-1',
             phase: 'Principle',
-            title: 'Replace $a$ with $\\frac{dv}{dt}$ in Newton’s Second Law',
+            title: 'Substitute $a = \\frac{dv}{dt}$ into Newton’s Second Law',
             explanation:
-              'Acceleration is simply the rate of change of velocity, $a = \\frac{dv}{dt}$. Substituting this into $ma = mg - bv^2$ immediately gives the required differential equation (no solving needed!):',
-            equations: ['m\\frac{dv}{dt} = mg - bv^2 \\qquad \\text{or} \\qquad \\frac{dv}{dt} = g - \\frac{b}{m}v^2'],
+              'Acceleration is the time rate of change of velocity, $a = \\frac{dv}{dt}$. Replace $a$ in $ma = mg - bv^2$ to form the differential equation (the question says **do NOT solve**—stop here!):',
+            formula: 'F_{\\text{net}} = m a = m\\frac{dv}{dt}',
+            equations: [
+              'm\\frac{dv}{dt} = mg - bv^2',
+              '\\text{or equivalently: } \\quad \\frac{dv}{dt} = g - \\frac{b}{m}v^2',
+            ],
           },
         ],
         finalAnswer: 'm\\frac{dv}{dt} = mg - bv^2',
@@ -556,18 +603,26 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '3d-1',
             phase: 'Principle',
-            title: 'At Terminal Speed, Net Force and Acceleration Are Zero',
+            title: 'Set Net Force and Acceleration Equal to Zero at Terminal Speed',
             explanation:
-              'Terminal speed is reached when speed becomes constant ($a = \\frac{dv}{dt} = 0$), meaning upward drag exactly balances downward weight:',
-            equations: ['F_{\\text{net}} = 0 \\implies mg - b v_t^2 = 0 \\implies b v_t^2 = mg'],
+              'At terminal speed $v = v_t$, velocity stops changing ($a = \\frac{dv}{dt} = 0$). That means upward quadratic drag has grown until it exactly balances downward weight:',
+            formula: 'F_{\\text{net}} = 0 \\implies F_{\\text{drag}} = F_{\\text{gravity}}',
+            visual: 'p3-fbd-falling',
+            equations: [
+              'mg - b v_t^2 = 0',
+              'b v_t^2 = mg',
+            ],
           },
           {
             id: '3d-2',
             phase: 'Result',
-            title: 'Solve for $v_t$',
-            explanation: 'Divide by $b$ and take the positive square root:',
-            equations: ['v_t = \\sqrt{\\frac{mg}{b}}'],
-            note: 'Heavier balls of the same size (same $b$) have a higher terminal speed ($v_t \\propto \\sqrt{m}$).',
+            title: 'Divide by $b$ and Take the Square Root',
+            explanation: 'Isolate $v_t^2$, then take the positive root since speed is positive:',
+            equations: [
+              'v_t^2 = \\frac{mg}{b}',
+              'v_t = \\sqrt{\\frac{mg}{b}}',
+            ],
+            note: 'Heavier balls of the same cross-sectional area (same $b$) reach a higher terminal speed ($v_t \\propto \\sqrt{m}$).',
           },
         ],
         finalAnswer: 'v_t = \\sqrt{\\frac{mg}{b}}',
@@ -583,16 +638,19 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Principle',
             title: 'Use IB SL Conservation of Energy (No Calculus Integral Needed!)',
             explanation:
-              'We do NOT need to integrate the complicated drag force! By conservation of energy, initial gravitational potential energy splits into final kinetic energy plus thermal energy dissipated by air drag:',
-            equations: ['E_{p,\\text{top}} = E_{k,\\text{bottom}} + E_{\\text{diss}}'],
+              'You do **not** need to integrate $bv^2$ over distance! Compare only the start (height $h$, speed $0$) and the bottom (height $0$, terminal speed $v_t$). Any missing mechanical energy was dissipated as heat into the air:',
+            formula: 'E_{p,\\text{top}} = E_{k,\\text{bottom}} + E_{\\text{diss}} \\implies E_{\\text{diss}} = mgh - \\frac{1}{2}m v_t^2',
+            visual: 'p3-energy-bar',
           },
           {
             id: '3e-2',
             phase: 'Substitution',
-            title: 'Plug in $E_p = mgh$ and $E_k = \\frac{1}{2}mv_t^2$',
-            explanation: 'Rearrange for $E_{\\text{diss}}$ and substitute $v_t^2 = \\frac{mg}{b}$ from part (d):',
+            title: 'Substitute $v_t^2 = \\frac{mg}{b}$ from Part (d) and Simplify',
+            explanation:
+              'Since the problem asks for the answer in terms of $m, g, h, b$, replace $v_t^2$ directly using Part (d):',
+            formula: 'v_t^2 = \\frac{mg}{b}',
             equations: [
-              'E_{\\text{diss}} = mgh - \\frac{1}{2}mv_t^2 = mgh - \\frac{1}{2}m\\left(\\frac{mg}{b}\\right)',
+              'E_{\\text{diss}} = mgh - \\frac{1}{2}m\\left(\\frac{mg}{b}\\right)',
               'E_{\\text{diss}} = mgh - \\frac{m^2 g}{2b}',
             ],
           },
@@ -705,11 +763,14 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '4a-1',
             phase: 'Principle',
-            title: 'Use IB SL Average Acceleration ($a_{\\text{avg}} = \\Delta v / \\Delta t$)',
+            title: 'Read Signed Velocities from the Graph & Apply Average Acceleration',
             explanation:
-              'Read the signed initial velocity $u$ and final velocity $v$ directly off the $v(t)$ graph—keep the negative sign after rebound!',
+              'Read the velocities at the start and end of contact directly off the $v(t)$ graph: $u = +0.22\\text{ m s}^{-1}$ at $t_1 = 0.33\\text{ s}$ and $v = -0.18\\text{ m s}^{-1}$ at $t_2 = 0.37\\text{ s}$. Keep the negative sign after rebound because the cart reversed direction!',
+            formula: 'a_{\\text{avg}} = \\frac{\\Delta v}{\\Delta t} = \\frac{v - u}{t_2 - t_1}',
+            visual: 'p4-rebound-vectors',
             equations: [
-              'a_{\\text{avg}} = \\frac{v - u}{t_2 - t_1} = \\frac{-0.18 - (+0.22)}{0.37 - 0.33}',
+              '\\Delta v = v - u = (-0.18) - (+0.22) = -0.40\\text{ m s}^{-1}',
+              '\\Delta t = t_2 - t_1 = 0.37 - 0.33 = 0.04\\text{ s}',
               'a_{\\text{avg}} = \\frac{-0.40\\text{ m s}^{-1}}{0.04\\text{ s}} = -10\\text{ m s}^{-2}',
             ],
             note: 'The minus sign confirms the acceleration is directed away from the force sensor (opposite the initial velocity).',
@@ -725,11 +786,14 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '4b-1',
             phase: 'Principle',
-            title: 'Impulse Equals Area Under the Force–Time Graph',
+            title: 'Impulse Equals the Area Under the Force–Time Graph',
             explanation:
-              'By the IB SL impulse–momentum theorem, $|\\Delta p| = |J| = \\text{Area under } F(t) = \\int_{t_1}^{t_2} F(t)\\,dt$. Since the pulse is a clean triangle of base $\\Delta t = 0.04\\text{ s}$ and height $F_{\\max} = 40\\text{ N}$:',
+              'By the IB SL impulse–momentum theorem, the magnitude of momentum change $|\\Delta p|$ equals the impulse $|J|$, which is the geometric area under the $F(t)$ pulse. Here the pulse is a symmetric triangle with base $\\Delta t = 0.37 - 0.33 = 0.04\\text{ s}$ and peak height $F_{\\max} = 40\\text{ N}$:',
+            formula: '|\\Delta p| = |J| = \\int_{t_1}^{t_2} F(t)\\,dt = \\text{Area}_{\\triangle} = \\frac{1}{2}\\times \\text{base} \\times \\text{height}',
+            visual: 'p4-triangle-impulse',
             equations: [
-              '|\\Delta p| = |J| = \\frac{1}{2}\\times \\text{base} \\times \\text{height} = \\frac{1}{2}(0.04\\text{ s})(40\\text{ N}) = 0.80\\text{ N s}',
+              '|\\Delta p| = \\frac{1}{2}(0.04\\text{ s})(40\\text{ N})',
+              '|\\Delta p| = (0.02)(40) = 0.80\\text{ N s} = 0.80\\text{ kg m s}^{-1}',
             ],
             note: 'Notice how the integral $\\int F\\,dt$ is just a triangle area formula here!',
           },
@@ -744,11 +808,12 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '4c-1',
             phase: 'Evaluation',
-            title: 'Combine $|\\Delta p| = m|\\Delta v|$ with Parts (a) and (b)',
+            title: 'Rearrange $|\\Delta p| = m|\\Delta v|$ to Solve for Mass $m$',
             explanation:
-              'We know $|\\Delta p| = 0.80\\text{ kg m s}^{-1}$ and $|\\Delta v| = |-0.18 - 0.22| = 0.40\\text{ m s}^{-1}$, so solve directly for $m$:',
+              'From Part (b) we have $|\\Delta p| = 0.80\\text{ kg m s}^{-1}$, and from Part (a) we have $|\\Delta v| = |-0.40| = 0.40\\text{ m s}^{-1}$. Divide $|\\Delta p|$ by $|\\Delta v|$:',
+            formula: '|\\Delta p| = m|\\Delta v| \\implies m = \\frac{|\\Delta p|}{|\\Delta v|}',
             equations: [
-              'm = \\frac{|\\Delta p|}{|\\Delta v|} = \\frac{0.80\\text{ kg m s}^{-1}}{0.40\\text{ m s}^{-1}} = 2.0\\text{ kg}',
+              'm = \\frac{0.80\\text{ kg m s}^{-1}}{0.40\\text{ m s}^{-1}} = 2.0\\text{ kg}',
             ],
           },
         ],
@@ -762,20 +827,23 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '4d-1',
             phase: 'Substitution',
-            title: 'Compute Initial and Final Kinetic Energy ($E_k = \\frac{1}{2}mv^2$)',
+            title: 'Compute Initial and Final Kinetic Energies Separately',
             explanation:
-              'Use $m = 2.0\\text{ kg}$ with the pre-collision speed $0.22\\text{ m s}^{-1}$ and post-collision speed $0.18\\text{ m s}^{-1}$:',
+              'Substitute $m = 2.0\\text{ kg}$ along with the approach speed $u = 0.22\\text{ m s}^{-1}$ and rebound speed $|v| = 0.18\\text{ m s}^{-1}$ into the kinetic energy formula:',
+            formula: 'E_k = \\frac{1}{2} m v^2',
             equations: [
-              'E_{k,i} = \\frac{1}{2}(2.0)(0.22)^2 = 0.0484\\text{ J}',
-              'E_{k,f} = \\frac{1}{2}(2.0)(-0.18)^2 = 0.0324\\text{ J}',
+              'E_{k,i} = \\frac{1}{2}(2.0)(0.22)^2 = (1.0)(0.0484) = 0.0484\\text{ J}',
+              'E_{k,f} = \\frac{1}{2}(2.0)(-0.18)^2 = (1.0)(0.0324) = 0.0324\\text{ J}',
             ],
           },
           {
             id: '4d-2',
             phase: 'Result',
-            title: 'Subtract to Find Energy Lost',
-            explanation: 'The mechanical energy dissipated as heat and sound is:',
-            equations: ['E_{\\text{lost}} = E_{k,i} - E_{k,f} = 0.0484 - 0.0324 = 0.016\\text{ J}'],
+            title: 'Subtract Final From Initial to Find Energy Dissipated',
+            explanation:
+              'The difference between initial and final kinetic energy was lost as heat and sound during the impact:',
+            formula: 'E_{\\text{lost}} = E_{k,i} - E_{k,f}',
+            equations: ['E_{\\text{lost}} = 0.0484 - 0.0324 = 0.016\\text{ J}'],
           },
         ],
         finalAnswer: 'E_{\\text{lost}} = 0.016\\text{ J}',
@@ -891,17 +959,24 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '5a-1',
             phase: 'Substitution',
-            title: 'Use the Given Disk Formula $I_{\\text{disk}} = \\frac{1}{2}Mr^2$ for One Tire',
+            title: 'Find the Rotational Inertia of One Solid-Disk Tire',
             explanation:
-              'Each tire has mass $M = \\frac{m}{4}$ and radius $r$:',
-            equations: ['I_{\\text{1 tire}} = \\frac{1}{2}\\left(\\frac{m}{4}\\right)r^2 = \\frac{1}{8}mr^2'],
+              'The problem gives the solid-disk inertia formula $I_{\\text{disk}} = \\frac{1}{2}MR^2$. Substitute one tire’s mass $M = \\frac{m}{4}$ and radius $R = r$:',
+            formula: 'I_{\\text{disk}} = \\frac{1}{2} M R^2',
+            equations: [
+              'I_{\\text{1 tire}} = \\frac{1}{2}\\left(\\frac{m}{4}\\right)r^2 = \\frac{1}{8}mr^2',
+            ],
           },
           {
             id: '5a-2',
             phase: 'Result',
-            title: 'Multiply by 4 Tires',
-            explanation: 'Since all four tires are identical and rotate at the same angular speed $\\omega = v/r$:',
-            equations: ['I_{\\text{tot}} = 4 \\times \\frac{1}{8}mr^2 = \\frac{1}{2}mr^2'],
+            title: 'Sum Over All Four Identical Tires',
+            explanation:
+              'Rotational inertia is additive for bodies spinning at the same angular speed $\\omega = v/r$, so multiply by $4$:',
+            formula: 'I_{\\text{tot}} = 4 \\times I_{\\text{1 tire}}',
+            equations: [
+              'I_{\\text{tot}} = 4\\left(\\frac{1}{8}mr^2\\right) = \\frac{4}{8}mr^2 = \\frac{1}{2}mr^2',
+            ],
           },
         ],
         finalAnswer: 'I_{\\text{tot}} = \\frac{1}{2}mr^2',
@@ -914,26 +989,38 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '5b-1',
             phase: 'Principle',
-            title: 'Apply Conservation of Mechanical Energy',
+            title: 'Include Total Mass ($2m$) in Conservation of Mechanical Energy',
             explanation:
-              'Don’t forget the total mass is $M_{\\text{tot}} = m + 4(m/4) = 2m$! At the top, energy is purely gravitational potential energy $E_p = (2m)gh$. At the bottom, it splits into translational kinetic energy of the whole cart plus rotational kinetic energy of the four tires:',
-            equations: ['2mgh = \\frac{1}{2}(2m)v^2 + \\frac{1}{2}I_{\\text{tot}}\\omega^2'],
+              'First sum the total mass of the cart: body $m$ plus four tires of $m/4$ gives $M_{\\text{tot}} = m + 4(m/4) = 2m$. At the top of the ramp, all energy is gravitational potential $E_p = M_{\\text{tot}}gh$. At the bottom, it splits into **translational** kinetic energy of the entire $2m$ cart plus **rotational** kinetic energy of the 4 spinning tires:',
+            formula: 'M_{\\text{tot}} g h = \\frac{1}{2} M_{\\text{tot}} v^2 + \\frac{1}{2} I_{\\text{tot}} \\omega^2',
+            visual: 'p5-rolling-energy',
+            equations: [
+              'M_{\\text{tot}} = m + 4\\left(\\frac{m}{4}\\right) = 2m',
+              '(2m)gh = \\frac{1}{2}(2m)v^2 + \\frac{1}{2}I_{\\text{tot}}\\omega^2',
+            ],
           },
           {
             id: '5b-2',
             phase: 'Substitution',
-            title: 'Substitute $I_{\\text{tot}} = \\frac{1}{2}mr^2$ and $\\omega = v/r$',
-            explanation: 'Notice how $r^2$ cancels cleanly:',
+            title: 'Substitute $I_{\\text{tot}} = \\frac{1}{2}mr^2$ and Rolling Condition $\\omega = v/r$',
+            explanation:
+              'Because the tires roll without slipping, $\\omega = v/r$. Plug both in, cancel $r^2$, and combine the like $mv^2$ terms:',
+            formula: '\\omega = \\frac{v}{r} \\qquad \\text{and} \\qquad I_{\\text{tot}} = \\frac{1}{2}mr^2',
             equations: [
-              '2mgh = mv^2 + \\frac{1}{2}\\left(\\frac{1}{2}mr^2\\right)\\left(\\frac{v}{r}\\right)^2 = mv^2 + \\frac{1}{4}mv^2 = \\frac{5}{4}mv^2',
+              '2mgh = mv^2 + \\frac{1}{2}\\left(\\frac{1}{2}mr^2\\right)\\left(\\frac{v}{r}\\right)^2',
+              '2mgh = mv^2 + \\frac{1}{4}mv^2 = \\left(1 + \\frac{1}{4}\\right)mv^2 = \\frac{5}{4}mv^2',
             ],
           },
           {
             id: '5b-3',
             phase: 'Result',
-            title: 'Solve for $v$',
-            explanation: 'Cancel $m$ from both sides and take the square root:',
-            equations: ['v^2 = \\frac{8}{5}gh \\implies v = \\sqrt{\\frac{8}{5}gh}'],
+            title: 'Cancel $m$ and Solve for $v$',
+            explanation: 'Divide both sides by $m$, multiply by $\\frac{4}{5}$, and take the square root:',
+            equations: [
+              '2gh = \\frac{5}{4}v^2 \\implies v^2 = \\frac{8}{5}gh',
+              'v = \\sqrt{\\frac{8}{5}gh}',
+            ],
+            note: 'Notice $\\sqrt{\\frac{8}{5}gh} < \\sqrt{2gh}$ because $20\\%$ of the kinetic energy goes into spinning the four wheels!',
           },
         ],
         finalAnswer: 'v = \\sqrt{\\frac{8}{5}gh}',
@@ -947,18 +1034,22 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '5c-1',
             phase: 'Principle',
-            title: 'Conserve Energy Directly from Top of Ramp to Full Stop!',
+            title: 'Conserve Energy Directly from Top of Ramp to Full Stop at Spring',
             explanation:
-              'At maximum spring compression, both $v = 0$ and $\\omega = 0$—all kinetic energy (translational AND rotational) has converted into IB SL elastic potential energy $E_H = \\frac{1}{2}k x_m^2$!',
-            equations: ['E_{p,\\text{top}} = E_{H,\\text{spring}} \\implies 2mgh = \\frac{1}{2}k x_m^2'],
+              'At maximum compression $x_m$, the cart momentarily stops completely ($v = 0$ and $\\omega = 0$). Since there is no friction loss, **all** initial gravitational potential energy $(2m)gh$ has converted into IB SL elastic potential energy $E_H = \\frac{1}{2}k x_m^2$:',
+            formula: 'E_{p,\\text{top}} = E_{H,\\text{spring}} \\implies M_{\\text{tot}} g h = \\frac{1}{2} k x_m^2',
+            equations: ['2mgh = \\frac{1}{2}k x_m^2'],
             note: 'Even simpler: you don’t even need $I_{\\text{tot}}$ here—all initial gravitational energy goes into the spring.',
           },
           {
             id: '5c-2',
             phase: 'Result',
-            title: 'Solve for Maximum Compression $x_m$',
-            explanation: 'Multiply both sides by $2$, divide by $k$, and take the square root:',
-            equations: ['x_m^2 = \\frac{4mgh}{k} \\implies x_m = 2\\sqrt{\\frac{mgh}{k}}'],
+            title: 'Isolate $x_m$ Step by Step',
+            explanation: 'Multiply both sides by $2$, divide by $k$, and take the square root (pulling $\\sqrt{4} = 2$ outside):',
+            equations: [
+              '4mgh = k x_m^2 \\implies x_m^2 = \\frac{4mgh}{k}',
+              'x_m = \\sqrt{\\frac{4mgh}{k}} = 2\\sqrt{\\frac{mgh}{k}}',
+            ],
           },
         ],
         finalAnswer: 'x_m = 2\\sqrt{\\frac{mgh}{k}}',
@@ -972,18 +1063,20 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '5d-1',
             phase: 'Concept',
-            title: 'Inelastic Collision with a Massive Bumper Dissipates Energy',
+            title: 'Inelastic Collision with a Massive Bumper Dissipates Mechanical Energy',
             explanation:
-              'When the moving cart strikes a massive bumper and sticks/moves with it, the collision is **inelastic**: momentum is conserved, but part of the cart’s kinetic energy is converted into **thermal energy, sound, and deformation** during impact.',
+              'When the moving cart strikes a **massive** bumper and moves together with it, the collision is **inelastic**: momentum is conserved, but part of the cart’s kinetic energy is permanently converted into **thermal energy, sound, and deformation** during impact, leaving less energy to compress the spring.',
           },
           {
             id: '5d-2',
             phase: 'Evaluation',
-            title: 'Quantify the Energy Drop ($E_H \\propto x^2$)',
+            title: 'Quantify the Exact Percentage of Energy Lost ($E_H \\propto x^2$)',
             explanation:
-              'Since elastic potential energy is $E_H = \\frac{1}{2}kx^2$, compressing to $0.90\\,x_m$ stores only $(0.90)^2 = 81\\%$ of the initial mechanical energy—meaning $19\\%$ was dissipated in the collision:',
+              'Compare the new stored elastic energy at $x = 0.90\\,x_m$ to the original stored energy at $x_m$:',
+            formula: 'E_H = \\frac{1}{2}k x^2 \\implies \\frac{E_{H,\\text{new}}}{E_{H,\\text{old}}} = \\left(\\frac{x_{\\text{new}}}{x_m}\\right)^2',
             equations: [
-              '\\frac{E_{H,\\text{new}}}{E_{H,\\text{old}}} = \\frac{\\frac{1}{2}k(0.90\\,x_m)^2}{\\frac{1}{2}k x_m^2} = 0.81 \\implies 19\\%\\text{ energy lost}',
+              '\\frac{E_{H,\\text{new}}}{E_{H,\\text{old}}} = \\frac{\\frac{1}{2}k(0.90\\,x_m)^2}{\\frac{1}{2}k x_m^2} = (0.90)^2 = 0.81 = 81\\%',
+              '\\text{Percentage lost} = 100\\% - 81\\% = 19\\%',
             ],
           },
         ],

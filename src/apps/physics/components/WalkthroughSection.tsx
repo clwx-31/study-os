@@ -10,6 +10,7 @@ import {
 import { ProblemData, ProblemPart, StepPhase } from '../types';
 import { MathBlock, MathInline, RichMathText } from './MathText';
 import { StepDiagram } from './StepDiagrams';
+import { StepVisual } from './StepVisuals';
 
 interface Props {
   problem: ProblemData;
@@ -232,6 +233,16 @@ export const WalkthroughSection: React.FC<Props> = ({
                           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                             <RichMathText text={step.explanation} />
                           </p>
+
+                          {step.formula && (
+                            <MathBlock
+                              tex={step.formula}
+                              label="Formula Used (Before Substituting)"
+                              className="border-violet-300/80! bg-violet-50/70! dark:border-violet-500/35! dark:bg-violet-950/35!"
+                            />
+                          )}
+
+                          {step.visual && <StepVisual kind={step.visual} />}
 
                           {step.equations?.map((eq, eqIdx) => (
                             <MathBlock key={eqIdx} tex={eq} />
