@@ -14,6 +14,7 @@ import { SchoolView } from './views/SchoolView';
 
 const ApCalcApp = lazy(() => import('./apps/apcalc/App'));
 const PhysicsLabApp = lazy(() => import('./apps/physics/App'));
+const BusinessSuiteApp = lazy(() => import('./apps/business/App'));
 
 const THEME_KEY = 'study-os-theme-v1';
 
@@ -136,6 +137,17 @@ export const App: React.FC = () => {
               })
             }
             dark={dark}
+          />
+        </Suspense>
+      )}
+
+      {route.section === 'final' && route.course === 'business' && (
+        <Suspense fallback={<LoadingWorkspace label="IB Business SL Break-Even Studio" />}>
+          <BusinessSuiteApp
+            subRoute={route.subRoute || 'game'}
+            onSubRouteChange={(sub) =>
+              navigate({ section: 'final', course: 'business', subRoute: sub })
+            }
           />
         </Suspense>
       )}

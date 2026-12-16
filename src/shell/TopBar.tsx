@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Atom,
   BookOpen,
+  Briefcase,
   Command,
   GraduationCap,
   Home,
@@ -105,6 +106,18 @@ export const TopBar: React.FC<TopBarProps> = ({
                 <Atom className="h-3.5 w-3.5" />
                 IB Physics SL
               </button>
+              <button
+                type="button"
+                onClick={() => goCourse('business')}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  route.course === 'business'
+                    ? 'bg-amber-500/15 text-amber-700 ring-1 ring-amber-500/30 dark:bg-amber-500/20 dark:text-amber-300'
+                    : 'text-slate-500 hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white'
+                }`}
+              >
+                <Briefcase className="h-3.5 w-3.5" />
+                IB Business SL
+              </button>
             </div>
           )}
         </div>
@@ -178,8 +191,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           {(
             [
               ['overview', 'Hub'],
-              ['apcalc', 'AP Calc AB'],
-              ['physics', 'IB Physics SL'],
+              ['apcalc', 'AP Calc'],
+              ['physics', 'Physics'],
+              ['business', 'Business'],
             ] as const
           ).map(([slug, label]) => (
             <button

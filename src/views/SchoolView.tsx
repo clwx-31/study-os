@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Atom,
   BookOpen,
+  Briefcase,
   CalendarClock,
   FileCode2,
   FlaskConical,
@@ -86,6 +87,39 @@ const COURSE_SLOTS = {
       },
     ],
   },
+  business: {
+    name: 'IB Business SL',
+    subtitle: 'Ongoing IB Business Management Units, Case Studies, Calculations & IA Workspace',
+    path: '/school/business',
+    accent: 'amber',
+    finalRoute: { section: 'final' as const, course: 'business' as const, subRoute: 'game' },
+    slots: [
+      {
+        title: 'Unit 3 Finance & Accounts Notes',
+        tag: 'units/',
+        desc: 'Costs, revenues, break-even analysis, cash flow, and final accounts guides.',
+        icon: NotebookPen,
+      },
+      {
+        title: 'Case Studies & Practice Sets',
+        tag: 'cases/',
+        desc: 'Dan Electro and IB Paper 1 / Paper 2 quantitative calculation drills.',
+        icon: FileCode2,
+      },
+      {
+        title: 'Unit Tests & Quizzes',
+        tag: 'assessments/',
+        desc: 'Timed review games, formula recall checks, and evaluation prompts.',
+        icon: CalendarClock,
+      },
+      {
+        title: 'Formula & Command Term Vault',
+        tag: 'reference/',
+        desc: 'Quick-access IB Business Management formulas and AO3/AO4 evaluation stems.',
+        icon: FolderOpen,
+      },
+    ],
+  },
 };
 
 export const SchoolView: React.FC<SchoolViewProps> = ({ course, onNavigate }) => {
@@ -108,7 +142,7 @@ export const SchoolView: React.FC<SchoolViewProps> = ({ course, onNavigate }) =>
             </p>
           </header>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             {(
               [
                 {
@@ -127,10 +161,23 @@ export const SchoolView: React.FC<SchoolViewProps> = ({ course, onNavigate }) =>
                   desc: 'Space for upcoming IB topics, lab simulations, Internal Assessment prep, and problem sets.',
                   path: '/school/physics',
                 },
+                {
+                  slug: 'business' as const,
+                  icon: Briefcase,
+                  color: 'amber',
+                  title: 'IB Business SL',
+                  desc: 'Units 3.1–3.3 break-even case studies, cost classifications, formulas, and evaluation.',
+                  path: '/school/business',
+                },
               ] as const
             ).map((item) => {
               const Icon = item.icon;
-              const isBlue = item.color === 'blue';
+              const toneCls =
+                item.color === 'blue'
+                  ? 'bg-blue-500/10 text-blue-600 ring-blue-500/20 dark:text-blue-400'
+                  : item.color === 'violet'
+                    ? 'bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400'
+                    : 'bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400';
               return (
                 <button
                   key={item.slug}
@@ -141,11 +188,7 @@ export const SchoolView: React.FC<SchoolViewProps> = ({ course, onNavigate }) =>
                   <div>
                     <div className="flex items-center justify-between">
                       <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 ${
-                          isBlue
-                            ? 'bg-blue-500/10 text-blue-600 ring-blue-500/20 dark:text-blue-400'
-                            : 'bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400'
-                        }`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-2xl ring-1 ${toneCls}`}
                       >
                         <Icon className="h-5 w-5" />
                       </span>
@@ -179,10 +222,16 @@ export const SchoolView: React.FC<SchoolViewProps> = ({ course, onNavigate }) =>
     );
   }
 
-  // SPECIFIC SCHOOL COURSE WORKSPACE (AP CALC AB OR IB PHYSICS SL)
+  // SPECIFIC SCHOOL COURSE WORKSPACE (AP CALC AB, IB PHYSICS SL, OR IB BUSINESS SL)
   const spec = COURSE_SLOTS[course];
-  const isBlue = spec.accent === 'blue';
-  const CourseIcon = isBlue ? Sigma : Atom;
+  const badgeTone =
+    spec.accent === 'blue'
+      ? 'bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-300'
+      : spec.accent === 'violet'
+        ? 'bg-violet-500/10 text-violet-700 ring-violet-500/20 dark:text-violet-300'
+        : 'bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-300';
+  const CourseIcon =
+    spec.accent === 'blue' ? Sigma : spec.accent === 'violet' ? Atom : Briefcase;
 
   return (
     <div className="os-dot-grid min-h-[calc(100vh-3.25rem)]">
@@ -191,11 +240,7 @@ export const SchoolView: React.FC<SchoolViewProps> = ({ course, onNavigate }) =>
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold ring-1 ${
-                  isBlue
-                    ? 'bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-300'
-                    : 'bg-violet-500/10 text-violet-700 ring-violet-500/20 dark:text-violet-300'
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold ring-1 ${badgeTone}`}
               >
                 <CourseIcon className="h-3.5 w-3.5" />
                 SCHOOL • {spec.name.toUpperCase()}

@@ -3,10 +3,14 @@ import {
   ArrowRight,
   Atom,
   BookOpen,
+  Briefcase,
+  Calculator,
   ClipboardCheck,
   Dumbbell,
   FileText,
+  Gamepad2,
   GraduationCap,
+  LineChart,
   Sigma,
   Sparkles,
   Timer,
@@ -22,6 +26,7 @@ interface FinalHubViewProps {
 export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigate }) => {
   const calcPct = Math.round((telemetry.calcBankMastered / telemetry.calcBankTotal) * 100);
   const physPct = Math.round((telemetry.physicsLabsDone / telemetry.physicsLabsTotal) * 100);
+  const bizPct = Math.round((telemetry.businessMastered / telemetry.businessTotal) * 100);
 
   return (
     <div className="os-dot-grid min-h-[calc(100vh-3.25rem)]">
@@ -40,7 +45,7 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
           </p>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           {/* AP CALCULUS AB FINAL CARD */}
           <div className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 p-6 shadow-xs backdrop-blur-xl sm:p-7 dark:border-white/[0.09] dark:bg-[#0d1017]/90">
             <div>
@@ -201,6 +206,90 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
               className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
             >
               Launch IB Physics SL Calculus Lab
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* IB BUSINESS MANAGEMENT SL FINAL CARD */}
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 p-6 shadow-xs backdrop-blur-xl sm:p-7 dark:border-white/[0.09] dark:bg-[#0d1017]/90">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20 dark:text-amber-400">
+                  <Briefcase className="h-5 w-5" />
+                </span>
+                <span className="font-mono text-xs text-slate-400">/final/business</span>
+              </div>
+
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
+                IB Business SL
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                Units 3.1–3.3 Costs, Revenues &amp; Break-Even Review Studio modeled on Dan
+                Electro—featuring 3 review arcade games, live BEP chart &amp; randomizer.
+              </p>
+
+              {/* Live Stats */}
+              <div className="mt-5 grid grid-cols-3 gap-2.5 text-center">
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-white/[0.07] dark:bg-white/[0.03]">
+                  <div className="font-mono text-base font-bold text-slate-950 dark:text-white">
+                    {telemetry.businessBestScore > 0 ? telemetry.businessBestScore : '—'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Blitz Best
+                  </div>
+                </div>
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-white/[0.07] dark:bg-white/[0.03]">
+                  <div className="font-mono text-base font-bold text-slate-950 dark:text-white">
+                    {telemetry.businessBestStreak > 0 ? `${telemetry.businessBestStreak}🔥` : '—'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Best Streak
+                  </div>
+                </div>
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-white/[0.07] dark:bg-white/[0.03]">
+                  <div className="font-mono text-base font-bold text-slate-950 dark:text-white">
+                    {bizPct}%
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Mastery ({telemetry.businessMastered}/{telemetry.businessTotal})
+                  </div>
+                </div>
+              </div>
+
+              {/* Direct Sub-Section Links */}
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                {[
+                  { label: 'Break-Even Games', sub: 'game', icon: Gamepad2 },
+                  { label: 'Live BEP Chart', sub: 'chart', icon: LineChart },
+                  { label: '8-Part Randomizer', sub: 'drill', icon: Calculator },
+                  { label: 'Formulas & Eval', sub: 'reference', icon: BookOpen },
+                ].map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <button
+                      key={link.sub}
+                      type="button"
+                      onClick={() =>
+                        onNavigate({ section: 'final', course: 'business', subRoute: link.sub })
+                      }
+                      className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition hover:border-amber-400/60 hover:text-amber-700 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                      <span className="truncate">{link.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                onNavigate({ section: 'final', course: 'business', subRoute: 'game' })
+              }
+              className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
+            >
+              Play IB Business Review Studio
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>

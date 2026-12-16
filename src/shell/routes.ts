@@ -1,5 +1,5 @@
 export type MainSection = 'home' | 'school' | 'final';
-export type CourseSlug = 'overview' | 'apcalc' | 'physics';
+export type CourseSlug = 'overview' | 'apcalc' | 'physics' | 'business';
 
 export interface OsRoute {
   section: MainSection;
@@ -18,7 +18,7 @@ export function parseOsHash(hashStr: string): OsRoute {
 
   if (first === 'school' || first === 'final') {
     const second = parts[1];
-    if (second === 'apcalc' || second === 'physics') {
+    if (second === 'apcalc' || second === 'physics' || second === 'business') {
       return {
         section: first,
         course: second,

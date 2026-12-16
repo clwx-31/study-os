@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Atom,
   BookOpen,
+  Briefcase,
   GraduationCap,
   Home,
   Search,
@@ -17,7 +18,7 @@ interface PaletteItem {
   title: string;
   subtitle: string;
   keywords: string;
-  icon: 'home' | 'school' | 'final' | 'calc' | 'phys';
+  icon: 'home' | 'school' | 'final' | 'calc' | 'phys' | 'biz';
   route: OsRoute;
 }
 
@@ -195,6 +196,42 @@ const ITEMS: PaletteItem[] = [
     icon: 'phys' as const,
     route: { section: 'final' as const, course: 'physics' as const, subRoute: `problem-${num}` },
   })),
+  {
+    id: 'final-biz-game',
+    group: 'Final — IB Business SL',
+    title: 'IB Business SL — Break-Even Review Arcade',
+    subtitle: 'Break-Even Blitz, CEO Margin Rush & Cost Conveyor Sort',
+    keywords: 'business management ib sl breakeven game blitz ceo dan electro units 3.1 3.3',
+    icon: 'biz',
+    route: { section: 'final', course: 'business', subRoute: 'game' },
+  },
+  {
+    id: 'final-biz-chart',
+    group: 'Final — IB Business SL',
+    title: 'IB Business SL — Interactive Break-Even Chart Lab',
+    subtitle: 'Dan Electro live sliders, FC/TC/TR graph, data table & checklist',
+    keywords: 'business breakeven chart graph sliders dan electro',
+    icon: 'biz',
+    route: { section: 'final', course: 'business', subRoute: 'chart' },
+  },
+  {
+    id: 'final-biz-drill',
+    group: 'Final — IB Business SL',
+    title: 'IB Business SL — 8-Part Walkthrough & Randomizer',
+    subtitle: 'Contribution, BEQ, BER, TPO, Target Profit & Target Price drills',
+    keywords: 'business walkthrough practice random numbers beq ber tpo target price',
+    icon: 'biz',
+    route: { section: 'final', course: 'business', subRoute: 'drill' },
+  },
+  {
+    id: 'final-biz-ref',
+    group: 'Final — IB Business SL',
+    title: 'IB Business SL — Costs, 12 Formulas & Evaluation',
+    subtitle: 'VC/FC, Direct/Indirect, LaTeX formula sheet & Dan Electro limitations',
+    keywords: 'business formulas variable fixed direct indirect limitations evaluation',
+    icon: 'biz',
+    route: { section: 'final', course: 'business', subRoute: 'reference' },
+  },
 ];
 
 interface CommandPaletteProps {
@@ -272,6 +309,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         return <Sigma className="h-4 w-4 text-blue-400" />;
       case 'phys':
         return <Atom className="h-4 w-4 text-violet-400" />;
+      case 'biz':
+        return <Briefcase className="h-4 w-4 text-amber-400" />;
     }
   };
 

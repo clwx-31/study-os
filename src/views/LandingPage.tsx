@@ -4,9 +4,11 @@ import {
   ArrowUpRight,
   Atom,
   BookOpen,
+  Briefcase,
   Command,
   Cpu,
   FileText,
+  Gamepad2,
   GraduationCap,
   Layers,
   Sigma,
@@ -28,6 +30,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const calcPct = Math.round((telemetry.calcBankMastered / telemetry.calcBankTotal) * 100);
   const physPct = Math.round((telemetry.physicsLabsDone / telemetry.physicsLabsTotal) * 100);
+  const bizPct = Math.round((telemetry.businessMastered / telemetry.businessTotal) * 100);
 
   return (
     <div className="os-dot-grid relative min-h-[calc(100vh-3.25rem)] overflow-hidden">
@@ -55,8 +58,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
-            AP Calculus AB and IB Physics SL unified into a single calm, inspectable workspace—with
-            live simulations, 936 repetition drills, and timed exams synced directly on your device.
+            AP Calculus AB, IB Physics SL, and IB Business SL unified into one calm, inspectable
+            workspace—with live simulations, review games, repetition drills, and timed exams synced
+            directly on your device.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -118,8 +122,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 banks, timed tests, and on-device mastery tracking.
               </p>
 
-              {/* Two Course Launch Sub-Cards inside Final */}
-              <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+              {/* Three Course Launch Sub-Cards inside Final */}
+              <div className="mt-6 grid gap-3.5 sm:grid-cols-3">
                 {/* Final -> AP Calc AB */}
                 <button
                   type="button"
@@ -191,6 +195,45 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       <div
                         className="h-full rounded-full bg-violet-500 transition-all"
                         style={{ width: `${physPct}%` }}
+                      />
+                    </div>
+                  </div>
+                </button>
+
+                {/* Final -> IB Business SL */}
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ section: 'final', course: 'business', subRoute: 'game' })}
+                  className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 text-left transition hover:border-amber-400/70 hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-amber-400/40 dark:hover:bg-white/[0.05]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20 dark:text-amber-400">
+                        <Briefcase className="h-4.5 w-4.5" />
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-amber-500" />
+                    </div>
+                    <div className="mt-3 text-base font-semibold tracking-tight text-slate-950 dark:text-white">
+                      IB Business SL
+                    </div>
+                    <div className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                      U3.1–3.3 Break-Even Arcade • Dan Electro Chart • Randomizer
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-1.5 border-t border-slate-200/70 pt-3 dark:border-white/[0.07]">
+                    <div className="flex items-center justify-between font-mono text-[11px]">
+                      <span className="text-slate-500 dark:text-slate-400">Review Progress</span>
+                      <span className="font-semibold text-amber-600 dark:text-amber-400">
+                        {telemetry.businessBestScore > 0
+                          ? `${telemetry.businessBestScore} pts`
+                          : `${bizPct}%`}
+                      </span>
+                    </div>
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/[0.08]">
+                      <div
+                        className="h-full rounded-full bg-amber-500 transition-all"
+                        style={{ width: `${Math.max(bizPct, telemetry.businessBestScore > 0 ? 25 : 0)}%` }}
                       />
                     </div>
                   </div>
@@ -317,11 +360,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 route: { section: 'final' as const, course: 'physics' as const, subRoute: '' },
               },
               {
-                path: 'final/apcalc/computer-only',
-                title: 'No-Paper Studio',
-                meta: 'Calc + Whiteboard + Drills',
-                icon: Cpu,
-                route: { section: 'final' as const, course: 'apcalc' as const, subRoute: 'computer-only' },
+                path: 'final/business/game',
+                title: 'Break-Even Arcade',
+                meta: 'Blitz • CEO Rush • Cost Sort',
+                icon: Gamepad2,
+                route: { section: 'final' as const, course: 'business' as const, subRoute: 'game' },
               },
             ].map((item) => {
               const Icon = item.icon;
