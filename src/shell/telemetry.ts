@@ -8,10 +8,6 @@ export interface LiveTelemetry {
   physicsLabsDone: number;
   physicsLabsTotal: number;
   physicsFlashcardsMastered: number;
-  businessBestScore: number;
-  businessBestStreak: number;
-  businessMastered: number;
-  businessTotal: number;
 }
 
 export function readLiveTelemetry(): LiveTelemetry {
@@ -21,9 +17,6 @@ export function readLiveTelemetry(): LiveTelemetry {
   let calcUnitTestsTaken = 0;
   let physicsLabsDone = 0;
   let physicsFlashcardsMastered = 0;
-  let businessBestScore = 0;
-  let businessBestStreak = 0;
-  let businessMastered = 0;
 
   try {
     const bankRaw = localStorage.getItem('ap-calc-sem1-practice-bank-v1');
@@ -86,25 +79,6 @@ export function readLiveTelemetry(): LiveTelemetry {
     // ignore
   }
 
-  try {
-    const bizRaw = localStorage.getItem('ib_business_u3_progress_v1');
-    if (bizRaw) {
-      const parsed = JSON.parse(bizRaw) as {
-        blitzBestScore?: number;
-        blitzBestStreak?: number;
-        solvedDefault?: string[];
-        masteredEvals?: string[];
-      };
-      if (typeof parsed.blitzBestScore === 'number') businessBestScore = parsed.blitzBestScore;
-      if (typeof parsed.blitzBestStreak === 'number') businessBestStreak = parsed.blitzBestStreak;
-      const solved = Array.isArray(parsed.solvedDefault) ? parsed.solvedDefault.length : 0;
-      const evals = Array.isArray(parsed.masteredEvals) ? parsed.masteredEvals.length : 0;
-      businessMastered = solved + evals;
-    }
-  } catch {
-    // ignore
-  }
-
   return {
     calcBankMastered,
     calcBankTotal: 936,
@@ -115,9 +89,5 @@ export function readLiveTelemetry(): LiveTelemetry {
     physicsLabsDone,
     physicsLabsTotal: 10,
     physicsFlashcardsMastered,
-    businessBestScore,
-    businessBestStreak,
-    businessMastered,
-    businessTotal: 12,
   };
 }

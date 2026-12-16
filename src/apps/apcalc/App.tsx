@@ -9,9 +9,7 @@ import { useUnitTestProgress } from './hooks/useUnitTestProgress';
 import type { ModuleId, RouteId } from './types/study';
 import { OverviewPage } from './views/OverviewPage';
 import { ModulePage } from './views/ModulePage';
-import { ReviewPacketPage } from './views/ReviewPacketPage';
 import { FormulaModal, FormulaSheetContent } from './views/FormulaSheetView';
-import { FinalExamPage } from './views/FinalExamPage';
 import { ComputerOnlyPage } from './views/ComputerOnlyPage';
 import { Unit5TestPrepPage } from './unit5/Unit5TestPrepPage';
 import { LecturesPage } from './lectures/LecturesPage';
@@ -27,9 +25,7 @@ const VALID_ROUTES: RouteId[] = [
   'module-4',
   'module-5',
   'module-6',
-  'review-packet',
   'formula-sheet',
-  'final-exam',
 ];
 
 function sanitizeRoute(raw?: string): RouteId {
@@ -83,8 +79,6 @@ export const ApCalcApp: React.FC<ApCalcAppProps> = ({
   const {
     progress,
     recordAnswer,
-    togglePacketProblem,
-    recordExamResult,
     resetProgress,
     getModuleMastery,
   } = useStudyProgress();
@@ -105,7 +99,6 @@ export const ApCalcApp: React.FC<ApCalcAppProps> = ({
       onNavigate={navigate}
       modules={MODULES}
       getMasteryPercent={getMasteryPercent}
-      packetCompletedCount={progress.completedPacket.length}
       dark={dark}
       onToggleTheme={onToggleTheme}
       onOpenFormulaModal={() => setFormulaModalOpen(true)}
@@ -166,27 +159,7 @@ export const ApCalcApp: React.FC<ApCalcAppProps> = ({
         />
       )}
 
-      {activeRoute === 'review-packet' && (
-        <ReviewPacketPage
-          completedPacket={progress.completedPacket}
-          onToggleProblem={togglePacketProblem}
-          onNavigate={navigate}
-        />
-      )}
-
       {activeRoute === 'formula-sheet' && <FormulaSheetContent />}
-
-      {activeRoute === 'final-exam' && (
-        <FinalExamPage
-          bestScore={progress.bestExamScore}
-          examsCompleted={progress.examsCompleted}
-          onRecordAnswer={recordAnswer}
-          onRecordBankAnswer={recordBankAnswer}
-          onRecordExamResult={recordExamResult}
-          onOpenToolkit={openToolkit}
-          onNavigate={navigate}
-        />
-      )}
 
       <FormulaModal
         open={formulaModalOpen}

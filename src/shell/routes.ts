@@ -1,5 +1,5 @@
 export type MainSection = 'home' | 'school' | 'final';
-export type CourseSlug = 'overview' | 'apcalc' | 'physics' | 'business';
+export type CourseSlug = 'overview' | 'apcalc' | 'physics';
 
 export interface OsRoute {
   section: MainSection;
@@ -16,16 +16,35 @@ export function parseOsHash(hashStr: string): OsRoute {
   const parts = cleaned.split('/').filter(Boolean);
   const first = parts[0];
 
-  if (first === 'school' || first === 'final') {
+  if (first === 'school') {
     const second = parts[1];
-    if (second === 'apcalc' || second === 'physics' || second === 'business') {
+    if (second === 'apcalc' || second === 'physics') {
       return {
-        section: first,
+        section: 'school',
         course: second,
         subRoute: parts.slice(2).join('/'),
       };
     }
-    return { section: first, course: 'overview', subRoute: '' };
+    return { section: 'school', course: 'overview', subRoute: '' };
+  }
+
+  if (first === 'final') {
+    const second = parts[1];
+    if (second === 'physics') {
+      return {
+        section: 'final',
+        course: 'physics',
+        subRoute: parts.slice(2).join('/'),
+      };
+    }
+    if (second === 'apcalc') {
+      return {
+        section: 'school',
+        course: 'apcalc',
+        subRoute: parts.slice(2).join('/'),
+      };
+    }
+    return { section: 'final', course: 'overview', subRoute: '' };
   }
 
   return { section: 'home', course: 'overview', subRoute: '' };

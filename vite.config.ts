@@ -30,7 +30,6 @@ export default defineConfig({
           if (id.includes('/src/apps/apcalc/lectures/')) return 'apcalc-lectures';
           if (id.includes('/src/apps/apcalc/unit5/')) return 'apcalc-unit5';
           if (id.includes('/src/apps/physics/')) return 'physics-lab';
-          if (id.includes('/src/apps/business/')) return 'business-suite';
           return undefined;
         },
       },

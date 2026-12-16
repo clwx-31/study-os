@@ -1,10 +1,7 @@
 import React from 'react';
 import {
   ArrowRight,
-  Award,
   CheckCircle2,
-  Download,
-  FileText,
   Film,
   FunctionSquare,
   Laptop,
@@ -43,8 +40,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   ).length;
   const overallPercent = totalQuiz > 0 ? Math.round((totalMastered / totalQuiz) * 100) : 0;
   const totalBankMastered = Object.values(bankResults).filter((s) => s === 'correct').length;
-  const packetCount = progress.completedPacket.length;
-  const pdfUrl = `${import.meta.env.BASE_URL}AP-Calculus-Semester-1-Review-Packet.pdf`;
 
   return (
     <div className="space-y-8">
@@ -53,14 +48,14 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         <div className="grid gap-6 md:grid-cols-12 md:items-center">
           <div className="space-y-3 md:col-span-8">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-blue-700 ring-1 ring-blue-500/20 dark:text-blue-300">
-              FINAL • AP CALCULUS AB • SEMESTER 1
+              SCHOOL • AP CALCULUS AB • COURSE GUIDE
             </span>
             <h1 className="text-3xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-4xl dark:text-white">
-              Semester 1 Study Suite
+              AP Calculus AB Overview &amp; Study Guide
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              All 6 units, <strong>{TOTAL_PRACTICE_BANK_COUNT}</strong> repetition problems,
-              15–20 min unit tests, 30–45 min semester exams, and a full{' '}
+              All 6 curriculum units, <strong>{TOTAL_PRACTICE_BANK_COUNT}</strong> repetition
+              problems, concept lectures, interactive visualizers, and a full{' '}
               <strong>Computer-Only Mode</strong> across every unit.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -83,27 +78,19 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('final-exam')}
+                onClick={() => onNavigate('formula-sheet')}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-slate-400 dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-slate-100 dark:hover:bg-white/[0.08]"
               >
-                <Award className="h-3.5 w-3.5" />
-                Semester Exam (30–45m)
+                <FunctionSquare className="h-3.5 w-3.5" />
+                Formula Sheet
               </button>
-              <a
-                href={pdfUrl}
-                download="AP-Calculus-Semester-1-Review-Packet.pdf"
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900 dark:border-white/[0.08] dark:text-slate-400 dark:hover:text-white"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Packet PDF
-              </a>
             </div>
           </div>
 
           {/* Clean Monochrome Telemetry Card */}
           <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 md:col-span-4 dark:border-white/[0.07] dark:bg-white/[0.03]">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-              On-Device Readiness
+              Guide Progress
             </div>
             <div className="mt-1.5 flex items-baseline gap-2">
               <span className="font-mono text-3xl font-bold tabular-nums text-slate-950 dark:text-white">
@@ -117,21 +104,15 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 style={{ width: `${overallPercent}%` }}
               />
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-200/80 pt-3 text-xs dark:border-white/[0.07]">
+            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-200/80 pt-3 text-xs dark:border-white/[0.07]">
               <div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400">Packet</div>
-                <div className="font-mono font-bold tabular-nums">{packetCount}/29</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400">Units</div>
+                <div className="font-mono font-bold tabular-nums">6 modules</div>
               </div>
               <div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400">Bank</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400">Practice Bank</div>
                 <div className="font-mono font-bold tabular-nums">
                   {totalBankMastered}/{TOTAL_PRACTICE_BANK_COUNT}
-                </div>
-              </div>
-              <div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400">Best Exam</div>
-                <div className="font-mono font-bold tabular-nums">
-                  {progress.bestExamScore !== null ? `${progress.bestExamScore}%` : '—'}
                 </div>
               </div>
             </div>
@@ -140,7 +121,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       </section>
 
       {/* Quick Study Modes Row */}
-      <section className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid gap-3.5 sm:grid-cols-3">
         {[
           {
             route: 'computer-only' as RouteId,
@@ -150,25 +131,18 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             meta: 'All 6 units • Zero paper',
           },
           {
-            route: 'final-exam' as RouteId,
-            icon: Award,
-            title: 'Semester Practice Exam',
-            desc: 'Timed 30–45 min combined test (15–20 random Qs across all 6 units).',
-            meta: `${progress.examsCompleted} completed`,
-          },
-          {
-            route: 'review-packet' as RouteId,
-            icon: FileText,
-            title: 'Review Packet (29)',
-            desc: 'Every Semester 1 PDF problem with hints and KaTeX step reveals.',
-            meta: `${packetCount}/29 checked`,
-          },
-          {
             route: 'unit-5-prep' as RouteId,
             icon: Sparkles,
-            title: 'Unit 5 Deep Prep',
-            desc: 'Dedicated Chapter 5 Definite Integrals lab, SAT runner & mock test.',
+            title: 'Unit 5 Deep Guide',
+            desc: 'Dedicated Chapter 5 Definite Integrals lab, visualizers & walkthroughs.',
             meta: 'Ch. 5 Spotlight',
+          },
+          {
+            route: 'formula-sheet' as RouteId,
+            icon: FunctionSquare,
+            title: 'Formula & Theorem Sheet',
+            desc: 'All limits, derivative rules, MVT/IVT theorems, and integral formulas in one place.',
+            meta: 'Quick reference',
           },
         ].map((card) => {
           const Icon = card.icon;
@@ -220,11 +194,11 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <FunctionSquare className="h-3.5 w-3.5" />
               Formula Sheet
             </button>
-            {(totalMastered > 0 || packetCount > 0) && (
+            {totalMastered > 0 && (
               <button
                 type="button"
                 onClick={() => {
-                  if (window.confirm('Reset all saved quiz mastery and packet checkmarks?')) {
+                  if (window.confirm('Reset all saved quiz mastery?')) {
                     onResetProgress();
                   }
                 }}

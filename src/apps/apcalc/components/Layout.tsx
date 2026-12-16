@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import {
-  Award,
   Calculator,
   Compass,
-  Download,
-  FileText,
   Film,
   FunctionSquare,
   Laptop,
@@ -21,7 +18,6 @@ interface LayoutProps {
   onNavigate: (route: RouteId) => void;
   modules: ModuleMeta[];
   getMasteryPercent: (id: ModuleId) => number;
-  packetCompletedCount: number;
   dark: boolean;
   onToggleTheme: () => void;
   onOpenFormulaModal: () => void;
@@ -34,15 +30,12 @@ export const Layout: React.FC<LayoutProps> = ({
   onNavigate,
   modules,
   getMasteryPercent,
-  packetCompletedCount,
   onOpenFormulaModal,
   onOpenToolkit,
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [railCollapsed, setRailCollapsed] = useState(false);
-
-  const pdfUrl = `${import.meta.env.BASE_URL}AP-Calculus-Semester-1-Review-Packet.pdf`;
 
   const go = (route: RouteId) => {
     onNavigate(route);
@@ -148,24 +141,6 @@ export const Layout: React.FC<LayoutProps> = ({
               All 6
             </span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => go('final-exam')}
-            className={navItemClass(activeRoute === 'final-exam')}
-          >
-            <span className="flex items-center gap-2">
-              <Award className="h-3.5 w-3.5 opacity-75" />
-              Semester Exam
-            </span>
-            <span
-              className={`font-mono text-[10px] ${
-                activeRoute === 'final-exam' ? 'text-white/75' : 'text-slate-400'
-              }`}
-            >
-              30–45m
-            </span>
-          </button>
         </div>
 
         {/* 6 Units */}
@@ -217,24 +192,6 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="space-y-0.5">
             <button
               type="button"
-              onClick={() => go('review-packet')}
-              className={navItemClass(activeRoute === 'review-packet')}
-            >
-              <span className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 opacity-75" />
-                Review Packet
-              </span>
-              <span
-                className={`font-mono text-[10px] tabular-nums ${
-                  activeRoute === 'review-packet' ? 'text-white/75' : 'text-slate-400'
-                }`}
-              >
-                {packetCompletedCount}/29
-              </span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => go('unit-5-prep')}
               className={navItemClass(activeRoute === 'unit-5-prep')}
             >
@@ -278,14 +235,6 @@ export const Layout: React.FC<LayoutProps> = ({
             Formulas
           </button>
         </div>
-        <a
-          href={pdfUrl}
-          download="AP-Calculus-Semester-1-Review-Packet.pdf"
-          className="flex items-center justify-center gap-1.5 rounded-xl px-2 py-1 text-[11px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
-        >
-          <Download className="h-3 w-3" />
-          Download Review Packet PDF
-        </a>
       </div>
     </div>
   );

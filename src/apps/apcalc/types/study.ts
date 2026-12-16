@@ -9,9 +9,7 @@ export type RouteId =
   | 'module-4'
   | 'module-5'
   | 'module-6'
-  | 'review-packet'
-  | 'formula-sheet'
-  | 'final-exam';
+  | 'formula-sheet';
 
 export type ModuleId =
   | 'module-1'

@@ -14,7 +14,6 @@ import { SchoolView } from './views/SchoolView';
 
 const ApCalcApp = lazy(() => import('./apps/apcalc/App'));
 const PhysicsLabApp = lazy(() => import('./apps/physics/App'));
-const BusinessSuiteApp = lazy(() => import('./apps/business/App'));
 
 const THEME_KEY = 'study-os-theme-v1';
 
@@ -104,25 +103,25 @@ export const App: React.FC = () => {
         />
       )}
 
-      {route.section === 'school' && (
+      {route.section === 'school' && route.course !== 'apcalc' && (
         <SchoolView course={route.course} onNavigate={navigate} />
       )}
 
-      {route.section === 'final' && route.course === 'overview' && (
-        <FinalHubView telemetry={telemetry} onNavigate={navigate} />
-      )}
-
-      {route.section === 'final' && route.course === 'apcalc' && (
-        <Suspense fallback={<LoadingWorkspace label="AP Calculus AB Final Suite" />}>
+      {route.section === 'school' && route.course === 'apcalc' && (
+        <Suspense fallback={<LoadingWorkspace label="AP Calculus AB Study Guide" />}>
           <ApCalcApp
             subRoute={route.subRoute || 'overview'}
             onSubRouteChange={(sub) =>
-              navigate({ section: 'final', course: 'apcalc', subRoute: sub })
+              navigate({ section: 'school', course: 'apcalc', subRoute: sub })
             }
             dark={dark}
             onToggleTheme={toggleTheme}
           />
         </Suspense>
+      )}
+
+      {route.section === 'final' && route.course === 'overview' && (
+        <FinalHubView telemetry={telemetry} onNavigate={navigate} />
       )}
 
       {route.section === 'final' && route.course === 'physics' && (
@@ -137,17 +136,6 @@ export const App: React.FC = () => {
               })
             }
             dark={dark}
-          />
-        </Suspense>
-      )}
-
-      {route.section === 'final' && route.course === 'business' && (
-        <Suspense fallback={<LoadingWorkspace label="IB Business SL Break-Even Studio" />}>
-          <BusinessSuiteApp
-            subRoute={route.subRoute || 'game'}
-            onSubRouteChange={(sub) =>
-              navigate({ section: 'final', course: 'business', subRoute: sub })
-            }
           />
         </Suspense>
       )}

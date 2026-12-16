@@ -116,10 +116,10 @@ export const LecturesPage: React.FC<LecturesPageProps> = ({
           ) : (
             <button
               type="button"
-              onClick={() => onNavigate('final-exam')}
+              onClick={() => onNavigate('overview')}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-slate-950 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
             >
-              Take 30–45m Semester Exam
+              Back to Course Overview
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           )}
