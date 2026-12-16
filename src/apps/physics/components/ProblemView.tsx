@@ -26,6 +26,7 @@ interface Props {
   isDark: boolean;
   onBack: () => void;
   onNavigate: (id: number) => void;
+  onOpenPracticeForParent?: (id: number) => void;
   onToggleComplete: (id: number) => void;
   onUpdateRevealed: (key: string, count: number) => void;
   onAnswerQuiz: (key: string, optionIdx: number) => void;
@@ -38,6 +39,7 @@ export const ProblemView: React.FC<Props> = ({
   isDark,
   onBack,
   onNavigate,
+  onOpenPracticeForParent,
   onToggleComplete,
   onUpdateRevealed,
   onAnswerQuiz,
@@ -91,6 +93,16 @@ export const ProblemView: React.FC<Props> = ({
         </button>
 
         <div className="flex items-center gap-2">
+          {onOpenPracticeForParent && (
+            <button
+              type="button"
+              onClick={() => onOpenPracticeForParent(problem.id)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-violet-500/35 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-700 transition hover:bg-violet-500/20 dark:text-violet-300"
+            >
+              <Layers className="h-3.5 w-3.5" />
+              Practice {problem.id}A &amp; {problem.id}B
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onToggleComplete(problem.id)}

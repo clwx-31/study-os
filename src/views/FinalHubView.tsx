@@ -81,12 +81,12 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
               </div>
             </div>
 
-            {/* Direct Simulation Quick Links */}
+            {/* Direct Quick Links */}
             <div className="mt-5 grid grid-cols-2 gap-2">
               {[
+                { label: '20 Practice Variants', sub: 'practice', icon: Sparkles },
                 { label: 'P1: Ballistic Pendulum', sub: 'problem-1', icon: Dumbbell },
-                { label: 'P3: Quadratic Air Drag', sub: 'problem-3', icon: ClipboardCheck },
-                { label: 'P7: Nonlinear Spring', sub: 'problem-7', icon: Sparkles },
+                { label: 'P6: Block on Slab', sub: 'problem-6', icon: ClipboardCheck },
                 { label: 'P10: Mars Orbits', sub: 'problem-10', icon: Atom },
               ].map((link) => {
                 const Icon = link.icon;

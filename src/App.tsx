@@ -4,7 +4,6 @@ import { CommandPalette } from './shell/CommandPalette';
 import {
   buildOsHash,
   parseOsHash,
-  parsePhysicsProblemId,
   type OsRoute,
 } from './shell/routes';
 import { readLiveTelemetry, type LiveTelemetry } from './shell/telemetry';
@@ -125,14 +124,14 @@ export const App: React.FC = () => {
       )}
 
       {route.section === 'final' && route.course === 'physics' && (
-        <Suspense fallback={<LoadingWorkspace label="IB Physics SL Calculus Lab" />}>
+        <Suspense fallback={<LoadingWorkspace label="IB Physics SL Study Guide" />}>
           <PhysicsLabApp
-            problemId={parsePhysicsProblemId(route.subRoute)}
-            onProblemChange={(id) =>
+            subRoute={route.subRoute}
+            onSubRouteChange={(sub) =>
               navigate({
                 section: 'final',
                 course: 'physics',
-                subRoute: id ? `problem-${id}` : '',
+                subRoute: sub,
               })
             }
             dark={dark}

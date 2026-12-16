@@ -157,6 +157,15 @@ const ITEMS: PaletteItem[] = [
     icon: 'phys',
     route: { section: 'final', course: 'physics', subRoute: '' },
   },
+  {
+    id: 'final-phys-practice',
+    group: 'Final — IB Physics SL',
+    title: 'IB Physics SL — 20 Correlated Practice Variants',
+    subtitle: '2 twist-based reinforcement problems for each parent problem (1A–10B)',
+    keywords: 'physics practice variants reinforcement 20 problems extra drill',
+    icon: 'phys',
+    route: { section: 'final', course: 'physics', subRoute: 'practice' },
+  },
   ...[
     [1, 'Ballistic Pendulum & Momentum Conservation'],
     [2, 'Velocity-Dependent Drag & Planet Tunnel SHM'],

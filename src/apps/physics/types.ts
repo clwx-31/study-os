@@ -86,4 +86,5 @@ export interface ProgressState {
   revealedSteps: Record<string, number>; // key: `${problemId}-${mode}-${partId}` -> count revealed
   quizAnswers: Record<string, number>; // key: `${problemId}-${questionId}` -> selected option index
   masteredFlashcards: string[];
+  masteredReinforcement?: string[]; // e.g. ['1A', '1B', ...]
 }
