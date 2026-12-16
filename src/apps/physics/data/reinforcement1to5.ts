@@ -28,30 +28,31 @@ export interface ReinforcementProblem {
 
 export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
   // =========================================================================
-  // PARENT 1: BALLISTIC PENDULUM
+  // PARENT 1: BALLISTIC PENDULUM & VISCOUS DART
   // =========================================================================
   {
     id: '1A',
     parentId: 1,
-    parentTitle: 'Ballistic Pendulum',
+    parentTitle: 'Ballistic Pendulum & Viscous Dart',
     variantLabel: 'Variant A',
-    title: 'Clay Wad Threshold for a $90^\\circ$ Swing',
-    ibTopics: ['A.2', 'A.3'],
+    title: 'Clay Wad $90^\\circ$ Pendulum Swing & Fixed-Gel Stopping Depth',
+    ibTopics: ['A.1', 'A.2', 'A.3'],
     whatsDifferent:
-      'Instead of finding $v_0$ from a measured angle, you work backward from a target $\\theta_{\\max} = 90^\\circ$, compute the exact percentage of energy lost in the impact, and find bottom tension numerically.',
+      'Instead of finding $v_0$ from a measured angle, you work backward from $\\theta_{\\max} = 90^\\circ$, compute the exact percentage of energy lost in impact, find bottom tension numerically, and fire the same wad into a fixed viscous gel block ($F = -bv$).',
     statement:
-      'A $0.040\\text{ kg}$ lump of soft clay is fired horizontally at a stationary $0.36\\text{ kg}$ metal sphere hanging from a $1.20\\text{ m}$ light string. The clay sticks to the sphere on impact.',
+      'A $0.040\\text{ kg}$ lump of soft clay is fired horizontally at a stationary $0.36\\text{ kg}$ metal sphere hanging from a $1.20\\text{ m}$ light string. The clay sticks to the sphere on impact. In part (d), the same clay wad is fired at that speed $v_0$ into a fixed block of ballistic gel that exerts a linear drag force $F = -bv$ with $b = 4.0\\text{ kg s}^{-1}$.',
     given: [
       'Clay mass $m = 0.040\\text{ kg}$; hanging sphere mass $M = 0.36\\text{ kg}$ ($m+M = 0.40\\text{ kg}$)',
       'String length $\\ell = 1.20\\text{ m}$; target swing angle $\\theta_{\\max} = 90^\\circ$',
-      'Gravitational field strength $g = 9.8\\text{ m s}^{-2}$',
+      'Part (d) fixed gel drag coefficient $b = 4.0\\text{ kg s}^{-1}$; $g = 9.8\\text{ m s}^{-2}$',
     ],
     questions: [
       '(a) Calculate the minimum initial clay speed $v_0$ so that the string swings all the way to horizontal ($\\theta_{\\max} = 90^\\circ$).',
       '(b) Determine the percentage of the clay’s initial kinetic energy dissipated as heat during the impact.',
       '(c) Calculate the tension $T$ in the string at the lowest point just after impact.',
+      '(d) Calculate the maximum penetration distance $x_{\\max}$ if the clay enters the fixed gel block ($F = -bv$) at speed $v_0$.',
     ],
-    hint: 'Work backward from the horizontal position ($h = \\ell$): use energy conservation to get post-impact speed $v_f$, then use momentum conservation to recover $v_0$.',
+    hint: 'Work backward from the horizontal position ($h = \\ell$): use energy conservation for $v_f$, momentum conservation for $v_0$, circular motion for $T$, and $m\\,dv = -b\\,dx$ for part (d).',
     steps: [
       {
         title: '(a) Stage 2 First (Working Backward): Find Required Post-Impact Speed $v_f$',
@@ -100,34 +101,47 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
           'T = 3.92\\text{ N} + 7.84\\text{ N} = 11.76\\text{ N} \\approx 11.8\\text{ N}',
         ],
       },
+      {
+        title: '(d) Fixed-Gel Penetration Depth via Gentle Linear-Drag Calculus ($m\\,dv = -b\\,dx$)',
+        explanation:
+          'Because drag $F = -bv$ drops as the clay slows, write $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$, cancel $dt$, and integrate from $(v_0, 0)$ to $(0, x_{\\max})$:',
+        formula: 'm\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx \\implies x_{\\max} = \\frac{m v_0}{b}',
+        visual: 'p2-linear-drag',
+        equations: [
+          'x_{\\max} = \\frac{(0.040\\text{ kg})(48.5\\text{ m s}^{-1})}{4.0\\text{ kg s}^{-1}} = \\frac{1.94}{4.0} = 0.485\\text{ m}',
+        ],
+      },
     ],
     finalAnswers: [
       '(a)\\; v_0 = 48.5\\text{ m s}^{-1}',
       '(b)\\; 90\\%\\text{ of initial } E_k \\text{ dissipated}',
       '(c)\\; T = 11.8\\text{ N}',
+      '(d)\\; x_{\\max} = 0.485\\text{ m}',
     ],
   },
   {
     id: '1B',
     parentId: 1,
-    parentTitle: 'Ballistic Pendulum',
+    parentTitle: 'Ballistic Pendulum & Viscous Dart',
     variantLabel: 'Variant B',
-    title: 'Pass-Through Projectile (Does Not Embed!)',
-    ibTopics: ['A.2', 'A.3'],
+    title: 'Pass-Through Projectile & Partial Linear-Drag Braking',
+    ibTopics: ['A.1', 'A.2', 'A.3'],
     whatsDifferent:
-      'The projectile passes completely THROUGH the wooden block instead of embedding—so the mass of the swinging pendulum is just $M$, and you must keep the exiting projectile’s momentum in $p_{\\text{after}}$!',
+      'The projectile passes completely THROUGH the wooden block (keeping its exit momentum in $p_{\\text{after}}$), and then in part (d) slows between TWO nonzero speeds in a viscous trough ($F = -bv$)!',
     statement:
-      'A $0.015\\text{ kg}$ projectile moving horizontally at $420\\text{ m s}^{-1}$ passes completely through a stationary $1.50\\text{ kg}$ wooden block hanging from a $1.60\\text{ m}$ cord and emerges horizontally at $120\\text{ m s}^{-1}$.',
+      'A $0.015\\text{ kg}$ projectile moving horizontally at $420\\text{ m s}^{-1}$ passes completely through a stationary $1.50\\text{ kg}$ wooden block hanging from a $1.60\\text{ m}$ cord and emerges horizontally at $120\\text{ m s}^{-1}$. After exiting, the projectile enters a long viscous braking trough exerting $F = -bv$ ($b = 0.60\\text{ kg s}^{-1}$).',
     given: [
       'Projectile mass $m = 0.015\\text{ kg}$, entry speed $u_b = 420\\text{ m s}^{-1}$, exit speed $v_b = 120\\text{ m s}^{-1}$',
       'Hanging block mass $M = 1.50\\text{ kg}$, cord length $\\ell = 1.60\\text{ m}$',
+      'Part (d) viscous trough drag coefficient $b = 0.60\\text{ kg s}^{-1}$',
     ],
     questions: [
       '(a) Find the speed $v_{\\text{block}}$ of the wooden block immediately after the projectile exits.',
       '(b) Determine the maximum angle $\\theta_{\\max}$ reached by the cord.',
       '(c) Calculate the cord tension $T$ immediately after the projectile exits.',
+      '(d) Calculate the distance $\\Delta x$ the exiting projectile travels inside the viscous trough while slowing from $120\\text{ m s}^{-1}$ down to $40\\text{ m s}^{-1}$.',
     ],
-    hint: 'Write full two-body momentum conservation: $m u_b = m v_b + M v_{\\text{block}}$. Only the block of mass $M$ swings!',
+    hint: 'Write full two-body momentum conservation $m u_b = m v_b + M v_{\\text{block}}$ (only mass $M$ swings!). For part (d), integrate $m\\,dv = -b\\,dx$ between $v_1 = 120$ and $v_2 = 40\\text{ m s}^{-1}$.',
     steps: [
       {
         title: '(a) Two-Body Conservation of Horizontal Momentum (Pass-Through)',
@@ -172,79 +186,96 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
           'T = 1.50(15.425) = 23.14\\text{ N} \\approx 23.1\\text{ N}',
         ],
       },
+      {
+        title: '(d) Partial Slowing Distance in Viscous Trough ($v_1 = 120 \\to v_2 = 40\\text{ m s}^{-1}$)',
+        explanation:
+          'Cancel $dt$ in $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$ to get $m\\,dv = -b\\,dx$, then integrate between the two nonzero speeds $v_1 = 120\\text{ m s}^{-1}$ and $v_2 = 40\\text{ m s}^{-1}$:',
+        formula: 'm\\int_{v_1}^{v_2} dv = -b\\int_{0}^{\\Delta x} dx \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
+        visual: 'p2-linear-drag',
+        equations: [
+          '\\Delta x = \\frac{(0.015)(120 - 40)}{0.60} = \\frac{(0.015)(80)}{0.60}',
+          '\\Delta x = \\frac{1.20}{0.60} = 2.00\\text{ m}',
+        ],
+      },
     ],
     finalAnswers: [
       '(a)\\; v_{\\text{block}} = 3.00\\text{ m s}^{-1}',
       '(b)\\; \\theta_{\\max} = 44.5^\\circ',
       '(c)\\; T = 23.1\\text{ N}',
+      '(d)\\; \\Delta x = 2.00\\text{ m}',
     ],
   },
 
   // =========================================================================
-  // PARENT 2: VISCOUS PENETRATION & PLANET TUNNEL
+  // PARENT 2: PLANET TUNNEL & UNIFORM SPHERE GRAVITY
   // =========================================================================
   {
     id: '2A',
     parentId: 2,
-    parentTitle: 'Viscous Penetration & Planet Tunnel',
+    parentTitle: 'Planet Tunnel & Uniform Sphere Gravity',
     variantLabel: 'Variant A',
-    title: 'Coasting Kayak with Linear Water Drag',
-    ibTopics: ['A.1', 'A.2'],
+    title: 'Planet Tunnel Drop: Enclosed Mass, Work & Speed at the Center',
+    ibTopics: ['A.3', 'D.1'],
     whatsDifferent:
-      'Applies the exact same $F = -bv$ reasoning to a numeric water-drag scenario and asks for a PARTIAL slowing distance between two nonzero speeds, not just total stopping distance.',
+      'Applies Problem 2’s linear interior force law $F(r) = -F_R(r/R)$ to a real probe dropped from the surface down a diametric tunnel—using the triangle area under $F(r)$ to compute its exact speed through the center!',
     statement:
-      'A $240\\text{ kg}$ kayak stops paddling at speed $u = 4.5\\text{ m s}^{-1}$ on calm water and experiences a resistive drag force $F = -bv$ with $b = 60\\text{ kg s}^{-1}$.',
+      'A spherical, nonrotating planet of uniform mass density has radius $R = 4.0 \\times 10^6\\text{ m}$ and surface gravitational field strength $g_0 = 6.4\\text{ m s}^{-2}$. A $50\\text{ kg}$ probe is released from rest at the surface ($r = R$) and falls freely down a narrow, evacuated diametric tunnel through the planet’s center.',
     given: [
-      'Kayak + paddler mass $m = 240\\text{ kg}$',
-      'Initial speed $u = 4.5\\text{ m s}^{-1}$; linear drag coefficient $b = 60\\text{ kg s}^{-1}$',
+      'Uniform planet radius $R = 4.0 \\times 10^6\\text{ m}$, surface gravity $g_0 = 6.4\\text{ m s}^{-2}$',
+      'Probe mass $m = 50\\text{ kg}$, released from rest ($u = 0$) at $r = R$',
+      'Inside the uniform sphere ($0 \\le r \\le R$): $|F(r)| = F_R\\left(\\frac{r}{R}\\right)$ with $F_R = m g_0$',
     ],
     questions: [
-      '(a) Find the kayak’s initial deceleration magnitude the instant paddling stops.',
-      '(b) Calculate the distance the kayak coasts while slowing from $4.5\\text{ m s}^{-1}$ down to $1.5\\text{ m s}^{-1}$.',
-      '(c) Find the total coasting distance until the kayak comes to rest.',
+      '(a) Find the percentage of the planet’s total mass enclosed inside $r = 0.50R$, and calculate the gravitational force on the probe at $r = 0.50R$.',
+      '(b) Using the area under the linear $|F(r)|$ graph from $r = R$ to $r = 0$, calculate the total work $W$ done by gravity on the probe as it falls to the center.',
+      '(c) Calculate the probe’s maximum speed $v_{\\max}$ as it passes through the center of the planet.',
     ],
-    hint: 'Start from $m\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx$, then integrate between any two speeds $v_1$ and $v_2$.',
+    hint: 'Enclosed mass scales as $(r/R)^3$, while interior force scales linearly as $r/R$. Because $|F(r)|$ is a straight line from $0$ to $F_R$, the work integral from $0$ to $R$ is simply the area of a triangle: $\\frac{1}{2} F_R R$!',
     steps: [
       {
-        title: '(a) Initial Deceleration Magnitude via Newton’s Second Law',
+        title: '(a) Enclosed Mass Fraction $(r/R)^3$ and Interior Force at $r = 0.50R$',
         explanation:
-          'At the instant paddling stops, the kayak moves at $v = u = 4.5\\text{ m s}^{-1}$, so the drag force has magnitude $F_0 = b u$. Divide by mass $m = 240\\text{ kg}$:',
-        formula: 'F_{\\text{net}} = m a \\implies |a_0| = \\frac{b u}{m}',
+          'Volume of a sphere scales as $r^3$, so enclosed mass at half-radius is only $(0.50)^3 = 12.5\\%$. Meanwhile, gravitational force inside a uniform sphere scales linearly with $r$ because $r^3 / r^2 = r$:',
+        formula: '\\frac{M_{\\text{enc}}}{M} = \\left(\\frac{r}{R}\\right)^3, \\qquad |F(r)| = m g_0\\left(\\frac{r}{R}\\right)',
+        visual: 'p2-shell-sphere',
         equations: [
-          'F_0 = (60\\text{ kg s}^{-1})(4.5\\text{ m s}^{-1}) = 270\\text{ N}',
-          '|a_0| = \\frac{270\\text{ N}}{240\\text{ kg}} = 1.125\\text{ m s}^{-2} \\approx 1.13\\text{ m s}^{-2}',
+          '\\frac{M_{\\text{enc}}}{M} = (0.50)^3 = 0.125 = 12.5\\%',
+          'F_R = m g_0 = (50\\text{ kg})(6.4\\text{ m s}^{-2}) = 320\\text{ N}',
+          '|F(0.50R)| = (320\\text{ N})(0.50) = 160\\text{ N}\\text{ toward center}',
         ],
       },
       {
-        title: '(b) Partial Coasting Distance Using Gentle Linear-Drag Calculus ($m\\,dv = -b\\,dx$)',
+        title: '(b) Work Done by Gravity from Surface to Center (Triangle Area Integral)',
         explanation:
-          'Acceleration is NOT constant (drag weakens as $v$ drops), so SUVAT fails. Write $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$, cancel $dt$, and integrate from $v_1 = 4.5\\text{ m s}^{-1}$ to $v_2 = 1.5\\text{ m s}^{-1}$:',
-        formula: 'm\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\int_{v_1}^{v_2} dv = -b\\int_{0}^{\\Delta x} dx \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
-        visual: 'p2-linear-drag',
+          'Because the inward force varies linearly from $F_R = 320\\text{ N}$ at $r = R$ down to $0$ at $r = 0$, the work done is the triangular area under the $|F(r)|$ graph (equivalently $\\int_0^R F_R(r/R)\\,dr$):',
+        formula: 'W = \\int_{0}^{R} F_R\\left(\\frac{r}{R}\\right)dr = \\frac{1}{2} F_R R',
+        visual: 'p2-twin-gravity',
         equations: [
-          '\\Delta x = \\frac{240(4.5 - 1.5)}{60} = \\frac{240(3.0)}{60}',
-          '\\Delta x = (4.0)(3.0) = 12.0\\text{ m}',
+          'W = \\frac{1}{2}(320\\text{ N})(4.0 \\times 10^6\\text{ m})',
+          'W = (160)(4.0 \\times 10^6) = 6.40 \\times 10^8\\text{ J}',
         ],
       },
       {
-        title: '(c) Total Stopping Distance ($v_2 = 0$)',
-        explanation: 'Apply the exact same formula from $v_1 = 4.5\\text{ m s}^{-1}$ down to rest $v_2 = 0$:',
-        formula: 'x_{\\max} = \\frac{m(u - 0)}{b} = \\frac{m u}{b}',
+        title: '(c) Maximum Speed at the Center via the Work–Energy Theorem',
+        explanation:
+          'All $6.40 \\times 10^8\\text{ J}$ of gravitational work converts into kinetic energy at the center (notice symbolically $v_{\\max} = \\sqrt{g_0 R}$, independent of probe mass $m$!):',
+        formula: 'W = \\Delta E_k = \\frac{1}{2}m v_{\\max}^2 \\implies v_{\\max} = \\sqrt{\\frac{2W}{m}} = \\sqrt{g_0 R}',
         equations: [
-          'x_{\\max} = \\frac{(240)(4.5)}{60} = (4.0)(4.5) = 18.0\\text{ m}',
+          'v_{\\max} = \\sqrt{\\frac{2(6.40 \\times 10^8\\text{ J})}{50\\text{ kg}}} = \\sqrt{2.56 \\times 10^7\\text{ m}^2\\text{ s}^{-2}}',
+          'v_{\\max} = 5.06 \\times 10^3\\text{ m s}^{-1}',
         ],
       },
     ],
     finalAnswers: [
-      '(a)\\; |a_0| = 1.13\\text{ m s}^{-2}',
-      '(b)\\; \\Delta x = 12.0\\text{ m}',
-      '(c)\\; x_{\\max} = 18.0\\text{ m}',
+      '(a)\\; M_{\\text{enc}} = 12.5\\%\\,M, \\quad |F(0.50R)| = 160\\text{ N}',
+      '(b)\\; W = 6.40 \\times 10^8\\text{ J}',
+      '(c)\\; v_{\\max} = 5.06 \\times 10^3\\text{ m s}^{-1}',
     ],
   },
   {
     id: '2B',
     parentId: 2,
-    parentTitle: 'Viscous Penetration & Planet Tunnel',
+    parentTitle: 'Planet Tunnel & Uniform Sphere Gravity',
     variantLabel: 'Variant B',
     title: 'Asteroid Mine Shaft & Twin-Location Gravity Puzzle',
     ibTopics: ['D.1'],

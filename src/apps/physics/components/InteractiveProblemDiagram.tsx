@@ -17,11 +17,12 @@ const P7_DATA = [
 ];
 
 // ============================================================================
-// P1: Ballistic Pendulum — Interactive Stage & Angle Schematic
+// P1: Ballistic Pendulum & Viscous Dart (Parts a–d) — Interactive Schematic
 // ============================================================================
 const DiagramP1: React.FC = () => {
-  const [phase, setPhase] = useState<'before' | 'embed' | 'swing'>('swing');
+  const [phase, setPhase] = useState<'before' | 'embed' | 'swing' | 'drag'>('swing');
   const [thetaDeg, setThetaDeg] = useState(36);
+  const [dragFrac, setDragFrac] = useState(0.45);
   const [showFbd, setShowFbd] = useState(true);
 
   const pivX = 220;
@@ -36,12 +37,13 @@ const DiagramP1: React.FC = () => {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold dark:border-white/10 dark:bg-white/[0.04]">
+        <div className="inline-flex flex-wrap rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold dark:border-white/10 dark:bg-white/[0.04]">
           {(
             [
               ['before', '1. Impact'],
               ['embed', '2. Embedded'],
-              ['swing', '3. Max Height'],
+              ['swing', '3. Swing (a–b)'],
+              ['drag', '4. Fixed Block (d)'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -58,20 +60,87 @@ const DiagramP1: React.FC = () => {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => setShowFbd((v) => !v)}
-          className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-            showFbd
-              ? 'border-indigo-400/50 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
-              : 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400'
-          }`}
-        >
-          <Eye className="h-3 w-3" />
-          FBD
-        </button>
+        {phase !== 'drag' && (
+          <button
+            type="button"
+            onClick={() => setShowFbd((v) => !v)}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+              showFbd
+                ? 'border-indigo-400/50 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
+                : 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400'
+            }`}
+          >
+            <Eye className="h-3 w-3" />
+            FBD
+          </button>
+        )}
       </div>
 
+      {phase === 'drag' ? (
+        <svg viewBox="0 0 420 200" className="h-auto w-full rounded-xl border border-slate-200/80 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#080a0f]">
+          <defs>
+            <marker id="arr-p1d-r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 Z" fill="#f43f5e" />
+            </marker>
+            <marker id="arr-p1d-g" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 Z" fill="#10b981" />
+            </marker>
+          </defs>
+          {/* Fixed Wood Block */}
+          <rect x="130" y="42" width="245" height="116" rx="8" fill="#f59e0b" fillOpacity="0.14" stroke="#f59e0b" strokeWidth="2" />
+          <text x="252" y="62" textAnchor="middle" fill="#f59e0b" fontSize="11" fontWeight="700" fontFamily="monospace">
+            PART (d): FIXED BLOCK (F = −bv)
+          </text>
+          {/* Stopping depth marker */}
+          <line x1="335" y1="74" x2="335" y2="146" stroke="currentColor" strokeOpacity="0.3" strokeDasharray="4 3" />
+          <text x="335" y="168" textAnchor="middle" fill="currentColor" opacity="0.65" fontSize="10.5" fontFamily="monospace">
+            x_max = mv₀/b
+          </text>
+          <text x="130" y="168" textAnchor="middle" fill="currentColor" opacity="0.65" fontSize="10.5" fontFamily="monospace">
+            x = 0
+          </text>
+
+          {/* Dart at penetration fraction */}
+          {(() => {
+            const xDart = 130 + dragFrac * 205;
+            const vRatio = Math.max(0, 1 - dragFrac);
+            return (
+              <g>
+                <line x1="130" y1="100" x2={xDart} y2="100" stroke="#f59e0b" strokeOpacity="0.4" strokeWidth="6" />
+                <polygon points={`${xDart - 18},95 ${xDart},100 ${xDart - 18},105`} fill="#6366f1" />
+                {vRatio > 0.04 && (
+                  <>
+                    <line
+                      x1={xDart + 4}
+                      y1="100"
+                      x2={xDart + 4 + vRatio * 55}
+                      y2="100"
+                      stroke="#10b981"
+                      strokeWidth="2.2"
+                      markerEnd="url(#arr-p1d-g)"
+                    />
+                    <text x={xDart + 10 + vRatio * 30} y="90" fill="#10b981" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+                      v
+                    </text>
+                    <line
+                      x1={xDart - 18}
+                      y1="118"
+                      x2={xDart - 18 - vRatio * 62}
+                      y2="118"
+                      stroke="#f43f5e"
+                      strokeWidth="2.2"
+                      markerEnd="url(#arr-p1d-r)"
+                    />
+                    <text x={xDart - 22 - vRatio * 36} y="134" fill="#f43f5e" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+                      −bv
+                    </text>
+                  </>
+                )}
+              </g>
+            );
+          })()}
+        </svg>
+      ) : (
       <svg viewBox="0 0 420 215" className="h-auto w-full rounded-xl border border-slate-200/80 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#080a0f]">
         <defs>
           <marker id="arr-p1-blue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
@@ -208,6 +277,7 @@ const DiagramP1: React.FC = () => {
           </g>
         )}
       </svg>
+      )}
 
       {phase === 'swing' && (
         <div className="flex items-center gap-3 text-xs">
@@ -228,180 +298,117 @@ const DiagramP1: React.FC = () => {
         </div>
       )}
 
+      {phase === 'drag' && (
+        <div className="flex items-center gap-3 text-xs">
+          <span className="font-mono text-slate-500 dark:text-slate-400">
+            Penetration <MathInline tex="x / x_{\max}" />
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.02}
+            value={dragFrac}
+            onChange={(e) => setDragFrac(Number(e.target.value))}
+            className="flex-1"
+          />
+          <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">
+            {Math.round(dragFrac * 100)}%
+          </span>
+        </div>
+      )}
+
       <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 text-xs text-slate-700 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-300">
-        <MathInline
-          tex={`h = \\ell(1 - \\cos ${thetaDeg}^\\circ) \\approx ${hFactor}\\,\\ell, \\qquad v_0 = \\frac{m + M_0}{m}\\sqrt{2g\\ell(1-\\cos\\theta_{\\max})}`}
-        />
+        {phase === 'drag' ? (
+          <MathInline
+            tex={`v(x) = v_0\\left(1 - \\frac{x}{x_{\\max}}\\right) = ${(1 - dragFrac).toFixed(2)}\\,v_0, \\qquad x_{\\max} = \\frac{mv_0}{b}`}
+          />
+        ) : (
+          <MathInline
+            tex={`h = \\ell(1 - \\cos ${thetaDeg}^\\circ) \\approx ${hFactor}\\,\\ell, \\qquad v_0 = \\frac{m + M_0}{m}\\sqrt{2g\\ell(1-\\cos\\theta_{\\max})}`}
+          />
+        )}
       </div>
     </div>
   );
 };
 
 // ============================================================================
-// P2: Viscous Penetration & Planet Tunnel — Dual Interactive Diagram
+// P2: Planet Tunnel & Uniform Sphere Gravity — Interactive Radial Schematic
 // ============================================================================
 const DiagramP2: React.FC = () => {
-  const [sub, setSub] = useState<'drag' | 'tunnel'>('tunnel');
-  const [frac, setFrac] = useState(0.55); // for drag: x/x_max in [0,1]; for tunnel: r/R in [-1,1]
-
-  const rRatio = sub === 'tunnel' ? +(frac * 2 - 1).toFixed(2) : frac;
+  const [frac, setFrac] = useState(0.75); // maps to r/R in [-1, 1]
+  const rRatio = +(frac * 2 - 1).toFixed(2);
 
   return (
     <div className="space-y-3">
-      <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold dark:border-white/10 dark:bg-white/[0.04]">
-        <button
-          type="button"
-          onClick={() => setSub('drag')}
-          className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
-            sub === 'drag'
-              ? 'bg-white text-indigo-700 shadow-2xs dark:bg-white/12 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400'
-          }`}
-        >
-          Mech 1(d): Viscous Drag
-        </button>
-        <button
-          type="button"
-          onClick={() => setSub('tunnel')}
-          className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
-            sub === 'tunnel'
-              ? 'bg-white text-indigo-700 shadow-2xs dark:bg-white/12 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400'
-          }`}
-        >
-          Mech 2: Planet Tunnel SHM
-        </button>
+      <div className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        Uniform Spherical Planet (Radius <MathInline tex="R" />, Density <MathInline tex="\rho" />) — Shell Result
       </div>
 
-      {sub === 'drag' ? (
-        <svg viewBox="0 0 420 200" className="h-auto w-full rounded-xl border border-slate-200/80 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#080a0f]">
-          <defs>
-            <marker id="arr-p2-r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-              <path d="M0,0 L7,3.5 L0,7 Z" fill="#f43f5e" />
-            </marker>
-            <marker id="arr-p2-g" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-              <path d="M0,0 L7,3.5 L0,7 Z" fill="#10b981" />
-            </marker>
-          </defs>
-          {/* Fixed Wood Block */}
-          <rect x="130" y="42" width="245" height="116" rx="8" fill="#f59e0b" fillOpacity="0.14" stroke="#f59e0b" strokeWidth="2" />
-          <text x="252" y="62" textAnchor="middle" fill="#f59e0b" fontSize="11" fontWeight="700" fontFamily="monospace">
-            FIXED BLOCK (F = −bv)
-          </text>
-          {/* Stopping depth marker */}
-          <line x1="335" y1="74" x2="335" y2="146" stroke="currentColor" strokeOpacity="0.3" strokeDasharray="4 3" />
-          <text x="335" y="168" textAnchor="middle" fill="currentColor" opacity="0.65" fontSize="10.5" fontFamily="monospace">
-            x_max = mv₀/b
-          </text>
-          <text x="130" y="168" textAnchor="middle" fill="currentColor" opacity="0.65" fontSize="10.5" fontFamily="monospace">
-            x = 0
-          </text>
-
-          {/* Dart at penetration fraction */}
-          {(() => {
-            const xDart = 130 + frac * 205;
-            const vRatio = Math.max(0, 1 - frac);
-            return (
-              <g>
-                <line x1="130" y1="100" x2={xDart} y2="100" stroke="#f59e0b" strokeOpacity="0.4" strokeWidth="6" />
-                <polygon points={`${xDart - 18},95 ${xDart},100 ${xDart - 18},105`} fill="#6366f1" />
-                {vRatio > 0.04 && (
-                  <>
-                    <line
-                      x1={xDart + 4}
-                      y1="100"
-                      x2={xDart + 4 + vRatio * 55}
-                      y2="100"
-                      stroke="#10b981"
-                      strokeWidth="2.2"
-                      markerEnd="url(#arr-p2-g)"
-                    />
-                    <text x={xDart + 10 + vRatio * 30} y="90" fill="#10b981" fontSize="10.5" fontWeight="700" fontFamily="monospace">
-                      v
-                    </text>
-                    <line
-                      x1={xDart - 18}
-                      y1="118"
-                      x2={xDart - 18 - vRatio * 62}
-                      y2="118"
-                      stroke="#f43f5e"
-                      strokeWidth="2.2"
-                      markerEnd="url(#arr-p2-r)"
-                    />
-                    <text x={xDart - 22 - vRatio * 36} y="134" fill="#f43f5e" fontSize="10.5" fontWeight="700" fontFamily="monospace">
-                      −bv
-                    </text>
-                  </>
-                )}
-              </g>
-            );
-          })()}
-        </svg>
-      ) : (
-        <svg viewBox="0 0 420 215" className="h-auto w-full rounded-xl border border-slate-200/80 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#080a0f]">
-          <defs>
-            <marker id="arr-p2-force" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-              <path d="M0,0 L7,3.5 L0,7 Z" fill="#f43f5e" />
-            </marker>
-          </defs>
-          {/* Planet Sphere */}
-          <circle cx="210" cy="108" r="84" fill="#6366f1" fillOpacity="0.1" stroke="#6366f1" strokeWidth="2" />
-          {/* Enclosed Sphere of radius |r| */}
-          <circle
-            cx="210"
-            cy="108"
-            r={Math.abs(rRatio) * 84}
-            fill="#10b981"
-            fillOpacity="0.18"
-            stroke="#10b981"
-            strokeDasharray="4 3"
-            strokeWidth="1.6"
-          />
-          {/* Diametric Tunnel */}
-          <rect x="200" y="24" width="20" height="168" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.3" />
-          {/* Center dot */}
-          <circle cx="210" cy="108" r="3" fill="currentColor" opacity="0.7" />
-          {/* Radius label R */}
-          <line x1="210" y1="108" x2="294" y2="108" stroke="#6366f1" strokeDasharray="3 3" />
-          <text x="255" y="102" fill="#6366f1" fontSize="11.5" fontWeight="700" fontFamily="monospace">
-            R (density ρ)
-          </text>
-          {/* Ball at position r */}
-          {(() => {
-            const by = 108 - rRatio * 78;
-            const forceLen = Math.abs(rRatio) * 52;
-            const forceDir = rRatio > 0 ? 1 : -1;
-            return (
-              <g>
-                <circle cx="210" cy={by} r="7" fill="#f59e0b" stroke="#0f172a" strokeWidth="1.5" />
-                <text x="228" y={by + 4} fill="#f59e0b" fontSize="11" fontWeight="700" fontFamily="monospace">
-                  m (r = {rRatio.toFixed(2)}R)
-                </text>
-                {Math.abs(rRatio) > 0.06 && (
-                  <>
-                    <line
-                      x1="210"
-                      y1={by}
-                      x2="210"
-                      y2={by + forceDir * forceLen}
-                      stroke="#f43f5e"
-                      strokeWidth="2.4"
-                      markerEnd="url(#arr-p2-force)"
-                    />
-                    <text x="164" y={by + forceDir * (forceLen / 2) + 4} fill="#f43f5e" fontSize="10.5" fontWeight="700" fontFamily="monospace">
-                      F_g ∝ −r
-                    </text>
-                  </>
-                )}
-              </g>
-            );
-          })()}
-        </svg>
-      )}
+      <svg viewBox="0 0 420 215" className="h-auto w-full rounded-xl border border-slate-200/80 bg-slate-50/70 dark:border-white/[0.08] dark:bg-[#080a0f]">
+        <defs>
+          <marker id="arr-p2-force" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#f43f5e" />
+          </marker>
+        </defs>
+        {/* Planet Sphere */}
+        <circle cx="210" cy="108" r="84" fill="#6366f1" fillOpacity="0.1" stroke="#6366f1" strokeWidth="2" />
+        {/* Enclosed Sphere of radius |r| */}
+        <circle
+          cx="210"
+          cy="108"
+          r={Math.abs(rRatio) * 84}
+          fill="#10b981"
+          fillOpacity="0.18"
+          stroke="#10b981"
+          strokeDasharray="4 3"
+          strokeWidth="1.6"
+        />
+        {/* Diametric Tunnel */}
+        <rect x="200" y="24" width="20" height="168" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.3" />
+        {/* Center dot */}
+        <circle cx="210" cy="108" r="3" fill="currentColor" opacity="0.7" />
+        {/* Radius label R */}
+        <line x1="210" y1="108" x2="294" y2="108" stroke="#6366f1" strokeDasharray="3 3" />
+        <text x="255" y="102" fill="#6366f1" fontSize="11.5" fontWeight="700" fontFamily="monospace">
+          R (density ρ)
+        </text>
+        {/* Ball at position r */}
+        {(() => {
+          const by = 108 - rRatio * 78;
+          const forceLen = Math.abs(rRatio) * 52;
+          const forceDir = rRatio > 0 ? 1 : -1;
+          return (
+            <g>
+              <circle cx="210" cy={by} r="7" fill="#f59e0b" stroke="#0f172a" strokeWidth="1.5" />
+              <text x="228" y={by + 4} fill="#f59e0b" fontSize="11" fontWeight="700" fontFamily="monospace">
+                m (r = {rRatio.toFixed(2)}R)
+              </text>
+              {Math.abs(rRatio) > 0.06 && (
+                <>
+                  <line
+                    x1="210"
+                    y1={by}
+                    x2="210"
+                    y2={by + forceDir * forceLen}
+                    stroke="#f43f5e"
+                    strokeWidth="2.4"
+                    markerEnd="url(#arr-p2-force)"
+                  />
+                  <text x="164" y={by + forceDir * (forceLen / 2) + 4} fill="#f43f5e" fontSize="10.5" fontWeight="700" fontFamily="monospace">
+                    F_g ∝ −r
+                  </text>
+                </>
+              )}
+            </g>
+          );
+        })()}
+      </svg>
 
       <div className="flex items-center gap-3 text-xs">
         <span className="font-mono text-slate-500 dark:text-slate-400">
-          {sub === 'drag' ? 'Penetration x / x_max' : 'Ball Position r / R'}
+          Ball Position <MathInline tex="r / R" />
         </span>
         <input
           type="range"
@@ -413,20 +420,14 @@ const DiagramP2: React.FC = () => {
           className="flex-1"
         />
         <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">
-          {sub === 'drag' ? `${Math.round(frac * 100)}%` : `${rRatio.toFixed(2)}R`}
+          {rRatio.toFixed(2)}R
         </span>
       </div>
 
       <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 text-xs text-slate-700 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-300">
-        {sub === 'drag' ? (
-          <MathInline
-            tex={`v(x) = v_0\\left(1 - \\frac{x}{x_{\\max}}\\right) = ${(1 - frac).toFixed(2)}\\,v_0, \\qquad x_{\\max} = \\frac{mv_0}{b}`}
-          />
-        ) : (
-          <MathInline
-            tex={`M_{\\text{enc}} = \\left|\\frac{r}{R}\\right|^3 M = ${Math.abs(rRatio ** 3).toFixed(3)}\\,M, \\qquad F_r = -\\frac{4}{3}\\pi G\\rho m r`}
-          />
-        )}
+        <MathInline
+          tex={`M_{\\text{enc}} = \\left|\\frac{r}{R}\\right|^3 M = ${Math.abs(rRatio ** 3).toFixed(3)}\\,M, \\qquad F(r) = -\\frac{4}{3}\\pi G\\rho m r`}
+        />
       </div>
     </div>
   );

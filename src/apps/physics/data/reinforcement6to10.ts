@@ -78,59 +78,62 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     parentId: 6,
     parentTitle: 'Block Sliding on Long Slab',
     variantLabel: 'Variant B',
-    title: 'Work Accounting & Thermal Energy Proof',
+    title: 'Toolbox on Ice Sled: Work Accounting & Thermal Energy Proof',
     ibTopics: ['A.2', 'A.3'],
     whatsDifferent:
-      'Deepens Problem 6(d) by comparing work done by friction on BOTH bodies and proving how internal friction converts kinetic energy into heat ($E_{\\text{thermal}} = f_k L_{\\min}$)!',
+      'Deepens Problem 6(d) in a standalone scenario by comparing work done by friction on BOTH bodies and proving how internal friction converts kinetic energy into heat ($E_{\\text{thermal}} = f_k L_{\\text{slip}}$)!',
     statement:
-      'Using the crate–cart system from Variant 6A ($M_B = 1.0\\text{ kg}$, $M_S = 2.0\\text{ kg}$, $v_0 = 6.0\\text{ m s}^{-1}$, $v_f = 2.0\\text{ m s}^{-1}$, $f_k = 2.94\\text{ N}$, $x_B = 5.44\\text{ m}$, $x_S = 1.36\\text{ m}$), analyze the energy budget of internal friction.',
+      'A $2.0\\text{ kg}$ toolbox slides horizontally at $v_0 = 8.0\\text{ m s}^{-1}$ onto a stationary $6.0\\text{ kg}$ sled resting on frictionless ice. Kinetic friction between the toolbox and sled ($\\mu_k = 0.25$) brings them to a common final speed before the toolbox reaches the end of the sled.',
     given: [
-      'Friction magnitude $f_k = 2.94\\text{ N}$ (left on crate, right on cart)',
-      'Ground displacements during slipping: $x_B = 5.44\\text{ m}$, $x_S = 1.36\\text{ m}$ ($L_{\\min} = 4.08\\text{ m}$)',
+      'Toolbox mass $M_B = 2.0\\text{ kg}$, initial speed $v_0 = 8.0\\text{ m s}^{-1}$',
+      'Sled mass $M_S = 6.0\\text{ kg}$, initially at rest ($u_S = 0$); frictionless ice',
+      'Kinetic friction between toolbox and sled: $\\mu_k = 0.25$; $g = 9.8\\text{ m s}^{-2}$',
     ],
     questions: [
-      '(a) Calculate the work done by friction on the crate ($W_B$) and verify against $\\Delta E_{k,B}$.',
-      '(b) Calculate the work done by friction on the cart ($W_S$) and verify against $\\Delta E_{k,S}$.',
-      '(c) Show that the total thermal energy generated equals $f_k L_{\\min}$ (not $f_k x_B$!).',
+      '(a) Find the common final speed $v_f$, kinetic friction force $f_k$, and ground displacements $x_B$ and $x_S$ during slipping.',
+      '(b) Calculate the work done by friction on the toolbox ($W_B$) and on the sled ($W_S$), verifying each against $\\Delta E_k$.',
+      '(c) Prove that the total thermal energy generated equals $f_k L_{\\text{slip}}$ where $L_{\\text{slip}} = x_B - x_S$ (not $f_k x_B$!).',
     ],
-    hint: 'Remember friction does NEGATIVE work on the slowing crate and POSITIVE work on the accelerating cart; their sum equals the net kinetic energy lost by the system!',
+    hint: 'Find $v_f$ from momentum conservation, $f_k = \\mu_k M_B g$, and slip time $t = v_f / a_S$. Friction does NEGATIVE work on the slowing toolbox and POSITIVE work on the accelerating sled.',
     steps: [
       {
-        title: '(a) Negative Work Done by Friction on the Crate ($W_B$) & $\\Delta E_{k,B}$ Check',
+        title: '(a) Common Speed $v_f$, Friction $f_k$, Slip Time $t$, and Displacements $x_B, x_S$',
         explanation:
-          'On the crate, friction points **left** while the crate slides **right** ($\\theta = 180^\\circ, \\cos 180^\\circ = -1$). Compute $W_B$ and verify it equals $\\Delta E_{k,B}$:',
-        formula: 'W_B = f_k\\,x_B\\cos 180^\\circ = -f_k x_B, \\qquad \\Delta E_{k,B} = \\frac{1}{2}M_B(v_f^2 - v_0^2)',
+          'Conserve horizontal momentum first, compute $f_k = \\mu_k M_B g$ and sled acceleration $a_S = f_k / M_S$, find slip time $t$, and use $s = \\frac{u+v}{2}t$ for both ground displacements:',
+        formula:
+          'M_B v_0 = (M_B + M_S)v_f, \\qquad f_k = \\mu_k M_B g, \\qquad t = \\frac{v_f}{a_S}, \\qquad s = \\left(\\frac{u+v}{2}\\right)t',
         visual: 'p6-slip-fbd',
         equations: [
-          'W_B = -(2.94\\text{ N})(5.442\\text{ m}) = -16.0\\text{ J}',
-          '\\Delta E_{k,B} = \\frac{1}{2}(1.0)(2.0^2 - 6.0^2) = (0.5)(4.0 - 36.0) = -16.0\\text{ J} \\;\\checkmark',
+          'v_f = \\frac{(2.0)(8.0)}{2.0 + 6.0} = \\frac{16.0}{8.0} = 2.0\\text{ m s}^{-1}, \\qquad f_k = (0.25)(2.0)(9.8) = 4.90\\text{ N}',
+          'a_S = \\frac{4.90}{6.0} = 0.8167\\text{ m s}^{-2} \\implies t = \\frac{2.0}{0.8167} = 2.449\\text{ s}',
+          'x_B = \\frac{8.0 + 2.0}{2}(2.449) = 12.245\\text{ m}, \\qquad x_S = \\frac{0 + 2.0}{2}(2.449) = 2.449\\text{ m}',
         ],
       },
       {
-        title: '(b) Positive Work Done by Friction on the Cart ($W_S$) & $\\Delta E_{k,S}$ Check',
+        title: '(b) Negative Work on Toolbox ($W_B$) & Positive Work on Sled ($W_S$)',
         explanation:
-          'On the cart, Newton’s 3rd Law friction points **right**—in the exact same direction as its displacement ($\\theta = 0^\\circ, \\cos 0^\\circ = +1$). Compute $W_S$ and verify against $\\Delta E_{k,S}$:',
-        formula: 'W_S = f_k\\,x_S\\cos 0^\\circ = +f_k x_S, \\qquad \\Delta E_{k,S} = \\frac{1}{2}M_S(v_f^2 - 0^2)',
+          'On the toolbox, friction points opposite to rightward motion ($\\cos 180^\\circ = -1$). On the sled, Newton’s 3rd Law friction pushes forward ($\\cos 0^\\circ = +1$). Verify both against $\\Delta E_k = \\frac{1}{2}m(v_f^2 - u^2)$:',
+        formula: 'W = F s \\cos\\theta, \\qquad \\Delta E_k = \\frac{1}{2}m(v_f^2 - u^2)',
         equations: [
-          'W_S = +(2.94\\text{ N})(1.361\\text{ m}) = +4.0\\text{ J}',
-          '\\Delta E_{k,S} = \\frac{1}{2}(2.0)(2.0^2 - 0) = (1.0)(4.0) = +4.0\\text{ J} \\;\\checkmark',
+          'W_B = -(4.90)(12.245) = -60.0\\text{ J} = \\frac{1}{2}(2.0)(2.0^2 - 8.0^2) \\;\\checkmark',
+          'W_S = +(4.90)(2.449) = +12.0\\text{ J} = \\frac{1}{2}(6.0)(2.0^2 - 0^2) \\;\\checkmark',
         ],
       },
       {
-        title: '(c) Sum Internal Works to Prove $E_{\\text{thermal}} = f_k L_{\\min}$',
+        title: '(c) Sum Internal Works to Prove $E_{\\text{thermal}} = f_k L_{\\text{slip}}$',
         explanation:
-          'Add the negative work on the crate and the positive work on the cart, then factor out $-f_k$ to see why thermal energy depends on the **relative** slide $L_{\\min} = x_B - x_S$ (not $x_B$ alone!):',
-        formula: 'W_{\\text{net, internal}} = W_B + W_S = -f_k x_B + f_k x_S = -f_k(x_B - x_S) = -f_k L_{\\min}',
+          'Add both works and factor out $-f_k$ to show heat depends strictly on the **relative** sliding distance $L_{\\text{slip}} = x_B - x_S = 12.245 - 2.449 = 9.796\\text{ m}$:',
+        formula: 'W_{\\text{net, internal}} = W_B + W_S = -f_k x_B + f_k x_S = -f_k(x_B - x_S) = -f_k L_{\\text{slip}}',
         equations: [
-          'W_B + W_S = -16.0\\text{ J} + 4.0\\text{ J} = -12.0\\text{ J}',
-          'E_{\\text{thermal}} = f_k L_{\\min} = (2.94\\text{ N})(4.082\\text{ m}) = 12.0\\text{ J} \\;\\checkmark',
+          'W_B + W_S = -60.0\\text{ J} + 12.0\\text{ J} = -48.0\\text{ J}',
+          'E_{\\text{thermal}} = f_k L_{\\text{slip}} = (4.90\\text{ N})(9.796\\text{ m}) = 48.0\\text{ J} \\;\\checkmark',
         ],
       },
     ],
     finalAnswers: [
-      '(a)\\; W_B = -16.0\\text{ J}',
-      '(b)\\; W_S = +4.0\\text{ J}',
-      '(c)\\; E_{\\text{thermal}} = 12.0\\text{ J} = f_k L_{\\min}',
+      '(a)\\; v_f = 2.0\\text{ m s}^{-1}, \\quad x_B = 12.2\\text{ m}, \\quad x_S = 2.45\\text{ m}',
+      '(b)\\; W_B = -60.0\\text{ J}, \\quad W_S = +12.0\\text{ J}',
+      '(c)\\; E_{\\text{thermal}} = 48.0\\text{ J} = f_k L_{\\text{slip}}',
     ],
   },
 

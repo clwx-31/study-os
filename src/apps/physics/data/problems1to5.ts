@@ -2,26 +2,28 @@ import { ProblemData } from '../types';
 
 export const PROBLEMS_1_TO_5: ProblemData[] = [
   // =========================================================================
-  // PROBLEM 1: BALLISTIC PENDULUM
+  // PROBLEM 1: BALLISTIC PENDULUM & VISCOUS DART
   // =========================================================================
   {
     id: 1,
     slug: 'ballistic-pendulum',
-    title: 'Ballistic Pendulum',
-    subtitle: 'Inelastic Momentum Conservation, Energy Conservation & Pendulum Tension',
-    worksheetTag: 'Mech 1 — Ballistic Pendulum',
-    ibTopics: ['A.2', 'A.3'],
+    title: 'Ballistic Pendulum & Viscous Dart',
+    subtitle: 'Inelastic Momentum, Energy Conservation, Tension & Linear Drag Penetration',
+    worksheetTag: 'Mech 1 — Dart & Block (Parts a–d)',
+    ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
-      'IB SL A.2 Conservation of Linear Momentum & Circular Motion ($F_c = mv^2/\\ell$), A.3 Conservation of Mechanical Energy ($E_k \\to E_p$).',
+      'IB SL A.2 Conservation of Momentum & Circular Motion ($F_c = mv^2/\\ell$), A.3 Conservation of Mechanical Energy ($E_k \\to E_p$), plus gentle calculus for linear drag $F = -bv$ in Part (d).',
+    extensionBadge: 'Gentle Calculus Step in Part (d)',
     calculusPreview:
-      'mv_0 = (m+M_0)v_f, \\qquad \\frac{1}{2}(m+M_0)v_f^2 = (m+M_0)g\\ell(1-\\cos\\theta_{\\max})',
+      'mv_0 = (m+M_0)v_f, \\qquad T = (m+M_0)g(3 - 2\\cos\\theta_{\\max}), \\qquad x_{\\max} = \\frac{mv_0}{b}',
     statement:
-      'In a laboratory experiment, you wish to determine the initial speed of a dart just after it leaves a dart gun. The dart, of mass $m$, is fired with the gun very close to a wooden block of mass $M_0$, which hangs from a cord of length $\\ell$ and negligible mass. Assume the size of the block is negligible compared to $\\ell$, and the dart is moving horizontally when it hits the left side of the block at its center and becomes embedded in it. The block swings up to a maximum angle $\\theta_{\\max}$ from the vertical. Express your answers in terms of $m$, $M_0$, $\\ell$, $\\theta_{\\max}$, and $g$.',
+      'In a laboratory experiment, you wish to determine the initial speed of a dart just after it leaves a dart gun. The dart, of mass $m$, is fired with the gun very close to a wooden block of mass $M_0$, which hangs from a cord of length $\\ell$ and negligible mass. Assume the size of the block is negligible compared to $\\ell$, and the dart is moving horizontally when it hits the left side of the block at its center and becomes embedded in it. The block swings up to a maximum angle $\\theta_{\\max}$ from the vertical. In part (d), the same dart is shot at speed $v_0$ into a wooden block that is fixed in place and exerts a velocity-dependent resistive force $\\mathbf{F} = -b\\mathbf{v}$. Express your answers in terms of $m$, $M_0$, $\\ell$, $\\theta_{\\max}$, $v_0$, $b$, and $g$.',
     givenSummary: [
       'Dart mass $m$, fired horizontally at initial speed $v_0$',
       'Hanging wooden block mass $M_0$ on massless cord of length $\\ell$',
       'Completely inelastic collision (dart embeds), then swings to maximum angle $\\theta_{\\max}$',
       'Lab equipment for part (c): Meter stick, Stopwatch, Set of known masses, Protractor, $5\\text{ m}$ of string, Five more blocks of mass $M_0$, Spring',
+      'Part (d): Same dart shot at speed $v_0$ into a **fixed** wooden block exerting linear drag $\\mathbf{F} = -b\\mathbf{v}$',
     ],
     parts: [
       {
@@ -176,6 +178,59 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         finalAnswer:
           '\\text{Horizontal launch from height } H \\text{ to range } R: \\quad v_0 = R\\sqrt{\\frac{g}{2H}}',
       },
+      {
+        id: 'd',
+        label: '(d)',
+        prompt:
+          'The dart is now shot at speed $v_0$ into a block of wood that is fixed in place. The block exerts a resistive force $\\mathbf{F} = -b\\mathbf{v}$ on the dart, where $b$ is a positive constant and $\\mathbf{v}$ is the velocity of the dart. Derive an expression for the distance $x_{\\max}$ the dart penetrates into the block before stopping.',
+        steps: [
+          {
+            id: '1d-1',
+            phase: 'Principle',
+            title: 'Start with Newton’s Second Law — Why SUVAT Fails Here',
+            explanation:
+              'Because the retarding force $F = -bv$ shrinks continuously as the dart slows down, acceleration $a = -\\frac{b}{m}v$ is **not constant**, so SUVAT cannot be used. Instead, substitute $a = \\frac{dv}{dt}$ and $v = \\frac{dx}{dt}$ directly into Newton’s Second Law:',
+            formula: 'F_{\\text{net}} = m a \\qquad \\text{with } a = \\frac{dv}{dt} \\text{ and } v = \\frac{dx}{dt}',
+            visual: 'p2-linear-drag',
+            equations: [
+              'm\\frac{dv}{dt} = -b\\,v',
+              'm\\frac{dv}{dt} = -b\\frac{dx}{dt}',
+            ],
+          },
+          {
+            id: '1d-2',
+            phase: 'Integral Setup',
+            title: 'Cancel $dt$ — Tiny Changes in Speed and Position Are Proportional',
+            explanation:
+              'Both sides are derivatives with respect to time $t$. Multiplying through by $dt$ eliminates time completely and relates each tiny speed drop $dv$ directly to each tiny step forward $dx$:',
+            formula: 'm\\,dv = -b\\,dx',
+            equations: ['\\int_{v_i}^{v_f} m\\,dv = \\int_{x_i}^{x_f} (-b)\\,dx'],
+            note: 'No messy exponentials or logarithms needed—just add up all tiny changes from entry to stop!',
+          },
+          {
+            id: '1d-3',
+            phase: 'Evaluation',
+            title: 'Evaluate the Definite Integrals from Entry to Stop',
+            explanation:
+              'Plug in the boundary limits: at entry, $x_i = 0$ and $v_i = v_0$; at full stop, $x_f = x_{\\max}$ and $v_f = 0$. Since $m$ and $b$ are constants, pull them outside the integrals:',
+            formula: '\\int_{a}^{b} du = b - a',
+            equations: [
+              'm\\int_{v_0}^{0} dv = -b\\int_{0}^{x_{\\max}} dx',
+              'm(0 - v_0) = -b(x_{\\max} - 0)',
+              '-m v_0 = -b\\,x_{\\max}',
+            ],
+          },
+          {
+            id: '1d-4',
+            phase: 'Result',
+            title: 'Divide by $-b$ to Isolate $x_{\\max}$',
+            explanation: 'Cancel the minus signs and divide both sides by $b$:',
+            equations: ['x_{\\max} = \\frac{mv_0}{b}'],
+            note: 'Unit check: $\\frac{\\text{kg}\\cdot\\text{m s}^{-1}}{\\text{kg s}^{-1}} = \\text{m}$. Doubling $v_0$ doubles $x_{\\max}$ (linear scaling, unlike constant friction where $x \\propto v_0^2$).',
+          },
+        ],
+        finalAnswer: 'x_{\\max} = \\frac{mv_0}{b}',
+      },
     ],
     quiz: [
       {
@@ -255,183 +310,10 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           },
         ],
       },
-    ],
-    flashcards: [
       {
-        id: 'fc1-1',
-        front: 'Ballistic Pendulum: Two-stage IB SL strategy for finding dart speed $v_0$',
-        back: 'Stage 1: Conserve momentum across the inelastic impact ($mv_0 = (m+M_0)v_f$). Stage 2: Conserve energy during the swing ($\\frac{1}{2}(m+M_0)v_f^2 = (m+M_0)gh$ with $h = \\ell(1-\\cos\\theta_{\\max})$).',
-        equation: 'v_0 = \\frac{m+M_0}{m}\\sqrt{2g\\ell(1-\\cos\\theta_{\\max})}',
-      },
-      {
-        id: 'fc1-2',
-        front: 'Tension at the bottom of a pendulum released from angle $\\theta_{\\max}$',
-        back: 'Use $T - mg_{\\text{tot}} = m_{\\text{tot}}v_f^2/\\ell$ with $v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$.',
-        equation: 'T = (m+M_0)g(3 - 2\\cos\\theta_{\\max})',
-      },
-    ],
-  },
-
-  // =========================================================================
-  // PROBLEM 2: VISCOUS PENETRATION & PLANET TUNNEL
-  // =========================================================================
-  {
-    id: 2,
-    slug: 'drag-penetration-and-planet-tunnel',
-    title: 'Viscous Penetration & Planet Tunnel',
-    subtitle: 'Linear Drag Stopping Distance (Gentle Calculus) & Uniform Sphere Gravity',
-    worksheetTag: 'Mech 1(d) & Mech 2 — Drag & Gravity',
-    ibTopics: ['A.1', 'A.2', 'D.1'],
-    ibAlignmentSummary:
-      'Gentle calculus for variable drag force $F = -bv$, plus IB SL D.1 Universal Gravitation $F_g = GMm/r^2$ inside and outside a uniform planet.',
-    extensionBadge: 'Gentle Calculus Step (Mech 1d) + Shell Result (Mech 2)',
-    calculusPreview:
-      'm\\frac{dv}{dt} = -bv \\implies x_{\\max} = \\frac{mv_0}{b}, \\qquad F_g(r < R) = \\frac{4}{3}\\pi G\\rho m r',
-    statement:
-      'This worksheet page contains two mechanics problems: **Mech 1(d)** analyzes a dart shot at speed $v_0$ into a fixed wooden block that exerts a velocity-dependent resistive force $\\mathbf{F} = -b\\mathbf{v}$, and **Mech 2** analyzes a ball of mass $m$ moving inside a narrow diametric tunnel drilled through a spherical, nonrotating planet of radius $R$ and uniform density $\\rho$.',
-    givenSummary: [
-      'Mech 1(d): Dart mass $m$, entry speed $v_0$, resistive force $\\mathbf{F} = -b\\mathbf{v}$ inside fixed block',
-      'Mech 2: Spherical planet of radius $R$, uniform mass density $\\rho$, ball of mass $m$ at distance $r$ from center',
-    ],
-    parts: [
-      {
-        id: '1d',
-        label: 'Mech 1(d)',
-        prompt:
-          'The dart is now shot into a block of wood that is fixed in place. The block exerts a force $\\mathbf{F} = -b\\mathbf{v}$ on the dart, where $b$ is a positive constant and $\\mathbf{v}$ is the velocity of the dart. Derive an expression for the distance $x_{\\max}$ the dart penetrates into the block before stopping.',
-        steps: [
-          {
-            id: '2-1d-1',
-            phase: 'Principle',
-            title: 'Start with Newton’s Second Law — Why SUVAT Fails Here',
-            explanation:
-              'Because the retarding force $F = -bv$ shrinks continuously as the dart slows down, acceleration $a = -\\frac{b}{m}v$ is **not constant**, so SUVAT cannot be used. Instead, substitute $a = \\frac{dv}{dt}$ and $v = \\frac{dx}{dt}$ directly into Newton’s Second Law:',
-            formula: 'F_{\\text{net}} = m a \\qquad \\text{with } a = \\frac{dv}{dt} \\text{ and } v = \\frac{dx}{dt}',
-            visual: 'p2-linear-drag',
-            equations: [
-              'm\\frac{dv}{dt} = -b\\,v',
-              'm\\frac{dv}{dt} = -b\\frac{dx}{dt}',
-            ],
-          },
-          {
-            id: '2-1d-2',
-            phase: 'Integral Setup',
-            title: 'Cancel $dt$ — Tiny Changes in Speed and Position Are Proportional',
-            explanation:
-              'Both sides are derivatives with respect to time $t$. Multiplying through by $dt$ eliminates time completely and relates each tiny speed drop $dv$ directly to each tiny step forward $dx$:',
-            formula: 'm\\,dv = -b\\,dx',
-            equations: ['\\int_{v_i}^{v_f} m\\,dv = \\int_{x_i}^{x_f} (-b)\\,dx'],
-            note: 'No messy exponentials or logarithms needed—just add up all tiny changes from entry to stop!',
-          },
-          {
-            id: '2-1d-3',
-            phase: 'Evaluation',
-            title: 'Evaluate the Definite Integrals from Entry to Stop',
-            explanation:
-              'Plug in the boundary limits: at entry, $x_i = 0$ and $v_i = v_0$; at full stop, $x_f = x_{\\max}$ and $v_f = 0$. Since $m$ and $b$ are constants, pull them outside the integrals:',
-            formula: '\\int_{a}^{b} du = b - a',
-            equations: [
-              'm\\int_{v_0}^{0} dv = -b\\int_{0}^{x_{\\max}} dx',
-              'm(0 - v_0) = -b(x_{\\max} - 0)',
-              '-m v_0 = -b\\,x_{\\max}',
-            ],
-          },
-          {
-            id: '2-1d-4',
-            phase: 'Result',
-            title: 'Divide by $-b$ to Isolate $x_{\\max}$',
-            explanation: 'Cancel the minus signs and divide both sides by $b$:',
-            equations: ['x_{\\max} = \\frac{mv_0}{b}'],
-            note: 'Unit check: $\\frac{\\text{kg}\\cdot\\text{m s}^{-1}}{\\text{kg s}^{-1}} = \\text{m}$. Doubling $v_0$ doubles $x_{\\max}$ (linear scaling, unlike constant friction where $x \\propto v_0^2$).',
-          },
-        ],
-        finalAnswer: 'x_{\\max} = \\frac{mv_0}{b}',
-      },
-      {
-        id: '2a',
-        label: 'Mech 2(a)',
-        prompt:
-          'Show that the force on the ball of mass $m$ at a distance $r < R$ from the center of the uniform planet is given by $F = -\\frac{4}{3}\\pi G\\rho m r$.',
-        steps: [
-          {
-            id: '2-2a-1',
-            phase: 'Principle',
-            title: 'Shell Result: Only Mass Inside Radius $r$ Pulls on the Ball',
-            explanation:
-              'By symmetry of a uniform spherical planet, the gravitational pulls from all mass in the outer shell ($r$ to $R$) cancel out identically to zero. Only the inner sphere of radius $r$ acts on the ball, pulling it as if its entire enclosed mass $M_{\\text{enc}}$ were concentrated at the center:',
-            formula: 'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2} \\quad (\\text{minus sign} = \\text{inward toward } r = 0)',
-            visual: 'p2-shell-sphere',
-          },
-          {
-            id: '2-2a-2',
-            phase: 'Substitution',
-            title: 'Express Enclosed Mass $M_{\\text{enc}}$ Using Density and Sphere Volume',
-            explanation:
-              'Relate mass to uniform density $\\rho$ and the volume of the inner sphere of radius $r$:',
-            formula: 'M = \\rho V \\qquad \\text{and} \\qquad V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3',
-            equations: ['M_{\\text{enc}} = \\rho\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{4}{3}\\pi\\rho r^3'],
-          },
-          {
-            id: '2-2a-3',
-            phase: 'Evaluation',
-            title: 'Substitute $M_{\\text{enc}}$ into Universal Gravitation and Simplify $r^3 / r^2$',
-            explanation:
-              'Plug $M_{\\text{enc}} = \\frac{4}{3}\\pi\\rho r^3$ into $F(r) = -\\frac{G M_{\\text{enc}} m}{r^2}$ and cancel $r^2$:',
-            formula: 'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2}',
-            equations: [
-              'F(r) = -\\frac{G\\left(\\frac{4}{3}\\pi\\rho r^3\\right)m}{r^2}',
-              'F(r) = -\\frac{4}{3}\\pi G\\rho m \\cdot \\frac{r^3}{r^2} = -\\frac{4}{3}\\pi G\\rho m r',
-            ],
-            note: 'Notice $F \\propto -r$ has the exact same form as Hooke’s law ($F = -kx$)—so a ball dropped down the tunnel executes Simple Harmonic Motion!',
-          },
-        ],
-        finalAnswer: 'F(r) = -\\frac{4}{3}\\pi G\\rho m r \\quad (0 \\le r \\le R)',
-      },
-      {
-        id: '2b',
-        label: 'Mech 2(b)',
-        prompt:
-          'On the axes from $r = 0$ to $r = 5R$, sketch the gravitational force $F(r)$ on the ball as a function of distance $r$ from the center of the planet.',
-        steps: [
-          {
-            id: '2-2b-1',
-            phase: 'Concept',
-            title: 'Region 1 — Inside the Planet ($0 \\le r \\le R$): Linear Growth to Peak $F_R$',
-            explanation:
-              'From Mech 2(a), the force magnitude grows linearly from $0$ at the center to its peak surface value $F_R = \\frac{GMm}{R^2}$ at $r = R$:',
-            formula: '|F(r)| = F_R\\left(\\frac{r}{R}\\right) \\quad (0 \\le r \\le R)',
-            equations: ['|F(0)| = 0, \\qquad |F(0.5R)| = 0.5 F_R, \\qquad |F(R)| = F_R'],
-          },
-          {
-            id: '2-2b-2',
-            phase: 'Concept',
-            title: 'Region 2 — Outside the Planet ($r \\ge R$): Inverse-Square Decay',
-            explanation:
-              'Outside the planet, the entire planet mass $M$ is enclosed, so Newton’s universal gravitation gives an inverse-square decay. Compute exact reference points at $2R, 3R, 4R, 5R$:',
-            formula: '|F(r)| = \\frac{GMm}{r^2} = F_R\\left(\\frac{R}{r}\\right)^2 \\quad (r \\ge R)',
-            equations: [
-              '|F(2R)| = F_R\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}F_R, \\qquad |F(3R)| = \\frac{1}{9}F_R',
-              '|F(4R)| = \\frac{1}{16}F_R, \\qquad |F(5R)| = \\frac{1}{25}F_R',
-            ],
-          },
-          {
-            id: '2-2b-3',
-            phase: 'Diagram',
-            title: 'Sketch of $F(r)$ from $r = 0$ to $r = 5R$',
-            explanation:
-              'Join the straight diagonal segment from $(0,0)$ to $(R, F_R)$ to the smooth $1/r^2$ hyperbola approaching zero asymptotically as $r \\to \\infty$:',
-            diagramType: 'sketch-p2',
-          },
-        ],
-        finalAnswer:
-          'F(r) = \\begin{cases} -\\left(\\frac{F_R}{R}\\right)r, & 0 \\le r \\le R \\\\[4pt] -F_R\\left(\\frac{R}{r}\\right)^2, & r \\ge R \\end{cases}',
-      },
-    ],
-    quiz: [
-      {
-        id: 'q2-1',
+        id: 'q1-4',
         question:
-          'If a dart enters a fixed viscous block ($F = -bv$) with double the entry speed ($2v_0$), how does its stopping distance $x_{\\max}$ change?',
+          'In part (d), if the dart enters the fixed viscous block ($F = -bv$) with double the entry speed ($2v_0$), how does its stopping distance $x_{\\max}$ change?',
         options: [
           'It stays the same.',
           'It doubles ($2x_{\\max}$).',
@@ -450,6 +332,158 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             label: 'Step 2: Solve for Stopping Distance',
             content: 'Summing from $v_0$ to $0$ gives $x_{\\max} = \\frac{mv_0}{b}$, which scales linearly with $v_0$.',
             equation: 'x_{\\max}(2v_0) = \\frac{m(2v_0)}{b} = 2x_{\\max}',
+          },
+        ],
+      },
+    ],
+    flashcards: [
+      {
+        id: 'fc1-1',
+        front: 'Ballistic Pendulum: Two-stage IB SL strategy for finding dart speed $v_0$',
+        back: 'Stage 1: Conserve momentum across the inelastic impact ($mv_0 = (m+M_0)v_f$). Stage 2: Conserve energy during the swing ($\\frac{1}{2}(m+M_0)v_f^2 = (m+M_0)gh$ with $h = \\ell(1-\\cos\\theta_{\\max})$).',
+        equation: 'v_0 = \\frac{m+M_0}{m}\\sqrt{2g\\ell(1-\\cos\\theta_{\\max})}',
+      },
+      {
+        id: 'fc1-2',
+        front: 'Tension at the bottom of a pendulum released from angle $\\theta_{\\max}$',
+        back: 'Use $T - mg_{\\text{tot}} = m_{\\text{tot}}v_f^2/\\ell$ with $v_f^2 = 2g\\ell(1 - \\cos\\theta_{\\max})$.',
+        equation: 'T = (m+M_0)g(3 - 2\\cos\\theta_{\\max})',
+      },
+      {
+        id: 'fc1-3',
+        front: 'Dart stopping distance for linear viscous drag $F = -bv$ (Part d)',
+        back: 'Write $m\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx$, then sum from $v_0$ to $0$.',
+        equation: 'x_{\\max} = \\frac{mv_0}{b}',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // PROBLEM 2: PLANET TUNNEL & UNIFORM SPHERE GRAVITY
+  // =========================================================================
+  {
+    id: 2,
+    slug: 'planet-tunnel-gravity',
+    title: 'Planet Tunnel & Uniform Sphere Gravity',
+    subtitle: 'Enclosed Mass Shell Result, Linear Interior Force & Inverse-Square Exterior Profile',
+    worksheetTag: 'Mech 2 — Planet Tunnel Gravity',
+    ibTopics: ['D.1'],
+    ibAlignmentSummary:
+      'IB SL D.1 Universal Gravitation $F_g = GMm/r^2$ combined with the uniform-sphere enclosed-mass shell result inside ($r < R$) and outside ($r \\ge R$) a planet.',
+    extensionBadge: 'Shell Theorem Result for $r < R$',
+    calculusPreview:
+      'F(r < R) = -\\frac{4}{3}\\pi G\\rho m r, \\qquad F(r \\ge R) = -\\frac{GMm}{r^2}',
+    statement:
+      'A narrow, straight diametric tunnel is drilled completely through the center of a spherical, nonrotating planet of radius $R$ and uniform mass density $\\rho$. A small ball of mass $m$ is placed inside the tunnel at distance $r$ from the center of the planet, and later moved outside the planet up to $r = 5R$.',
+    givenSummary: [
+      'Spherical, nonrotating planet of radius $R$ and uniform mass density $\\rho$',
+      'Total planet mass $M = \\rho\\left(\\frac{4}{3}\\pi R^3\\right)$ and surface gravitational force $F_R = \\frac{GMm}{R^2}$',
+      'Small test ball of mass $m$ at radial distance $r$ from the planet’s center ($0 \\le r \\le 5R$)',
+    ],
+    parts: [
+      {
+        id: 'a',
+        label: '(a)',
+        prompt:
+          'Show that the gravitational force on the ball of mass $m$ at a distance $r < R$ from the center of the uniform planet is given by $F = -\\frac{4}{3}\\pi G\\rho m r$.',
+        steps: [
+          {
+            id: '2a-1',
+            phase: 'Principle',
+            title: 'Shell Result: Only Mass Inside Radius $r$ Pulls on the Ball',
+            explanation:
+              'By symmetry of a uniform spherical planet, the gravitational pulls from all mass in the outer shell ($r$ to $R$) cancel out identically to zero. Only the inner sphere of radius $r$ acts on the ball, pulling it as if its entire enclosed mass $M_{\\text{enc}}$ were concentrated at the center:',
+            formula: 'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2} \\quad (\\text{minus sign} = \\text{inward toward } r = 0)',
+            visual: 'p2-shell-sphere',
+          },
+          {
+            id: '2a-2',
+            phase: 'Substitution',
+            title: 'Express Enclosed Mass $M_{\\text{enc}}$ Using Density and Sphere Volume',
+            explanation:
+              'Relate mass to uniform density $\\rho$ and the volume of the inner sphere of radius $r$:',
+            formula: 'M = \\rho V \\qquad \\text{and} \\qquad V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3',
+            equations: ['M_{\\text{enc}} = \\rho\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{4}{3}\\pi\\rho r^3'],
+          },
+          {
+            id: '2a-3',
+            phase: 'Evaluation',
+            title: 'Substitute $M_{\\text{enc}}$ into Universal Gravitation and Simplify $r^3 / r^2$',
+            explanation:
+              'Plug $M_{\\text{enc}} = \\frac{4}{3}\\pi\\rho r^3$ into $F(r) = -\\frac{G M_{\\text{enc}} m}{r^2}$ and cancel $r^2$:',
+            formula: 'F(r) = -\\frac{G M_{\\text{enc}} m}{r^2}',
+            equations: [
+              'F(r) = -\\frac{G\\left(\\frac{4}{3}\\pi\\rho r^3\\right)m}{r^2}',
+              'F(r) = -\\frac{4}{3}\\pi G\\rho m \\cdot \\frac{r^3}{r^2} = -\\frac{4}{3}\\pi G\\rho m r',
+            ],
+            note: 'Notice $F \\propto -r$ has the exact same form as Hooke’s law ($F = -kx$)—so a ball dropped down the tunnel executes Simple Harmonic Motion!',
+          },
+        ],
+        finalAnswer: 'F(r) = -\\frac{4}{3}\\pi G\\rho m r \\quad (0 \\le r \\le R)',
+      },
+      {
+        id: 'b',
+        label: '(b)',
+        prompt:
+          'On the axes from $r = 0$ to $r = 5R$, sketch the gravitational force $F(r)$ on the ball as a function of distance $r$ from the center of the planet.',
+        steps: [
+          {
+            id: '2b-1',
+            phase: 'Concept',
+            title: 'Region 1 — Inside the Planet ($0 \\le r \\le R$): Linear Growth to Peak $F_R$',
+            explanation:
+              'From Part (a), the force magnitude grows linearly from $0$ at the center to its peak surface value $F_R = \\frac{GMm}{R^2}$ at $r = R$:',
+            formula: '|F(r)| = F_R\\left(\\frac{r}{R}\\right) \\quad (0 \\le r \\le R)',
+            equations: ['|F(0)| = 0, \\qquad |F(0.5R)| = 0.5 F_R, \\qquad |F(R)| = F_R'],
+          },
+          {
+            id: '2b-2',
+            phase: 'Concept',
+            title: 'Region 2 — Outside the Planet ($r \\ge R$): Inverse-Square Decay',
+            explanation:
+              'Outside the planet, the entire planet mass $M$ is enclosed, so Newton’s universal gravitation gives an inverse-square decay. Compute exact reference points at $2R, 3R, 4R, 5R$:',
+            formula: '|F(r)| = \\frac{GMm}{r^2} = F_R\\left(\\frac{R}{r}\\right)^2 \\quad (r \\ge R)',
+            equations: [
+              '|F(2R)| = F_R\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}F_R, \\qquad |F(3R)| = \\frac{1}{9}F_R',
+              '|F(4R)| = \\frac{1}{16}F_R, \\qquad |F(5R)| = \\frac{1}{25}F_R',
+            ],
+          },
+          {
+            id: '2b-3',
+            phase: 'Diagram',
+            title: 'Sketch of $F(r)$ from $r = 0$ to $r = 5R$',
+            explanation:
+              'Join the straight diagonal segment from $(0,0)$ to $(R, F_R)$ to the smooth $1/r^2$ hyperbola approaching zero asymptotically as $r \\to \\infty$:',
+            diagramType: 'sketch-p2',
+          },
+        ],
+        finalAnswer:
+          'F(r) = \\begin{cases} -\\left(\\frac{F_R}{R}\\right)r, & 0 \\le r \\le R \\\\[4pt] -F_R\\left(\\frac{R}{r}\\right)^2, & r \\ge R \\end{cases}',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q2-1',
+        question:
+          'Where does the magnitude of the gravitational force $|F(r)|$ on the ball reach its MAXIMUM value for a uniform spherical planet of radius $R$?',
+        options: [
+          'At the very center ($r = 0$).',
+          'At the planet’s surface ($r = R$).',
+          'Halfway down the tunnel ($r = 0.5R$).',
+          'At $r = 2R$ above the center.',
+        ],
+        correctIndex: 1,
+        explanation:
+          'Inside ($r < R$) gravity grows linearly from $0$ to $F_R$, and outside ($r > R$) it drops as $1/r^2$, so the peak pull is right at the surface $r = R$.',
+        steps: [
+          {
+            label: 'Step 1: Compare Both Regions',
+            content: 'For $r < R$, $|F| = F_R(r/R) < F_R$; for $r > R$, $|F| = F_R(R/r)^2 < F_R$.',
+          },
+          {
+            label: 'Step 2: Identify the Peak',
+            content: 'Both branches meet at their global maximum right at $r = R$:',
+            equation: '|F|_{\\max} = |F(R)| = \\frac{GMm}{R^2} = F_R',
           },
         ],
       },
@@ -493,14 +527,14 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     flashcards: [
       {
         id: 'fc2-1',
-        front: 'Stopping distance for linear viscous drag $F = -bv$',
-        back: 'Write $m\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx$, then sum from $v_0$ to $0$.',
-        equation: 'x_{\\max} = \\frac{mv_0}{b}',
+        front: 'Shell result: Which mass pulls on a ball at distance $r < R$ inside a uniform sphere?',
+        back: 'Outer shells cancel identically to zero; only the enclosed inner sphere of radius $r$ ($M_{\\text{enc}} = \\frac{4}{3}\\pi\\rho r^3$) pulls inward toward the center.',
+        equation: 'M_{\\text{enc}} = \\frac{4}{3}\\pi\\rho r^3 = M\\left(\\frac{r}{R}\\right)^3',
       },
       {
         id: 'fc2-2',
         front: 'Gravitational force inside vs. outside a uniform planet of radius $R$',
-        back: 'Inside ($r < R$): grows linearly ($F \\propto r$). Outside ($r > R$): drops as inverse square ($F \\propto 1/r^2$). Peaks at $r = R$.',
+        back: 'Inside ($r < R$): grows linearly ($F \\propto r$). Outside ($r > R$): drops as inverse square ($F \\propto 1/r^2$). Peaks at the surface $r = R$.',
         equation: 'F(r<R) = -\\frac{4}{3}\\pi G\\rho m r, \\quad F(r\\ge R) = -\\frac{GMm}{r^2}',
       },
     ],
