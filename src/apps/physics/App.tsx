@@ -114,38 +114,33 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
   const activeProblem = activeProblemId ? getProblemById(activeProblemId) : undefined;
 
   return (
-    <div className="min-h-[calc(100vh-3.25rem)] bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
-      {/* Sub-App Sticky Toolbar below StudyOS bar */}
-      <header className="sticky top-13 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <div className="os-dot-grid min-h-[calc(100vh-3.25rem)] bg-[#fbfbfd] text-slate-900 transition-colors duration-200 dark:bg-[#07080b] dark:text-slate-100">
+      {/* Clean Sub-Toolbar below StudyOS bar */}
+      <header className="os-glass sticky top-13 z-20 border-b border-slate-200/80 dark:border-white/[0.08]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <button
             type="button"
             onClick={() => navigateToProblem(null)}
-            className="group flex cursor-pointer items-center gap-2.5 text-left"
+            className="group flex cursor-pointer items-center gap-2 text-left"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs transition group-hover:bg-indigo-500">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500/15 text-violet-600 ring-1 ring-violet-500/25 transition dark:text-violet-400">
               <Atom className="h-4 w-4" />
             </div>
-            <div>
-              <div className="text-sm font-extrabold leading-none tracking-tight text-slate-900 dark:text-white">
-                IB Physics SL Calculus Lab
-              </div>
-              <div className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Zero SUVAT • First-Principles Mechanics
-              </div>
-            </div>
+            <span className="text-xs font-semibold tracking-tight text-slate-900 dark:text-white">
+              IB Physics SL
+            </span>
           </button>
 
-          {/* Compact Problem Quick Switcher on Desktop */}
-          <div className="hidden items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 lg:flex dark:border-slate-800 dark:bg-slate-900/80">
+          {/* Compact 1–10 Problem Quick Switcher */}
+          <div className="hidden items-center gap-1 rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5 lg:flex dark:border-white/[0.08] dark:bg-white/[0.04]">
             <button
               type="button"
               onClick={() => navigateToProblem(null)}
               title="IB Physics SL Hub"
               className={`cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold transition ${
                 activeProblemId === null
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-600 hover:bg-white dark:text-slate-400 dark:hover:bg-slate-800'
+                  ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <Home className="h-3.5 w-3.5" />
@@ -158,13 +153,13 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
                   key={p.id}
                   type="button"
                   onClick={() => navigateToProblem(p.id)}
-                  title={`Problem ${p.id}: ${p.title}`}
-                  className={`relative h-7 w-7 cursor-pointer rounded-lg font-mono text-xs font-bold transition ${
+                  title={`Problem ${p.id}`}
+                  className={`h-7 w-7 cursor-pointer rounded-lg font-mono text-xs font-semibold transition ${
                     isCurr
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-violet-600 text-white shadow-2xs'
                       : done
-                        ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:hover:bg-emerald-500/30'
-                        : 'text-slate-600 hover:bg-white dark:text-slate-400 dark:hover:bg-slate-800'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'text-slate-500 hover:bg-white hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-white'
                   }`}
                 >
                   {p.id}
@@ -176,9 +171,9 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-violet-400/60 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200"
           >
-            <BookOpen className="h-3.5 w-3.5" />
+            <BookOpen className="h-3.5 w-3.5 text-violet-500" />
             <span>Formula Sheet</span>
           </button>
         </div>

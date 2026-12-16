@@ -64,7 +64,6 @@ export interface ProblemData {
   title: string;
   subtitle: string;
   worksheetTag: string;
-  imagePath: string;
   ibTopics: IBTopicId[];
   ibAlignmentSummary: string;
   extensionBadge?: string;

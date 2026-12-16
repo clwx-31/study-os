@@ -1,23 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   CheckCircle2,
   Circle,
-  FlaskConical,
   FileText,
-  Layers,
-  Award,
-  Sparkles,
+  FlaskConical,
   Info,
+  Layers,
 } from 'lucide-react';
 import { ProblemData, ProgressState } from '../types';
 import { IB_TOPICS } from '../data/formulaSheet';
-import { RichMathText } from './MathText';
-import { WorksheetViewer } from './WorksheetViewer';
+import { MathInline, RichMathText } from './MathText';
+import { InteractiveProblemDiagram } from './InteractiveProblemDiagram';
 import { SimulationRouter } from './simulations/SimulationRouter';
 import { WalkthroughSection } from './WalkthroughSection';
 import { QuizAndFlashcards } from './QuizAndFlashcards';
+
+type ProblemTab = 'overview' | 'solution' | 'sim' | 'quiz';
 
 interface Props {
   problem: ProblemData;
@@ -42,54 +43,82 @@ export const ProblemView: React.FC<Props> = ({
   onAnswerQuiz,
   onToggleFlashcardMastered,
 }) => {
-  // Default Problem 8 to IB SL Non-Rotating ("ignore rotating") per worksheet annotation!
+  const [tab, setTab] = useState<ProblemTab>('overview');
+  const [focusPartId, setFocusPartId] = useState<string>('ALL');
+  // Default Problem 8 to IB SL Non-Rotating ("ignore rotating") per worksheet annotation
   const [p8RollingMode, setP8RollingMode] = useState(false);
 
-  const isCompleted = progress.completedProblems.includes(problem.id);
+  // Reset to Problem & Diagram tab cleanly when navigating between problems
+  useEffect(() => {
+    setTab('overview');
+    setFocusPartId('ALL');
+  }, [problem.id]);
 
-  const jumpTo = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const isCompleted = progress.completedProblems.includes(problem.id);
+  const activeParts =
+    problem.id === 8 && p8RollingMode && problem.rollingExtensionParts
+      ? problem.rollingExtensionParts
+      : problem.parts;
+
+  const tabs: {
+    id: ProblemTab;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: 'overview', label: 'Problem & Diagram', icon: FileText },
+    { id: 'solution', label: `LaTeX Solution (${activeParts.length})`, icon: Layers },
+    { id: 'sim', label: 'RK4 Simulation', icon: FlaskConical },
+    { id: 'quiz', label: 'Quiz & Cards', icon: Award },
+  ];
+
+  const openPartSolution = (partId: string) => {
+    setFocusPartId(partId);
+    setTab('solution');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="space-y-7 pb-12">
-      {/* Top Breadcrumb & Navigation Bar */}
+    <div className="space-y-6 pb-12">
+      {/* Compact Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
+          type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to IB SL Hub
+          <ArrowLeft className="h-3.5 w-3.5" />
+          All 10 Problems
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => onToggleComplete(problem.id)}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
               isCompleted
                 ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-                : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-500'
+                : 'border border-slate-200/90 bg-white text-slate-700 hover:border-emerald-500 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200'
             }`}
           >
-            {isCompleted ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
+            {isCompleted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
             {isCompleted ? 'Completed' : 'Mark Complete'}
           </button>
 
           <div className="inline-flex items-center gap-1">
             <button
+              type="button"
               onClick={() => onNavigate(problem.id - 1)}
               disabled={problem.id <= 1}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 disabled:opacity-35 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Prev
             </button>
             <button
+              type="button"
               onClick={() => onNavigate(problem.id + 1)}
               disabled={problem.id >= 10}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 disabled:opacity-35 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200"
             >
               Next
               <ArrowRight className="h-3.5 w-3.5" />
@@ -98,163 +127,206 @@ export const ProblemView: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* Problem Header Card */}
-      <header className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6 space-y-3 shadow-xs">
+      {/* Neat Compact Problem Header + Segmented Tabs */}
+      <header className="space-y-4 border-b border-slate-200/80 pb-5 dark:border-white/[0.08]">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-extrabold text-white font-mono">
+          <span className="rounded-md bg-slate-950 px-2 py-0.5 font-mono text-[11px] font-bold text-white dark:bg-white/15">
             Problem {String(problem.id).padStart(2, '0')} / 10
-          </span>
-          <span className="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            {problem.worksheetTag}
           </span>
           {problem.ibTopics.map((tid) => (
             <span
               key={tid}
-              className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${IB_TOPICS[tid].badgeClass}`}
+              className={`rounded-md border px-2 py-0.5 font-mono text-[10.5px] font-semibold ${IB_TOPICS[tid].badgeClass}`}
             >
               {IB_TOPICS[tid].shortTitle}
             </span>
           ))}
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          <RichMathText text={problem.title} />
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300">
-          <RichMathText text={problem.ibAlignmentSummary} />
-        </p>
-
-        {problem.extensionBadge && (
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 dark:border-amber-500/35 bg-amber-50 dark:bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
-            <Sparkles className="h-3.5 w-3.5 shrink-0" />
-            <RichMathText text={problem.extensionBadge} />
-          </div>
-        )}
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-3xl dark:text-white">
+            <RichMathText text={problem.title} />
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            <RichMathText text={problem.ibAlignmentSummary} />
+          </p>
+        </div>
 
         {problem.classNote && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10 p-3.5 text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed">
-            <Info className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400 mt-0.5" />
+          <div className="flex items-start gap-2 rounded-xl border border-violet-500/25 bg-violet-500/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-violet-950 dark:text-violet-200">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-500" />
             <RichMathText text={problem.classNote} />
           </div>
         )}
 
-        {/* Section Quick-Jump Bar */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          {[
-            { id: 'sec-statement', label: '1. Worksheet & Statement', icon: FileText },
-            { id: 'sec-sim', label: '2. Interactive Simulation Lab', icon: FlaskConical },
-            { id: 'sec-walkthrough', label: '3. Calculus Walkthrough', icon: Layers },
-            { id: 'sec-quiz', label: '4. Quiz & Flashcards', icon: Award },
-          ].map((item) => {
-            const Icon = item.icon;
+        {/* 4-Tab Workspace Switcher */}
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-slate-200/90 bg-slate-100/80 p-1 dark:border-white/[0.08] dark:bg-white/[0.04]">
+          {tabs.map((t) => {
+            const Icon = t.icon;
+            const active = tab === t.id;
             return (
               <button
-                key={item.id}
-                onClick={() => jumpTo(item.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 transition cursor-pointer"
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                  active
+                    ? 'bg-white text-slate-950 shadow-2xs dark:bg-white dark:text-slate-950'
+                    : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                }`}
               >
                 <Icon className="h-3.5 w-3.5" />
-                {item.label}
+                <span>{t.label}</span>
               </button>
             );
           })}
         </div>
       </header>
 
-      {/* Section 1: Typeset Statement + Zoomable Original Worksheet Photo */}
-      <section id="sec-statement" className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            <FileText className="h-4 w-4" />
-            Typeset Problem Statement
-          </div>
-          <p className="text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed">
-            <RichMathText text={problem.statement} />
-          </p>
+      {/* TAB 1: LaTeX Problem Sheet + Interactive Workable SVG Diagram */}
+      {tab === 'overview' && (
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+            {/* Left: Typeset LaTeX Problem Statement & Givens */}
+            <div className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs lg:col-span-6 dark:border-white/[0.09] dark:bg-[#0d1017]/90">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                Problem Statement (LaTeX)
+              </div>
+              <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+                <RichMathText text={problem.statement} />
+              </p>
 
-          {/* Optional Data Table (Problem 7) */}
-          {problem.dataTable && (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200">
-                  <tr>
-                    {problem.dataTable.headers.map((h, i) => (
-                      <th key={i} className="px-3.5 py-2 font-semibold">
-                        <RichMathText text={h} />
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
-                  {problem.dataTable.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="bg-white dark:bg-slate-900/60">
-                      {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="px-3.5 py-2 text-slate-700 dark:text-slate-300">
-                          {cell}
-                        </td>
+              {/* Optional Data Table rendered in LaTeX */}
+              {problem.dataTable && (
+                <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-white/[0.08]">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 text-slate-700 dark:bg-white/[0.04] dark:text-slate-200">
+                      <tr>
+                        {problem.dataTable.headers.map((h, i) => (
+                          <th key={i} className="px-3.5 py-2 font-semibold">
+                            <RichMathText text={h} />
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
+                      {problem.dataTable.rows.map((row, rIdx) => (
+                        <tr key={rIdx}>
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="px-3.5 py-2 text-slate-700 dark:text-slate-300">
+                              <MathInline tex={cell} />
+                            </td>
+                          ))}
+                        </tr>
                       ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Given Quantities &amp; Assumptions
+              <div className="space-y-1.5 rounded-xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-white/[0.07] dark:bg-white/[0.03]">
+                <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                  Given Quantities
+                </div>
+                <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  {problem.givenSummary.map((g, idx) => (
+                    <li key={idx}>
+                      <RichMathText text={g} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-              {problem.givenSummary.map((g, idx) => (
-                <li key={idx} className="leading-relaxed">
-                  <RichMathText text={g} />
-                </li>
+
+            {/* Right: Workable Interactive Vector Diagram (Replaces Screenshot) */}
+            <div className="lg:col-span-6">
+              <InteractiveProblemDiagram
+                problemId={problem.id}
+                p8RollingMode={p8RollingMode}
+                onToggleP8RollingMode={() => setP8RollingMode((v) => !v)}
+              />
+            </div>
+          </div>
+
+          {/* Clean Scannable Parts List (LaTeX Prompts + Direct Solution Jump) */}
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs dark:border-white/[0.09] dark:bg-[#0d1017]/90">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Questions to Solve ({activeParts.length} Parts)
+              </div>
+              <button
+                type="button"
+                onClick={() => openPartSolution('ALL')}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950"
+              >
+                Open Full LaTeX Walkthrough
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
+              {activeParts.map((part) => (
+                <div
+                  key={part.id}
+                  className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-1 last:pb-0"
+                >
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <span className="mt-0.5 shrink-0 rounded-md bg-violet-500/12 px-2 py-0.5 font-mono text-xs font-bold text-violet-700 dark:text-violet-300">
+                      {part.label}
+                    </span>
+                    <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+                      <RichMathText text={part.prompt} />
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openPartSolution(part.id)}
+                    className="shrink-0 cursor-pointer font-mono text-xs font-semibold text-violet-600 hover:underline dark:text-violet-400"
+                  >
+                    Solve →
+                  </button>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
+      )}
 
-        <div className="lg:col-span-5">
-          <WorksheetViewer imagePath={problem.imagePath} title={problem.title} />
-        </div>
-      </section>
-
-      {/* Section 2: Interactive Physics Simulation Lab */}
-      <section
-        id="sec-sim"
-        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 space-y-4 shadow-xs"
-      >
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FlaskConical className="h-5 w-5 text-indigo-500" />
-            Interactive Physics Simulation Lab (RK4 Integration)
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Adjust physical parameters below and observe synchronized derivatives (tangent slopes) and definite integrals (shaded areas) in real time.
-          </p>
-        </div>
-
-        <SimulationRouter
-          problemId={problem.id}
-          isDark={isDark}
-          p8RollingMode={p8RollingMode}
-          onToggleP8RollingMode={() => setP8RollingMode((v) => !v)}
-        />
-      </section>
-
-      {/* Section 3: Step-by-Step Calculus Walkthrough */}
-      <section id="sec-walkthrough">
+      {/* TAB 2: Step-by-Step LaTeX Calculus Solution */}
+      {tab === 'solution' && (
         <WalkthroughSection
           problem={problem}
           p8RollingMode={p8RollingMode}
           onToggleP8RollingMode={() => setP8RollingMode((v) => !v)}
           revealedSteps={progress.revealedSteps}
           onUpdateRevealed={onUpdateRevealed}
+          selectedPartId={focusPartId}
+          onSelectPartId={setFocusPartId}
         />
-      </section>
+      )}
 
-      {/* Section 4: Interactive Self-Check Quiz & Flashcard Drill */}
-      <section id="sec-quiz">
+      {/* TAB 3: Dedicated 60fps RK4 Simulation Canvas */}
+      {tab === 'sim' && (
+        <section className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs dark:border-white/[0.09] dark:bg-[#0d1017]/90">
+          <div>
+            <h2 className="text-base font-semibold text-slate-950 dark:text-white">
+              Interactive RK4 Physics Simulation
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Adjust physical parameters and inspect live derivatives (tangent slopes) and definite
+              integrals (shaded areas).
+            </p>
+          </div>
+          <SimulationRouter
+            problemId={problem.id}
+            isDark={isDark}
+            p8RollingMode={p8RollingMode}
+            onToggleP8RollingMode={() => setP8RollingMode((v) => !v)}
+          />
+        </section>
+      )}
+
+      {/* TAB 4: Quiz & Flashcards */}
+      {tab === 'quiz' && (
         <QuizAndFlashcards
           problem={problem}
           quizAnswers={progress.quizAnswers}
@@ -262,26 +334,45 @@ export const ProblemView: React.FC<Props> = ({
           onAnswerQuiz={onAnswerQuiz}
           onToggleFlashcardMastered={onToggleFlashcardMastered}
         />
-      </section>
+      )}
 
-      {/* Bottom Prev / Next Bar */}
-      <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+      {/* Clean Bottom Flow Footer */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-white/[0.08]">
         <button
+          type="button"
           onClick={() => onNavigate(problem.id - 1)}
           disabled={problem.id <= 1}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 disabled:opacity-35 dark:border-white/[0.09] dark:bg-white/[0.04] dark:text-slate-200"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           Previous Problem
         </button>
-        <button
-          onClick={() => onNavigate(problem.id + 1)}
-          disabled={problem.id >= 10}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40 cursor-pointer"
-        >
-          Next Problem
-          <ArrowRight className="h-4 w-4" />
-        </button>
+
+        <div className="flex items-center gap-2">
+          {tab !== 'quiz' && (
+            <button
+              type="button"
+              onClick={() => {
+                const order: ProblemTab[] = ['overview', 'solution', 'sim', 'quiz'];
+                setTab(order[order.indexOf(tab) + 1]);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-violet-500/35 bg-violet-500/10 px-4 py-2 text-xs font-semibold text-violet-700 transition hover:bg-violet-500/15 dark:text-violet-300"
+            >
+              Next Tab
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onNavigate(problem.id + 1)}
+            disabled={problem.id >= 10}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-35 dark:bg-white dark:text-slate-950"
+          >
+            Next Problem
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );

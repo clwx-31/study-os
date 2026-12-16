@@ -7,7 +7,6 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     title: 'Ballistic Pendulum',
     subtitle: 'Momentum Conservation, Work-Energy Line Integrals & Circular Motion',
     worksheetTag: 'Mech 1 — Ballistic Pendulum',
-    imagePath: './images/01_IMG_0764_ballistic_pendulum.jpg',
     ibTopics: ['A.2', 'A.3'],
     ibAlignmentSummary:
       'A.2 Forces & Momentum (Impulse, Conservation of Momentum, Circular Motion), A.3 Work, Energy & Power, IB Lab Design.',
@@ -316,7 +315,6 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     title: 'Viscous Penetration & Planet Tunnel',
     subtitle: 'Chain-Rule Linear Drag Integration & Shell Theorem Gravity ($r < R$)',
     worksheetTag: 'Mech 1(d) & Mech 2 — Drag & Gravity',
-    imagePath: './images/02_IMG_0765_drag_penetration_and_planet_tunnel.jpg',
     ibTopics: ['A.1', 'A.2', 'D.1'],
     ibAlignmentSummary:
       'A.1/A.2 Calculus Kinematics ($v\\,dv/dx$) & Velocity-Dependent Drag; D.1 Gravitational Fields (Shell Theorem Extension).',
@@ -597,7 +595,6 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     title: 'Falling Ball with Quadratic Air Drag',
     subtitle: 'Nonlinear Drag Differential Equation, Terminal Speed & Energy Dissipation',
     worksheetTag: 'Mech 2 — Quadratic Air Drag',
-    imagePath: './images/03_IMG_0766_quadratic_air_drag.jpg',
     ibTopics: ['A.2', 'A.3'],
     ibAlignmentSummary:
       'A.2 Forces & Air Resistance (Terminal Velocity), A.3 Work-Energy Theorem & Energy Dissipation.',
@@ -877,7 +874,6 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     title: 'Cart Collision Sensor Graphs',
     subtitle: 'Graphical Calculus: Secant Acceleration, Impulse Area Integral & Energy Loss',
     worksheetTag: 'Mech 1 — Motion & Force Sensors',
-    imagePath: './images/04_IMG_0767_cart_collision_sensors.jpg',
     ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
       'A.1 Kinematics Graphs, A.2 Impulse & Momentum ($\\Delta p = \\int F\\,dt$), A.3 Kinetic Energy Loss.',
@@ -1146,7 +1142,6 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     title: 'Rolling Cart with 4 Disk Tires & Spring',
     subtitle: 'Rotational Inertia Integral, Rolling Work-Energy & Elastic Spring Compression',
     worksheetTag: 'Mech 2 — Rolling Cart & Spring Bumper',
-    imagePath: './images/05_IMG_0768_rolling_cart_and_spring.jpg',
     ibTopics: ['A.3', 'A.2'],
     ibAlignmentSummary:
       'A.3 Core IB SL: Work-Energy & Spring Integration ($W_s = \\int -kx\\,dx$); HL / AP C Extension: Rotational Inertia $I = \\int r^2\\,dm$ & Rolling Kinetic Energy.',

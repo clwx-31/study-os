@@ -7,7 +7,6 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     title: 'Block Sliding on Long Slab',
     subtitle: 'Coupled FBDs, Momentum Conservation & Calculus Chain-Rule Kinematics',
     worksheetTag: 'Mech 1 — Block on Slab Friction',
-    imagePath: './images/06_IMG_0769_block_on_slab_friction.jpg',
     ibTopics: ['A.2', 'A.3'],
     ibAlignmentSummary:
       'A.2 Forces, Newton’s 3rd Law Friction Pairs & Momentum Conservation; A.3 Work-Energy Theorem.',
@@ -270,7 +269,6 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     title: 'Nonlinear Spring $F(x) = Ax^2$',
     subtitle: 'IB Experimental Linearization, Cubic Work Integral & Cart Collision Speed',
     worksheetTag: 'Mech 2 — Nonlinear Spring Lab',
-    imagePath: './images/07_IMG_0770_nonlinear_spring_Ax2.jpg',
     ibTopics: ['A.3'],
     ibAlignmentSummary:
       'IB Experimental Linearization (IA / Paper 1B Data Processing), A.3 Variable-Force Work $W = \\int F(x)\\,dx$.',
@@ -520,7 +518,6 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     title: 'Ramp to Table Edge Projectile',
     subtitle: 'Incline Calculus Kinematics & Horizontal Projectile Trajectory',
     worksheetTag: 'Mech 3 — Ramp & Table Projectile',
-    imagePath: './images/08_IMG_0771_hoop_ramp_projectile.jpg',
     ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
       'A.1 Calculus Kinematics & Projectile Motion, A.2 Forces on Inclines, A.3 Work-Energy; Optional HL / AP C Rolling Extension ($I = MR^2$).',
@@ -842,7 +839,6 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     title: 'Block Pulled at Angle $\\theta$ & Liftoff',
     subtitle: 'Angled Friction Equilibrium, Integral Kinematics Graphs & Liftoff Threshold',
     worksheetTag: 'Mech 1 — Angled Pull & Liftoff',
-    imagePath: './images/09_IMG_0772_angled_pull_friction_liftoff.jpg',
     ibTopics: ['A.1', 'A.2'],
     ibAlignmentSummary:
       'A.1 Calculus Graphs ($v = \\int a\\,dt$, $x = \\int v\\,dt$), A.2 Forces, Kinetic Friction & Contact Threshold.',
@@ -1113,7 +1109,6 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     title: 'Mars Global Surveyor Orbits',
     subtitle: 'Circular Orbits, Radial Potential Energy Integral & Elliptical Angular Momentum',
     worksheetTag: 'Mech 2 — Mars Global Surveyor',
-    imagePath: './images/10_IMG_0773_mars_global_surveyor_orbits.jpg',
     ibTopics: ['D.1', 'A.3'],
     ibAlignmentSummary:
       'D.1 Gravitational Fields, Circular Orbits, Gravitational Potential Energy $U(r) = -\\int_\\infty^r F\\,dr$, Angular Momentum Conservation.',
