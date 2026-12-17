@@ -8,13 +8,13 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     id: 6,
     slug: 'block-on-slab-friction',
     title: 'Block Sliding on Long Slab',
-    subtitle: 'Action–Reaction Friction FBD, Momentum Conservation, SUVAT & Work Done by Friction',
+    subtitle: 'Action–Reaction Friction FBD, Momentum Conservation & Work–Energy Theorem',
     worksheetTag: 'Mech 1 — Block on Slab Friction',
-    ibTopics: ['A.1', 'A.2', 'A.3'],
+    ibTopics: ['A.2', 'A.3'],
     ibAlignmentSummary:
-      'IB SL A.2 Momentum Conservation & Friction FBD ($F_f = \\mu_k N$), A.1 SUVAT ($v^2 = u^2 + 2as$), A.3 Work-Energy Theorem ($W = F s = \\Delta E_k$).',
+      'IB SL A.2 Momentum Conservation & Friction FBD ($F_f = \\mu_k N$), paired with A.3 Work–Energy Theorem ($W_{\\text{net}} = f_k x_S = \\Delta E_k$)—zero SUVAT needed.',
     calculusPreview:
-      'M_B v_0 = (M_B + M_S)v_f, \\qquad a_S = \\frac{\\mu_k M_B g}{M_S}, \\qquad v_f^2 = 2 a_S x_S',
+      'M_B v_0 = (M_B + M_S)v_f, \\qquad f_k = \\mu_k M_B g, \\qquad f_k x_S = \\frac{1}{2}M_S v_f^2',
     statement:
       'A small block of mass $M_B = 0.50\\text{ kg}$ is placed on a long slab of mass $M_S = 3.0\\text{ kg}$. Initially, the slab is at rest and the block has a speed $v_0 = 4.0\\text{ m s}^{-1}$ to the right. The coefficient of kinetic friction between the block and the slab is $\\mu_k = 0.20$, and there is no friction between the slab and the horizontal floor on which it moves. At some moment later, before the block reaches the right end of the slab, both the block and the slab attain identical speeds $v_f$.',
     givenSummary: [
@@ -80,27 +80,27 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '6c-1',
             phase: 'Substitution',
-            title: 'Calculate Kinetic Friction $f_k$ and Constant Slab Acceleration $a_S$',
+            title: 'Calculate the Forward Kinetic Friction Force $f_k$ Pushing the Slab',
             explanation:
-              'First find the normal force between the block and slab ($N_B = M_B g$), then use kinetic friction $f_k = \\mu_k N_B$. By Newton’s 3rd Law, this exact same magnitude $f_k$ pushes the slab **forward**, so apply $F_{\\text{net}} = M_S a_S$ to the slab alone:',
-            formula: 'f_k = \\mu_k N_B = \\mu_k M_B g \\qquad \\text{and} \\qquad a_S = \\frac{f_k}{M_S}',
+              'Find the normal contact force between block and slab ($N_B = M_B g$), then compute kinetic friction $f_k = \\mu_k N_B$. By Newton’s 3rd Law, this exact forward force $+f_k$ is the **only horizontal force** acting on the slab:',
+            formula: 'N_B = M_B g, \\qquad f_k = \\mu_k N_B = \\mu_k M_B g',
             visual: 'p6-slip-fbd',
             equations: [
-              'f_k = (0.20)(0.50\\text{ kg})(9.8\\text{ m s}^{-2}) = 0.98\\text{ N}',
-              'a_S = \\frac{0.98\\text{ N}}{3.0\\text{ kg}} \\approx 0.3267\\text{ m s}^{-2}',
+              'f_k = (0.20)(0.50\\text{ kg})(9.8\\text{ m s}^{-2}) = 0.98\\text{ N}\\text{ (to the right on slab)}',
             ],
           },
           {
             id: '6c-2',
             phase: 'Evaluation',
-            title: 'Use IB SL Time-Independent SUVAT ($v^2 = u^2 + 2as$)',
+            title: 'Solve Directly for $x_S$ via the Work–Energy Theorem ($W_{\\text{net}} = \\Delta E_k$)',
             explanation:
-              'Because $a_S$ is constant and the slab starts from rest ($u_S = 0$), solve $v_f^2 = u_S^2 + 2 a_S x_S$ for displacement $x_S$ and plug in the unrounded values $v_f = 0.5714\\text{ m s}^{-1}$ and $a_S = 0.3267\\text{ m s}^{-2}$:',
-            formula: 'v^2 = u^2 + 2 a s \\implies x_S = \\frac{v_f^2 - u_S^2}{2 a_S}',
+              'No kinematics or time needed! Since $+f_k$ pushes the slab in the exact direction of its displacement ($\\cos 0^\\circ = +1$) from rest ($u_S = 0$) to speed $v_f = 0.5714\\text{ m s}^{-1}$, set the work done by friction equal to the slab’s kinetic energy gain and solve for $x_S$:',
+            formula: 'W_{\\text{net}} = \\Delta E_k \\implies f_k\\,x_S = \\frac{1}{2}M_S v_f^2 - 0 \\implies x_S = \\frac{M_S v_f^2}{2 f_k}',
             equations: [
-              'x_S = \\frac{(0.5714)^2 - 0^2}{2(0.3267)} = \\frac{0.3265}{0.6533} \\approx 0.50\\text{ m}',
+              '\\Delta E_{k,\\text{slab}} = \\frac{1}{2}(3.0\\text{ kg})(0.5714\\text{ m s}^{-1})^2 = (1.5)(0.3265) = 0.490\\text{ J}',
+              'x_S = \\frac{\\Delta E_{k,\\text{slab}}}{f_k} = \\frac{0.490\\text{ J}}{0.98\\text{ N}} = 0.50\\text{ m}',
             ],
-            note: 'Super clean double-check via IB SL Work-Energy on the slab: $f_k x_S = \\frac{1}{2}M_S v_f^2 \\implies x_S = \\frac{0.49\\text{ J}}{0.98\\text{ N}} = 0.50\\text{ m}$!',
+            note: 'Work–Energy skips finding acceleration $a_S$ AND slip time $t$ completely—and directly hands you the answer to Part (d) as well!',
           },
         ],
         finalAnswer: 'x_S = 0.50\\text{ m}',
@@ -175,21 +175,21 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       },
       {
         id: 'q6-3',
-        question: 'Which IB SL SUVAT equation finds the slab distance $x_S$ most directly once $v_f$ and $a_S$ are known?',
+        question: 'Which physics principle finds the slab distance $x_S$ most directly once $v_f$ and $f_k$ are known (without needing time $t$ or acceleration $a_S$)?',
         options: [
-          '$v = u + at$',
-          '$v^2 = u^2 + 2as$',
-          '$s = ut$',
-          '$F = ma$',
+          'Impulse–Momentum Theorem ($f_k t = M_S v_f$)',
+          'Work–Energy Theorem ($f_k x_S = \\frac{1}{2}M_S v_f^2$)',
+          'Conservation of Mechanical Energy of the whole system',
+          'Centripetal Force ($F_c = mv^2/r$)',
         ],
         correctIndex: 1,
         explanation:
-          'Because we know $u = 0$, $v = v_f$, and constant $a = a_S$ without needing time $t$, $v^2 = u^2 + 2as$ gives $x_S = v_f^2 / (2a_S)$ in one line.',
+          'Applying the Work–Energy Theorem to the slab alone relates friction force $f_k$, distance $x_S$, and final speed $v_f$ directly in one line: $f_k x_S = \\frac{1}{2}M_S v_f^2$.',
         steps: [
           {
-            label: 'Step 1: Pick the Time-Independent SUVAT Formula',
-            content: 'Use $v^2 = u^2 + 2as$ with $u = 0$:',
-            equation: 'x_S = \\frac{v_f^2}{2a_S} = \\frac{(0.571)^2}{2(0.327)} = 0.50\\text{ m}',
+            label: 'Step 1: Apply Work–Energy to the Slab',
+            content: 'Friction $+f_k$ is the only horizontal force accelerating the slab from rest:',
+            equation: 'f_k x_S = \\frac{1}{2}M_S v_f^2 \\implies x_S = \\frac{0.49\\text{ J}}{0.98\\text{ N}} = 0.50\\text{ m}',
           },
         ],
       },
@@ -432,11 +432,11 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     id: 8,
     slug: 'hoop-ramp-projectile',
     title: 'Ramp to Table Edge Projectile',
-    subtitle: 'Incline Acceleration, Energy Conservation & Horizontal SUVAT Projectile Range',
+    subtitle: 'Incline Dynamics, Energy Conservation & Horizontal Projectile Area Integration',
     worksheetTag: 'Mech 3 — Ramp & Table Projectile',
     ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
-      'IB SL A.2 Inclined Plane ($a = g\\sin\\theta$), A.3 Conservation of Energy ($v = \\sqrt{2gL\\sin\\theta}$), and A.1 Horizontal Projectile SUVAT ($H = \\frac{1}{2}gt^2$).',
+      'IB SL A.2 Inclined Plane ($a = g\\sin\\theta$), A.3 Conservation of Energy ($v = \\sqrt{2gL\\sin\\theta}$), and first-principles vertical integration ($H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$).',
     classNote:
       'Default view follows your class worksheet instruction ("ignore rotating", part (d) omitted). Use the toggle if you want to compare the rolling-hoop extension.',
     calculusPreview:
@@ -482,23 +482,23 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8b-1',
             phase: 'Principle',
-            title: 'Use IB SL SUVAT ($v^2 = u^2 + 2as$) Along the Ramp',
+            title: 'Use Conservation of Mechanical Energy ($E_{p,\\text{top}} = E_{k,\\text{bottom}}$)',
             explanation:
-              'Since acceleration $a = g\\sin\\theta$ is constant along the ramp of length $s = L$ starting from rest ($u = 0$), substitute directly into the time-independent SUVAT formula:',
-            formula: 'v^2 = u^2 + 2 a s',
+              'A ramp of length $L$ inclined at angle $\\theta$ drops through vertical height $h = L\\sin\\theta$. With no friction or rotation, all gravitational potential energy at the top converts into kinetic energy at the bottom—cancel mass $M$ and solve directly for $v$:',
+            formula: 'h = L\\sin\\theta, \\qquad M g h = \\frac{1}{2} M v^2 \\implies v = \\sqrt{2gh}',
             equations: [
-              'v^2 = 0^2 + 2(g\\sin\\theta)(L) = 2gL\\sin\\theta',
-              'v = \\sqrt{2gL\\sin\\theta}',
+              'M g(L\\sin\\theta) = \\frac{1}{2}M v^2',
+              'v^2 = 2gL\\sin\\theta \\implies v = \\sqrt{2gL\\sin\\theta}',
             ],
           },
           {
             id: '8b-2',
             phase: 'Concept',
-            title: 'Independent Check via Conservation of Energy ($E_p \\to E_k$)',
+            title: 'Independent Check via the Work–Energy Theorem ($W = \\int F\\,ds = \\Delta E_k$)',
             explanation:
-              'A ramp of length $L$ at angle $\\theta$ has vertical drop $h = L\\sin\\theta$. Equating $Mgh = \\frac{1}{2}Mv^2$ cancels $M$ and confirms the exact same speed:',
-            formula: 'M g h = \\frac{1}{2} M v^2 \\qquad \\text{with } h = L\\sin\\theta',
-            equations: ['M g(L\\sin\\theta) = \\frac{1}{2}M v^2 \\implies v = \\sqrt{2gL\\sin\\theta}'],
+              'The down-ramp net force $F_{\\parallel} = Mg\\sin\\theta$ does work $W = (Mg\\sin\\theta)L$ over distance $L$, giving $(Mg\\sin\\theta)L = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}$!',
+            formula: 'W_{\\text{net}} = F_{\\parallel}\\,L = \\Delta E_k',
+            equations: ['(Mg\\sin\\theta)L = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}'],
           },
         ],
         finalAnswer: 'v = \\sqrt{2gL\\sin\\theta}',
@@ -511,24 +511,24 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '8c-1',
-            phase: 'Substitution',
-            title: 'Step 1 — Find Fall Time $t$ Using Vertical IB SL SUVAT',
+            phase: 'Integral Setup',
+            title: 'Step 1 — Find Fall Time $t$ by Integrating Vertical Gravity (Area Under $v_y$–$t$)',
             explanation:
-              'Leaving the horizontal tabletop, vertical motion is completely independent of horizontal speed: initial vertical velocity is $u_y = 0$, vertical drop is $s_y = H$, and vertical acceleration is $a_y = g$. Substitute into vertical SUVAT and solve for $t$:',
-            formula: 's_y = u_y t + \\frac{1}{2} a_y t^2',
+              'Leaving the horizontal tabletop, vertical motion starts at $v_y(0) = 0$ with constant downward acceleration $a_y = \\frac{dv_y}{dt} = g$. First integrate acceleration to get vertical velocity $v_y(t) = gt$, then integrate $v_y(t)$ (the area of a triangle of base $t$ and height $gt$) to relate drop height $H$ to fall time $t$:',
+            formula: 'v_y(t) = \\int_0^t g\\,d\\tau = gt, \\qquad H = \\int_0^t v_y(\\tau)\\,d\\tau = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2',
             visual: 'p8-projectile-split',
             equations: [
-              'H = 0 + \\frac{1}{2}gt^2 \\implies t^2 = \\frac{2H}{g}',
+              'H = \\left[\\frac{1}{2}g\\tau^2\\right]_0^t = \\frac{1}{2}gt^2 \\implies t^2 = \\frac{2H}{g}',
               't = \\sqrt{\\frac{2H}{g}}',
             ],
           },
           {
             id: '8c-2',
             phase: 'Result',
-            title: 'Step 2 — Multiply Constant Horizontal Speed $v$ by Fall Time $t$',
+            title: 'Step 2 — Integrate Constant Horizontal Velocity ($x = \\int_0^t v\\,d\\tau = vt$)',
             explanation:
-              'With no air resistance, horizontal velocity stays constant at $v = \\sqrt{2gL\\sin\\theta}$. Multiply $v$ and $t$ under a single square root so $g$ cancels cleanly:',
-            formula: 'x = v_x\\,t',
+              'With no air resistance, horizontal velocity stays constant at $v = \\sqrt{2gL\\sin\\theta}$ ($a_x = 0$). Multiply $v$ and $t$ under a single square root so $g$ cancels cleanly:',
+            formula: 'x = \\int_0^t v\\,d\\tau = v\\,t',
             equations: [
               'x = \\sqrt{2gL\\sin\\theta}\\cdot\\sqrt{\\frac{2H}{g}} = \\sqrt{\\frac{4gHL\\sin\\theta}{g}}',
               'x = \\sqrt{4HL\\sin\\theta} = 2\\sqrt{HL\\sin\\theta}',
@@ -549,14 +549,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8ra-1',
             phase: 'Principle',
-            title: 'Energy Split for a Rolling Hoop ($I = MR^2$)',
+            title: 'Energy Split for a Rolling Hoop ($I = MR^2$), Then Differentiate $\\frac{d}{dt}$',
             explanation:
-              'For a thin hoop rolling without slipping ($\\omega = v/R$), gravitational energy after traveling distance $s$ down the ramp ($h = s\\sin\\theta$) splits equally into translational and rotational kinetic energy. Match the resulting $v^2(s)$ expression to $v^2 = 2as$ to read off $a$:',
+              'For a thin hoop rolling without slipping ($\\omega = v/R$), gravitational energy after traveling distance $s$ down the ramp ($h = s\\sin\\theta$) splits equally into translational and rotational kinetic energy. Differentiate $Mg(s\\sin\\theta) = Mv^2$ with respect to time ($\\frac{ds}{dt} = v, \\frac{dv}{dt} = a$) to read off acceleration directly:',
             formula: 'M g(s\\sin\\theta) = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2 \\qquad \\text{with } I = MR^2,\\; \\omega = \\frac{v}{R}',
             visual: 'p8-ramp-fbd',
             equations: [
-              'Mg(s\\sin\\theta) = \\frac{1}{2}Mv^2 + \\frac{1}{2}(MR^2)\\left(\\frac{v}{R}\\right)^2 = \\frac{1}{2}Mv^2 + \\frac{1}{2}Mv^2 = Mv^2',
-              'v^2 = (g\\sin\\theta)\\,s \\quad \\Longleftrightarrow \\quad v^2 = 2as \\implies a = \\frac{1}{2}g\\sin\\theta',
+              'Mg(s\\sin\\theta) = \\frac{1}{2}Mv^2 + \\frac{1}{2}(MR^2)\\left(\\frac{v}{R}\\right)^2 = Mv^2 \\implies v^2 = (g\\sin\\theta)\\,s',
+              '\\frac{d}{dt}\\bigl(v^2\\bigr) = \\frac{d}{dt}\\bigl(g\\sin\\theta\\cdot s\\bigr) \\implies 2v\\,a = (g\\sin\\theta)\\,v \\implies a = \\frac{1}{2}g\\sin\\theta',
             ],
           },
         ],
@@ -643,21 +643,21 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'q8-3',
         question:
-          'Which IB SL SUVAT equation gives the fall time $t$ from the horizontal tabletop of height $H$?',
+          'How do you derive the vertical fall time $t$ from a horizontal tabletop of height $H$ from first principles (without memorizing formulas)?',
         options: [
-          '$H = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$',
-          '$H = vt$',
-          '$v = gH$',
-          '$t = H/g$',
+          'Integrate $a_y = g$ twice ($v_y = gt$, then triangle area $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$)',
+          'Set $H = vt$',
+          'Set $v = gH$',
+          'Set $t = H/g$',
         ],
         correctIndex: 0,
         explanation:
-          'Vertical and horizontal projectile motions are independent. With $u_y = 0$, $s = ut + \\frac{1}{2}at^2$ simplifies to $H = \\frac{1}{2}gt^2$.',
+          'Vertical and horizontal motions are independent. Starting with $v_y(0) = 0$, integrating $a_y = g$ gives $v_y(t) = gt$, and the area under the $v_y$–$t$ triangle is $H = \\frac{1}{2}(t)(gt) = \\frac{1}{2}gt^2$.',
         steps: [
           {
-            label: 'Step 1: Apply Vertical SUVAT with $u_y = 0$',
-            content: 'Substitute $s = H$, $u_y = 0$, and $a_y = g$:',
-            equation: 'H = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
+            label: 'Step 1: Integrate $a_y = g$ Twice (Area Under $v_y$–$t$ Triangle)',
+            content: 'With $v_y(0) = 0$, $v_y(\\tau) = g\\tau$, so vertical drop $H$ equals the triangle area:',
+            equation: 'H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
           },
         ],
       },
@@ -665,8 +665,8 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc8-1',
-        front: 'Two-step IB SL solution for the Ramp → Table Edge Projectile (Problem 8)',
-        back: '1) Ramp speed from energy or SUVAT: $v = \\sqrt{2gL\\sin\\theta}$. 2) Fall time from vertical SUVAT: $t = \\sqrt{2H/g}$. Multiply $x = vt$.',
+        front: 'Two-step Zero-SUVAT solution for the Ramp → Table Edge Projectile (Problem 8)',
+        back: '1) Ramp speed from Energy Conservation ($MgL\\sin\\theta = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}$). 2) Fall time from vertical integration ($H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$). Multiply $x = vt$.',
         equation: 'x = 2\\sqrt{HL\\sin\\theta}',
       },
       {
@@ -685,11 +685,11 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     id: 9,
     slug: 'angled-pull-friction-liftoff',
     title: 'Block Pulled at Angle $\\theta$ & Liftoff',
-    subtitle: 'Force Resolution, Normal Reaction, Kinetic Friction, SUVAT Graphs & Liftoff',
+    subtitle: 'Force Resolution, Normal Reaction, Kinetic Friction, Motion Graphs & Liftoff',
     worksheetTag: 'Mech 1 — Angled Pull & Liftoff',
     ibTopics: ['A.1', 'A.2'],
     ibAlignmentSummary:
-      'IB SL A.2 Force Components, Normal Force & Friction ($F_f = \\mu_k N$), Liftoff Threshold ($N = 0$), and A.1 Constant-Acceleration SUVAT Graphs.',
+      'IB SL A.2 Force Components, Normal Force & Friction ($F_f = \\mu_k N$), Liftoff Threshold ($N = 0$), and A.1 Motion Graphs via direct integration ($v = \\int a_1\\,dt$, $x = \\int v\\,dt$).',
     calculusPreview:
       'N = mg - F_1\\sin\\theta, \\qquad \\mu_k = \\frac{F_1\\cos\\theta - ma_1}{mg - F_1\\sin\\theta}, \\qquad F_{\\max} = \\frac{mg}{\\sin\\theta}',
     statement:
@@ -777,14 +777,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '9d-1',
-            phase: 'Principle',
-            title: 'Apply IB SL SUVAT Equations for Constant Acceleration $a_1$',
+            phase: 'Integral Setup',
+            title: 'Integrate Constant Acceleration $a_1$ Twice (Rectangle & Triangle Graph Areas)',
             explanation:
-              'Substitute initial velocity $u = 0$ and constant acceleration $a = a_1$ into the two time-dependent IB SL SUVAT equations:',
-            formula: 'v = u + a t \\qquad \\text{and} \\qquad s = u t + \\frac{1}{2} a t^2',
+              'Starting from rest ($v(0) = 0$) at $x(0) = 0$, integrate constant acceleration $a_1$ once to get speed $v(t)$ (area under the constant $a$–$t$ rectangle), then integrate $v(t)$ once more to get displacement $x(t)$ (area under the $v$–$t$ triangle):',
+            formula: 'v(t) = \\int_0^t a_1\\,d\\tau, \\qquad x(t) = \\int_0^t v(\\tau)\\,d\\tau',
             equations: [
-              'v(t) = 0 + a_1 t = a_1 t \\quad (\\text{straight line through origin, gradient } a_1)',
-              'x(t) = 0 + \\frac{1}{2}a_1 t^2 = \\frac{1}{2}a_1 t^2 \\quad (\\text{upward parabola, flat tangent at } t = 0)',
+              'v(t) = \\int_0^t a_1\\,d\\tau = a_1 t \\quad (\\text{straight line through origin, gradient } a_1)',
+              'x(t) = \\int_0^t a_1\\tau\\,d\\tau = \\frac{1}{2}a_1 t^2 \\quad (\\text{upward parabola, flat tangent at } t = 0)',
             ],
           },
           {
@@ -792,7 +792,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
             phase: 'Diagram',
             title: 'Sketches of $v(t)$ and $x(t)$',
             explanation:
-              'Gentle calculus check: the gradient of $x(t)$ is $\\frac{dx}{dt} = a_1 t = v(t)$ (starts at $0$ and gets steeper), and the triangle area under $v(t)$ is $\\frac{1}{2}(t)(a_1 t) = \\frac{1}{2}a_1 t^2 = x(t)$!',
+              'Notice the exact derivative/area link: the gradient of $x(t)$ is $\\frac{dx}{dt} = a_1 t = v(t)$ (starts at $0$ and gets steeper), and the triangle area under $v(t)$ is $\\frac{1}{2}(\\text{base } t)(\\text{height } a_1 t) = \\frac{1}{2}a_1 t^2 = x(t)$!',
             diagramType: 'sketch-p9',
           },
         ],
@@ -892,7 +892,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'fc9-2',
         front: 'Shape of $v(t)$ and $x(t)$ for constant acceleration $a_1$ from rest',
-        back: 'Use IB SL SUVAT: $v(t) = a_1 t$ is a straight line with slope $a_1$; $x(t) = \\frac{1}{2}a_1 t^2$ is an upward parabola starting with zero slope.',
+        back: 'Integrate $a_1$ twice from rest: $v(t) = \\int_0^t a_1\\,d\\tau = a_1 t$ (straight line of slope $a_1$) and $x(t) = \\int_0^t a_1\\tau\\,d\\tau = \\frac{1}{2}a_1 t^2$ (triangle area, upward parabola starting flat).',
         equation: 'v(t) = a_1 t, \\qquad x(t) = \\frac{1}{2}a_1 t^2',
       },
     ],

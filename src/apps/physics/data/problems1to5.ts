@@ -146,11 +146,11 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Concept',
             title: 'Method A (Simplest IB Lab): Horizontal Projectile Launch',
             explanation:
-              'Fire the dart horizontally from a measured tabletop height $H$ above the floor (using the **meter stick**) and measure the horizontal landing range $R$ on the floor. Split motion into independent vertical SUVAT ($u_y = 0, a_y = g$) and constant horizontal speed ($a_x = 0$). No stopwatch reaction-time error!',
-            formula: 's_y = u_y t + \\frac{1}{2} a_y t^2 \\qquad \\text{and} \\qquad s_x = v_0 t',
+              'Fire the dart horizontally from a measured tabletop height $H$ above the floor (using the **meter stick**) and measure the horizontal landing range $R$ on the floor. Vertically, starting from $v_y(0) = 0$ with $a_y = g$, integrate $v_y(t) = \\int_0^t g\\,d\\tau = gt$ and take the triangle area under $v_y(t)$ to find drop time $t$; horizontally, $a_x = 0$ so $R = v_0 t$. No stopwatch reaction-time error!',
+            formula: 'v_y(t) = \\int_0^t g\\,d\\tau = gt, \\qquad H = \\int_0^t v_y(\\tau)\\,d\\tau = \\frac{1}{2}gt^2, \\qquad R = \\int_0^t v_0\\,d\\tau = v_0 t',
             visual: 'p8-projectile-split',
             equations: [
-              '\\text{Vertical } (u_y = 0): \\quad H = 0 + \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
+              '\\text{Vertical area integral: } \\quad H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
               '\\text{Horizontal } (a_x = 0): \\quad R = v_0 t \\implies v_0 = \\frac{R}{t} = R\\sqrt{\\frac{g}{2H}}',
             ],
           },
@@ -187,9 +187,9 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '1d-1',
             phase: 'Principle',
-            title: 'Start with Newton’s Second Law — Why SUVAT Fails Here',
+            title: 'Start with Newton’s Second Law ($F = ma = m\\,dv/dt$)',
             explanation:
-              'Because the retarding force $F = -bv$ shrinks continuously as the dart slows down, acceleration $a = -\\frac{b}{m}v$ is **not constant**, so SUVAT cannot be used. Instead, substitute $a = \\frac{dv}{dt}$ and $v = \\frac{dx}{dt}$ directly into Newton’s Second Law:',
+              'Because the retarding force $F = -bv$ shrinks continuously as the dart slows down, acceleration $a = -\\frac{b}{m}v$ is **not constant**. Substitute $a = \\frac{dv}{dt}$ and $v = \\frac{dx}{dt}$ directly into Newton’s Second Law:',
             formula: 'F_{\\text{net}} = m a \\qquad \\text{with } a = \\frac{dv}{dt} \\text{ and } v = \\frac{dx}{dt}',
             visual: 'p2-linear-drag',
             equations: [
@@ -736,7 +736,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           'Because air drag is constant throughout the fall.',
           'Because comparing total mechanical energy at the top ($mgh$) and bottom ($\\frac{1}{2}mv_t^2$) gives the loss directly without integrating $bv^2$.',
           'Because terminal speed does not depend on $b$.',
-          'Because SUVAT gives the exact distance to reach terminal speed.',
+          'Because constant-acceleration formulas give the exact distance to reach terminal speed.',
         ],
         correctIndex: 1,
         explanation:

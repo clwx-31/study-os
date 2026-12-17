@@ -10,9 +10,9 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     parentTitle: 'Block Sliding on Long Slab',
     variantLabel: 'Variant A',
     title: 'Minimum Flatbed Cart Length (Keep the Crate Onboard!)',
-    ibTopics: ['A.1', 'A.2'],
+    ibTopics: ['A.2', 'A.3'],
     whatsDifferent:
-      'Goes one crucial step beyond Problem 6: instead of just the slab’s displacement $x_S$, you find BOTH $x_{\\text{crate}}$ and $x_{\\text{cart}}$ via SUVAT and subtract them to get the minimum cart length!',
+      'Goes one crucial step beyond Problem 6: uses Impulse–Momentum ($f_k t = M_S v_f$) for the slip time and the Work–Energy Theorem ($W = \\Delta E_k$) on BOTH bodies to find $x_{\\text{crate}}$ and $x_{\\text{cart}}$—subtracting them to get the minimum cart length!',
     statement:
       'A $1.0\\text{ kg}$ crate slides horizontally at $v_0 = 6.0\\text{ m s}^{-1}$ onto the left end of a stationary $2.0\\text{ kg}$ flatbed cart resting on frictionless ice. The coefficient of kinetic friction between the crate and cart is $\\mu_k = 0.30$.',
     given: [
@@ -24,7 +24,7 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
       '(b) Find the slip time $t$ required to reach $v_f$.',
       '(c) Calculate the minimum length $L_{\\min}$ of the flatbed cart so the crate does not slide off the right end.',
     ],
-    hint: 'Find $x_B$ and $x_S$ over the same slip time $t$ using $s = \\frac{u+v}{2}t$. The crate’s relative slide across the cart is $L_{\\min} = x_B - x_S$!',
+    hint: 'Use Impulse–Momentum ($f_k t = M_S v_f$) for slip time $t$, then use the Work–Energy Theorem ($-f_k x_B = \\Delta E_{k,B}$ and $+f_k x_S = \\Delta E_{k,S}$) to get both displacements. The crate’s relative slide across the cart is $L_{\\min} = x_B - x_S$!',
     steps: [
       {
         title: '(a) Common Final Speed via Conservation of Horizontal Momentum',
@@ -36,25 +36,24 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(b) Calculate Friction Force, Cart Acceleration $a_S$, and Slip Time $t$',
+        title: '(b) Calculate Friction Force $f_k$ & Slip Time $t$ via Impulse–Momentum',
         explanation:
-          'First find kinetic friction $f_k = \\mu_k M_B g$. By Newton’s 3rd Law, $+f_k$ accelerates the cart from $u_S = 0$ to $v_f = 2.0\\text{ m s}^{-1}$. Use IB SL SUVAT $v = u + at$ to find the slip time $t$:',
-        formula: 'f_k = \\mu_k M_B g, \\qquad a_S = \\frac{f_k}{M_S}, \\qquad v_f = u_S + a_S t',
+          'First find kinetic friction $f_k = \\mu_k M_B g$. By Newton’s 3rd Law, $+f_k$ is the sole horizontal force accelerating the cart from rest to $v_f = 2.0\\text{ m s}^{-1}$. Apply the Impulse–Momentum Theorem ($J = f_k t = \\Delta p_S$) directly to the cart:',
+        formula: 'f_k = \\mu_k M_B g, \\qquad J = f_k\\,t = M_S(v_f - 0) \\implies t = \\frac{M_S v_f}{f_k}',
         visual: 'p6-slip-fbd',
         equations: [
           'f_k = (0.30)(1.0)(9.8) = 2.94\\text{ N}',
-          'a_S = \\frac{2.94\\text{ N}}{2.0\\text{ kg}} = 1.47\\text{ m s}^{-2}',
-          't = \\frac{v_f - 0}{a_S} = \\frac{2.0}{1.47} = 1.361\\text{ s} \\approx 1.36\\text{ s}',
+          't = \\frac{(2.0\\text{ kg})(2.0\\text{ m s}^{-1})}{2.94\\text{ N}} = \\frac{4.0}{2.94} = 1.361\\text{ s} \\approx 1.36\\text{ s}',
         ],
       },
       {
-        title: '(c) Find Both Ground Displacements ($x_B$ and $x_S$) via IB SL SUVAT',
+        title: '(c) Find Both Ground Displacements ($x_B$ and $x_S$) via the Work–Energy Theorem',
         explanation:
-          'Because both accelerations are constant during the $1.361\\text{ s}$ slip, use the average-velocity SUVAT equation $s = \\frac{u + v}{2}t$ for the crate ($6.0 \\to 2.0\\text{ m s}^{-1}$) and for the cart ($0 \\to 2.0\\text{ m s}^{-1}$):',
-        formula: 's = \\left(\\frac{u + v}{2}\\right)t',
+          'Apply $W_{\\text{net}} = \\Delta E_k$ separately to the slowing crate (where friction does negative work $-f_k x_B$) and the accelerating cart (where friction does positive work $+f_k x_S$):',
+        formula: '-f_k x_B = \\frac{1}{2}M_B(v_f^2 - v_0^2), \\qquad +f_k x_S = \\frac{1}{2}M_S(v_f^2 - 0)',
         equations: [
-          'x_B = \\left(\\frac{6.0 + 2.0}{2}\\right)(1.361) = (4.0)(1.361) = 5.442\\text{ m}',
-          'x_S = \\left(\\frac{0 + 2.0}{2}\\right)(1.361) = (1.0)(1.361) = 1.361\\text{ m}',
+          'x_B = \\frac{\\frac{1}{2}(1.0)(6.0^2 - 2.0^2)}{2.94} = \\frac{(0.5)(32.0)}{2.94} = \\frac{16.0}{2.94} = 5.442\\text{ m}',
+          'x_S = \\frac{\\frac{1}{2}(2.0)(2.0^2)}{2.94} = \\frac{4.0}{2.94} = 1.361\\text{ m}',
         ],
       },
       {
@@ -94,19 +93,19 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
       '(b) Calculate the work done by friction on the toolbox ($W_B$) and on the sled ($W_S$), verifying each against $\\Delta E_k$.',
       '(c) Prove that the total thermal energy generated equals $f_k L_{\\text{slip}}$ where $L_{\\text{slip}} = x_B - x_S$ (not $f_k x_B$!).',
     ],
-    hint: 'Find $v_f$ from momentum conservation, $f_k = \\mu_k M_B g$, and slip time $t = v_f / a_S$. Friction does NEGATIVE work on the slowing toolbox and POSITIVE work on the accelerating sled.',
+    hint: 'Find $v_f$ from momentum conservation, $f_k = \\mu_k M_B g$, and both displacements directly from the Work–Energy Theorem ($W = \\Delta E_k$). Friction does NEGATIVE work on the slowing toolbox and POSITIVE work on the accelerating sled.',
     steps: [
       {
-        title: '(a) Common Speed $v_f$, Friction $f_k$, Slip Time $t$, and Displacements $x_B, x_S$',
+        title: '(a) Common Speed $v_f$, Friction $f_k$, and Displacements $x_B, x_S$ via Work–Energy',
         explanation:
-          'Conserve horizontal momentum first, compute $f_k = \\mu_k M_B g$ and sled acceleration $a_S = f_k / M_S$, find slip time $t$, and use $s = \\frac{u+v}{2}t$ for both ground displacements:',
+          'Conserve horizontal momentum first to get $v_f$, compute $f_k = \\mu_k M_B g$, then apply the Work–Energy Theorem ($W = \\Delta E_k$) to each body individually to find $x_B$ and $x_S$ directly without needing time $t$:',
         formula:
-          'M_B v_0 = (M_B + M_S)v_f, \\qquad f_k = \\mu_k M_B g, \\qquad t = \\frac{v_f}{a_S}, \\qquad s = \\left(\\frac{u+v}{2}\\right)t',
+          'M_B v_0 = (M_B + M_S)v_f, \\qquad f_k = \\mu_k M_B g, \\qquad -f_k x_B = \\Delta E_{k,B}, \\qquad +f_k x_S = \\Delta E_{k,S}',
         visual: 'p6-slip-fbd',
         equations: [
           'v_f = \\frac{(2.0)(8.0)}{2.0 + 6.0} = \\frac{16.0}{8.0} = 2.0\\text{ m s}^{-1}, \\qquad f_k = (0.25)(2.0)(9.8) = 4.90\\text{ N}',
-          'a_S = \\frac{4.90}{6.0} = 0.8167\\text{ m s}^{-2} \\implies t = \\frac{2.0}{0.8167} = 2.449\\text{ s}',
-          'x_B = \\frac{8.0 + 2.0}{2}(2.449) = 12.245\\text{ m}, \\qquad x_S = \\frac{0 + 2.0}{2}(2.449) = 2.449\\text{ m}',
+          'x_B = \\frac{\\frac{1}{2}(2.0)(8.0^2 - 2.0^2)}{4.90} = \\frac{60.0\\text{ J}}{4.90\\text{ N}} = 12.245\\text{ m} \\approx 12.2\\text{ m}',
+          'x_S = \\frac{\\frac{1}{2}(6.0)(2.0^2 - 0^2)}{4.90} = \\frac{12.0\\text{ J}}{4.90\\text{ N}} = 2.449\\text{ m} \\approx 2.45\\text{ m}',
         ],
       },
       {
@@ -278,7 +277,7 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
       '(a) Find the block’s acceleration down the rough ramp and its speed $v$ at the bottom.',
       '(b) Calculate the horizontal distance $x$ from the table edge to where the block hits the floor.',
     ],
-    hint: 'On an incline, normal force is $N = mg\\cos\\theta$, so $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$. Then use IB SL SUVAT for both the ramp and the vertical drop!',
+    hint: 'On an incline, normal force is $N = mg\\cos\\theta$, so $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$. Use the Work–Energy Theorem ($W_{\\text{net}} = \\Delta E_k$) for bottom speed $v$, and integrate $a_y = g$ twice ($H = \\int_0^t g\\tau\\,d\\tau$) for the vertical drop!',
     steps: [
       {
         title: '(a) Resolve Incline Forces With Friction to Find Acceleration $a$',
@@ -292,19 +291,19 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(a) Find Launch Speed $v$ at the Bottom via IB SL SUVAT',
+        title: '(a) Find Launch Speed $v$ at the Bottom via the Work–Energy Theorem',
         explanation:
-          'Acceleration down the ramp is constant, with $u = 0$, $a = 3.627\\text{ m s}^{-2}$, and $s = L = 2.0\\text{ m}$:',
-        formula: 'v^2 = u^2 + 2 a s \\implies v = \\sqrt{2 a L}',
+          'Along the ramp of length $L = 2.0\\text{ m}$, net down-ramp force is $F_{\\text{net}} = ma = mg(\\sin\\theta - \\mu_k\\cos\\theta)$. Equate net work $W_{\\text{net}} = F_{\\text{net}} L$ to final kinetic energy $\\frac{1}{2}mv^2$, cancel $m$, and solve for $v$:',
+        formula: 'W_{\\text{net}} = F_{\\text{net}}\\,L = \\Delta E_k \\implies (m a)L = \\frac{1}{2}m v^2 \\implies v = \\sqrt{2 a L}',
         equations: [
-          'v = \\sqrt{0 + 2(3.627)(2.0)} = \\sqrt{14.51} = 3.809\\text{ m s}^{-1} \\approx 3.81\\text{ m s}^{-1}',
+          'v = \\sqrt{2(3.627\\text{ m s}^{-2})(2.0\\text{ m})} = \\sqrt{14.51} = 3.809\\text{ m s}^{-1} \\approx 3.81\\text{ m s}^{-1}',
         ],
       },
       {
-        title: '(b) Fall Time $t$ and Horizontal Range $x$ via Projectile SUVAT',
+        title: '(b) Fall Time $t$ via Vertical Integration & Horizontal Range $x = vt$',
         explanation:
-          'Leaving the horizontal table ($u_y = 0$, $s_y = H = 1.25\\text{ m}$), find fall time $t$ from vertical SUVAT first, then multiply by constant horizontal launch speed $v$:',
-        formula: 'H = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t',
+          'Leaving the horizontal table ($v_y(0) = 0$, drop height $H = 1.25\\text{ m}$), integrate downward acceleration $a_y = g$ twice ($v_y = gt$, then triangle area $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$) to get $t$, then multiply by constant horizontal launch speed $v$:',
+        formula: 'v_y(t) = \\int_0^t g\\,d\\tau = gt, \\qquad H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t',
         visual: 'p8-projectile-split',
         equations: [
           't = \\sqrt{\\frac{2(1.25)}{9.8}} = \\sqrt{0.2551} = 0.5051\\text{ s}',
@@ -339,10 +338,10 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Find fall time $t = \\sqrt{2H/g}$ first, divide $x/t$ to get required speed $v$, then use $v^2 = 2gL\\sin\\theta$ to isolate $L$.',
     steps: [
       {
-        title: '(a) Work Backward: Find Fall Time $t$ and Required Launch Speed $v$',
+        title: '(a) Work Backward: Find Fall Time $t$ via Vertical Integration & Required Launch Speed $v$',
         explanation:
-          'Vertical drop time depends only on table height $H = 0.80\\text{ m}$ ($u_y = 0$). Once we know $t$, divide the target range $x = 1.60\\text{ m}$ by $t$ to get the exact horizontal launch speed needed:',
-        formula: 'H = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t \\implies v = \\frac{x}{t}',
+          'Vertical drop time depends only on table height $H = 0.80\\text{ m}$ ($v_y(0) = 0$). Integrate $a_y = g$ twice ($v_y = gt$, then triangle area $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$) to get $t$, then divide target range $x = 1.60\\text{ m}$ by $t$:',
+        formula: 'H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t \\implies v = \\frac{x}{t}',
         visual: 'p8-projectile-split',
         equations: [
           't = \\sqrt{\\frac{2(0.80)}{9.8}} = \\sqrt{0.1633} = 0.4041\\text{ s}',
@@ -430,10 +429,10 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     parentId: 9,
     parentTitle: 'Block Pulled at Angle $\\theta$ & Liftoff',
     variantLabel: 'Variant B',
-    title: 'Snow Sled: Liftoff Limit & Concrete SUVAT Kinematics',
+    title: 'Snow Sled: Liftoff Limit, Impulse & Graph-Area Distance',
     ibTopics: ['A.1', 'A.2'],
     whatsDifferent:
-      'Turns Problem 9’s purely symbolic derivation into a concrete numerical sled scenario linking liftoff force $F_{\\max}$, acceleration, and 3-second SUVAT speed & displacement!',
+      'Turns Problem 9’s purely symbolic derivation into a concrete numerical sled scenario linking liftoff force $F_{\\max}$, acceleration, Impulse–Momentum speed, and $v$–$t$ triangle-area displacement!',
     statement:
       'A $5.0\\text{ kg}$ sled rests on rough snow ($\\mu_k = 0.25$) and is pulled by a rope angled at $\\theta = 37^\\circ$ above the horizontal ($\\sin 37^\\circ = 0.60$, $\\cos 37^\\circ = 0.80$).',
     given: [
@@ -444,7 +443,7 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
       '(a) Calculate the exact rope tension $F_{\\max}$ that causes the sled to lift off the snow.',
       '(b) With a steady pull of $F = 50\\text{ N}$ starting from rest, calculate the sled’s acceleration $a$, speed after $3.0\\text{ s}$, and distance traveled in $3.0\\text{ s}$.',
     ],
-    hint: 'For liftoff, set $N = mg - F_{\\max}\\sin 37^\\circ = 0$. For part (b), verify $50\\text{ N} < F_{\\max}$, compute $N$ and $f_k$, then apply IB SL SUVAT!',
+    hint: 'For liftoff, set $N = mg - F_{\\max}\\sin 37^\\circ = 0$. For part (b), verify $50\\text{ N} < F_{\\max}$, compute $N$ and $f_k$, then integrate $a$ (or use Impulse $F_{\\text{net}}t = mv$) and take the triangle area under $v(t)$!',
     steps: [
       {
         title: '(a) Liftoff Pull Force $F_{\\max}$ (Condition: $N = 0$)',
@@ -476,14 +475,14 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(b) Final Speed $v$ and Distance $s$ After $3.0\\text{ s}$ via IB SL SUVAT',
+        title: '(b) Final Speed & Distance After $3.0\\text{ s}$ via Integration / $v$–$t$ Triangle Area',
         explanation:
-          'Because acceleration $a = 7.05\\text{ m s}^{-2}$ is constant and the sled starts from rest ($u = 0$), apply both time-based SUVAT formulas:',
-        formula: 'v = u + a t \\qquad \\text{and} \\qquad s = u t + \\frac{1}{2}a t^2',
-        visual: 'p9-suvat-graphs',
+          'Starting from rest ($v(0) = 0$) with constant acceleration $a = 7.05\\text{ m s}^{-2}$, integrate $a$ once (equivalently Impulse–Momentum $F_{\\text{net}}t = mv$) to find $v(3.0\\text{ s})$, then integrate $v(t)$ (the area of the $v$–$t$ triangle: $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$) to find distance $s$:',
+        formula: 'v(t) = \\int_0^t a\\,d\\tau = a t, \\qquad s = \\int_0^t v(\\tau)\\,d\\tau = \\frac{1}{2}\\,t\\,v(t)',
+        visual: 'p9-motion-graphs',
         equations: [
-          'v = 0 + (7.05)(3.0) = 21.15\\text{ m s}^{-1} \\approx 21.2\\text{ m s}^{-1}',
-          's = 0 + \\frac{1}{2}(7.05)(3.0)^2 = (3.525)(9.0) = 31.73\\text{ m} \\approx 31.7\\text{ m}',
+          'v(3.0) = (7.05\\text{ m s}^{-2})(3.0\\text{ s}) = 21.15\\text{ m s}^{-1} \\approx 21.2\\text{ m s}^{-1}',
+          's = \\text{Area}_{\\triangle} = \\frac{1}{2}(3.0\\text{ s})(21.15\\text{ m s}^{-1}) = 31.73\\text{ m} \\approx 31.7\\text{ m}',
         ],
       },
     ],

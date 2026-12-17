@@ -19,7 +19,7 @@ export const IB_TOPICS: Record<IBTopicId, IBTopicMeta> = {
     title: 'A.1 Kinematics',
     shortTitle: 'A.1 Kinematics',
     description:
-      'IB SL SUVAT equations for constant acceleration, motion graphs (gradient & area), and projectile motion—plus basic derivatives/integrals when acceleration varies.',
+      'First-principles kinematics via motion graphs (gradient & area), derivatives/integrals (v = dx/dt, a = dv/dt), and independent projectile components—zero memorized SUVAT shortcuts.',
     accent: 'sky',
     badgeClass:
       'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30',
@@ -80,20 +80,20 @@ export interface FormulaSection {
 export const FORMULA_SECTIONS: FormulaSection[] = [
   {
     id: 'A.1',
-    title: 'A.1 Kinematics (IB SL SUVAT + Graph Calculus)',
+    title: 'A.1 Kinematics (Derivatives, Integrals & Graph Areas — Zero SUVAT)',
     subtitle: 'Theme A: Space, Time & Motion',
     entries: [
       {
-        name: 'IB SL Constant-Acceleration Equations (SUVAT)',
-        tex: 'v = u + at, \\quad s = ut + \\frac{1}{2}at^2, \\quad v^2 = u^2 + 2as, \\quad s = \\frac{u+v}{2}t',
-        units: 's: \\text{m}, \\quad u,v: \\text{m s}^{-1}, \\quad a: \\text{m s}^{-2}',
-        ibNote: 'Directly from the IB Physics SL Data Booklet—use whenever acceleration $a$ is constant.',
+        name: 'First-Principles Kinematics (Gradient & Area)',
+        tex: 'v(t) = \\frac{dx}{dt}, \\qquad a(t) = \\frac{dv}{dt}, \\qquad \\Delta v = \\int_{t_1}^{t_2} a(t)\\,dt, \\qquad \\Delta x = \\int_{t_1}^{t_2} v(t)\\,dt',
+        units: 'x: \\text{m}, \\quad v: \\text{m s}^{-1}, \\quad a: \\text{m s}^{-2}',
+        ibNote: 'No memorized SUVAT needed: area under $a$–$t$ gives velocity change $\\Delta v$, and area under $v$–$t$ gives displacement $\\Delta x$.',
       },
       {
-        name: 'Graph Gradient & Area (Gentle Calculus Link)',
-        tex: 'v = \\frac{dx}{dt} = \\text{gradient of } x\\text{–}t, \\qquad a = \\frac{dv}{dt} = \\text{gradient of } v\\text{–}t',
-        units: 'v: \\text{m s}^{-1}, \\quad a: \\text{m s}^{-2}',
-        ibNote: 'Area under $v$–$t$ gives displacement $\\Delta x$; area under $a$–$t$ gives velocity change $\\Delta v$.',
+        name: 'Graph Area Shortcut for Constant Acceleration from Rest',
+        tex: 'v(t) = \\int_0^t a\\,d\\tau = at, \\qquad \\Delta x = \\text{Area}_{\\triangle} = \\int_0^t a\\tau\\,d\\tau = \\frac{1}{2}at^2',
+        units: 'v: \\text{m s}^{-1}, \\quad \\Delta x: \\text{m}',
+        ibNote: 'When time $t$ is NOT needed, use the Work–Energy Theorem ($W_{\\text{net}} = \\Delta E_k$) instead of kinematics.',
       },
       {
         name: 'Average Acceleration',
