@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Atom,
   Dumbbell,
+  Flame,
   GraduationCap,
   Sparkles,
   Zap,
@@ -84,10 +85,10 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
             {/* Direct Quick Links */}
             <div className="mt-5 grid grid-cols-2 gap-2">
               {[
+                { label: 'Am I Cooked? (20-Q Check)', sub: 'cooked', icon: Flame },
                 { label: '200 Setup Drills (5 Modes)', sub: 'setup', icon: Zap },
                 { label: '20 Practice Variants', sub: 'practice', icon: Sparkles },
                 { label: 'P1: Ballistic Pendulum', sub: 'problem-1', icon: Dumbbell },
-                { label: 'P10: Mars Orbits', sub: 'problem-10', icon: Atom },
               ].map((link) => {
                 const Icon = link.icon;
                 return (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Atom, BookOpen, Home, Layers, Zap } from 'lucide-react';
+import { Atom, BookOpen, Flame, Home, Layers, Zap } from 'lucide-react';
 import { PROBLEMS, getProblemById } from './data/problems';
 import { SETUP_DRILLS } from './data/setupDrills';
 import type { ProgressState } from './types';
@@ -7,6 +7,7 @@ import { HubView } from './components/HubView';
 import { ProblemView } from './components/ProblemView';
 import { ReinforcementView } from './components/ReinforcementView';
 import { SetupDrillView } from './components/SetupDrillView';
+import { CookedTestView } from './components/CookedTestView';
 import { FormulaDrawer } from './components/FormulaDrawer';
 
 const PROGRESS_KEY = 'ib_phys_sl_calc_progress_v1';
@@ -27,12 +28,15 @@ export interface PhysicsLabAppProps {
 }
 
 function parseSubRoute(sub?: string): {
-  mode: 'core' | 'practice' | 'setup';
+  mode: 'core' | 'practice' | 'setup' | 'cooked';
   problemId: number | null;
   practiceParent: number | null;
   setupParent: number | null;
 } {
   if (!sub) return { mode: 'core', problemId: null, practiceParent: null, setupParent: null };
+  if (sub === 'cooked' || sub === 'diagnostic') {
+    return { mode: 'cooked', problemId: null, practiceParent: null, setupParent: null };
+  }
   if (sub === 'practice') {
     return { mode: 'practice', problemId: null, practiceParent: null, setupParent: null };
   }
@@ -78,7 +82,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
   dark,
 }) => {
   const parsed = parseSubRoute(subRoute);
-  const [mode, setMode] = useState<'core' | 'practice' | 'setup'>(parsed.mode);
+  const [mode, setMode] = useState<'core' | 'practice' | 'setup' | 'cooked'>(parsed.mode);
   const [activeProblemId, setActiveProblemId] = useState<number | null>(parsed.problemId);
   const [practiceParent, setPracticeParent] = useState<number | null>(parsed.practiceParent);
   const [setupParent, setSetupParent] = useState<number | null>(parsed.setupParent);
@@ -110,6 +114,9 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
         setupResults: saved.setupResults && typeof saved.setupResults === 'object'
           ? saved.setupResults
           : {},
+        cookedStats: saved.cookedStats && typeof saved.cookedStats === 'object'
+          ? saved.cookedStats
+          : undefined,
       };
     } catch {
       return DEFAULT_PROGRESS;
@@ -149,6 +156,29 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
     setSetupParent(parentId);
     onSubRouteChange?.(parentId ? `setup/p${parentId}` : 'setup');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToCooked = () => {
+    setMode('cooked');
+    setActiveProblemId(null);
+    setPracticeParent(null);
+    setSetupParent(null);
+    onSubRouteChange?.('cooked');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const recordCookedScore = (score: number) => {
+    setProgress((prev) => {
+      const prevStats = prev.cookedStats;
+      return {
+        ...prev,
+        cookedStats: {
+          bestScore: prevStats ? Math.max(prevStats.bestScore, score) : score,
+          lastScore: score,
+          attempts: (prevStats?.attempts || 0) + 1,
+        },
+      };
+    });
   };
 
   const toggleComplete = (id: number) => {
@@ -306,6 +336,29 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
                   {setupCorrectCount}/{SETUP_DRILLS.length}
                 </span>
               </button>
+              <button
+                type="button"
+                onClick={navigateToCooked}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  mode === 'cooked'
+                    ? 'bg-rose-600 text-white shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                }`}
+              >
+                <Flame className="h-3.5 w-3.5" />
+                <span>Am I Cooked?</span>
+                {progress.cookedStats && (
+                  <span
+                    className={`rounded px-1 font-mono text-[10px] ${
+                      mode === 'cooked'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                    }`}
+                  >
+                    {progress.cookedStats.bestScore}/20
+                  </span>
+                )}
+              </button>
             </div>
           </div>
 
@@ -349,7 +402,14 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
 
       {/* Main Content */}
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        {mode === 'setup' ? (
+        {mode === 'cooked' ? (
+          <CookedTestView
+            cookedStats={progress.cookedStats}
+            onCompleteTest={recordCookedScore}
+            onOpenProblem={(pid) => navigateToProblem(pid)}
+            onOpenSetupForParent={(pid) => navigateToSetup(pid)}
+          />
+        ) : mode === 'setup' ? (
           <SetupDrillView
             initialParentFilter={setupParent}
             setupResults={setupResults}
@@ -384,6 +444,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
             progress={progress}
             onSelectProblem={(id) => navigateToProblem(id)}
             onOpenFormulaSheet={() => setDrawerOpen(true)}
+            onOpenCookedTest={navigateToCooked}
             onResetProgress={resetProgress}
           />
         )}

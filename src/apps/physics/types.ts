@@ -93,4 +93,9 @@ export interface ProgressState {
   masteredReinforcement?: string[]; // e.g. ['1A', '1B', ...]
   setupAnswers?: Record<string, number>; // legacy MCQ storage
   setupResults?: Record<string, 'correct' | 'missed'>; // key: 'S001'..'S200' -> mastery status
+  cookedStats?: {
+    bestScore: number;
+    lastScore: number;
+    attempts: number;
+  };
 }

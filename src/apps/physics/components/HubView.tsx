@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Flame,
   RotateCcw,
 } from 'lucide-react';
 import { IBTopicId, ProblemData, ProgressState } from '../types';
@@ -14,6 +15,7 @@ interface Props {
   progress: ProgressState;
   onSelectProblem: (id: number) => void;
   onOpenFormulaSheet: () => void;
+  onOpenCookedTest: () => void;
   onResetProgress: () => void;
 }
 
@@ -24,6 +26,7 @@ export const HubView: React.FC<Props> = ({
   progress,
   onSelectProblem,
   onOpenFormulaSheet,
+  onOpenCookedTest,
   onResetProgress,
 }) => {
   const [filter, setFilter] = useState<FilterKey>('ALL');
@@ -90,6 +93,38 @@ export const HubView: React.FC<Props> = ({
           )}
         </div>
       </header>
+
+      {/* Quick 20-Question Conceptual Diagnostic Banner */}
+      <button
+        type="button"
+        onClick={onOpenCookedTest}
+        className="group flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200/90 bg-gradient-to-r from-rose-50/90 via-orange-50/70 to-amber-50/70 px-5 py-3.5 text-left transition hover:border-rose-400/70 hover:shadow-xs dark:border-rose-500/25 dark:from-rose-500/[0.09] dark:via-orange-500/[0.07] dark:to-amber-500/[0.05] dark:hover:border-rose-400/50"
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600 ring-1 ring-rose-500/25 dark:text-rose-400">
+            <Flame className="h-4.5 w-4.5" />
+          </span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-bold text-slate-950 dark:text-white">
+                Am I Cooked? — 20-Question Conceptual Check
+              </span>
+              {progress.cookedStats && (
+                <span className="rounded-full bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-700 dark:text-rose-300">
+                  Best: {progress.cookedStats.bestScore}/20
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Zero calculations, all on your computer — 2 core concepts per topic (P1–P10) to find your exact weak spots in 3 minutes.
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-semibold text-white transition group-hover:bg-rose-600 dark:bg-white dark:text-slate-950 dark:group-hover:bg-rose-500 dark:group-hover:text-white">
+          Take 20-Q Test
+          <ArrowRight className="h-3.5 w-3.5" />
+        </span>
+      </button>
 
       {/* Compact Single-Row Topic Filter */}
       <div className="flex flex-wrap items-center gap-1.5">
