@@ -2,10 +2,10 @@ import React from 'react';
 import {
   ArrowRight,
   Atom,
-  ClipboardCheck,
   Dumbbell,
   GraduationCap,
   Sparkles,
+  Zap,
 } from 'lucide-react';
 import type { OsRoute } from '../shell/routes';
 import type { LiveTelemetry } from '../shell/telemetry';
@@ -84,9 +84,9 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
             {/* Direct Quick Links */}
             <div className="mt-5 grid grid-cols-2 gap-2">
               {[
+                { label: '100 Setup Drills (No Paper)', sub: 'setup', icon: Zap },
                 { label: '20 Practice Variants', sub: 'practice', icon: Sparkles },
                 { label: 'P1: Ballistic Pendulum', sub: 'problem-1', icon: Dumbbell },
-                { label: 'P6: Block on Slab', sub: 'problem-6', icon: ClipboardCheck },
                 { label: 'P10: Mars Orbits', sub: 'problem-10', icon: Atom },
               ].map((link) => {
                 const Icon = link.icon;

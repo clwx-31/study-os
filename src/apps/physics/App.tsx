@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Atom, BookOpen, Home, Layers } from 'lucide-react';
+import { Atom, BookOpen, Home, Layers, Zap } from 'lucide-react';
 import { PROBLEMS, getProblemById } from './data/problems';
+import { SETUP_DRILLS } from './data/setupDrills';
 import type { ProgressState } from './types';
 import { HubView } from './components/HubView';
 import { ProblemView } from './components/ProblemView';
 import { ReinforcementView } from './components/ReinforcementView';
+import { SetupDrillView } from './components/SetupDrillView';
 import { FormulaDrawer } from './components/FormulaDrawer';
 
 const PROGRESS_KEY = 'ib_phys_sl_calc_progress_v1';
@@ -15,6 +17,7 @@ const DEFAULT_PROGRESS: ProgressState = {
   quizAnswers: {},
   masteredFlashcards: [],
   masteredReinforcement: [],
+  setupAnswers: {},
 };
 
 export interface PhysicsLabAppProps {
@@ -24,13 +27,14 @@ export interface PhysicsLabAppProps {
 }
 
 function parseSubRoute(sub?: string): {
-  mode: 'core' | 'practice';
+  mode: 'core' | 'practice' | 'setup';
   problemId: number | null;
   practiceParent: number | null;
+  setupParent: number | null;
 } {
-  if (!sub) return { mode: 'core', problemId: null, practiceParent: null };
+  if (!sub) return { mode: 'core', problemId: null, practiceParent: null, setupParent: null };
   if (sub === 'practice') {
-    return { mode: 'practice', problemId: null, practiceParent: null };
+    return { mode: 'practice', problemId: null, practiceParent: null, setupParent: null };
   }
   const pMatch = sub.match(/^practice\/p(\d+)$/);
   if (pMatch) {
@@ -39,6 +43,20 @@ function parseSubRoute(sub?: string): {
       mode: 'practice',
       problemId: null,
       practiceParent: n >= 1 && n <= 10 ? n : null,
+      setupParent: null,
+    };
+  }
+  if (sub === 'setup') {
+    return { mode: 'setup', problemId: null, practiceParent: null, setupParent: null };
+  }
+  const sMatch = sub.match(/^setup\/p(\d+)$/);
+  if (sMatch) {
+    const n = parseInt(sMatch[1], 10);
+    return {
+      mode: 'setup',
+      problemId: null,
+      practiceParent: null,
+      setupParent: n >= 1 && n <= 10 ? n : null,
     };
   }
   const m = sub.match(/^problem-(\d+)$/);
@@ -48,9 +66,10 @@ function parseSubRoute(sub?: string): {
       mode: 'core',
       problemId: n >= 1 && n <= 10 ? n : null,
       practiceParent: null,
+      setupParent: null,
     };
   }
-  return { mode: 'core', problemId: null, practiceParent: null };
+  return { mode: 'core', problemId: null, practiceParent: null, setupParent: null };
 }
 
 export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
@@ -59,9 +78,10 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
   dark,
 }) => {
   const parsed = parseSubRoute(subRoute);
-  const [mode, setMode] = useState<'core' | 'practice'>(parsed.mode);
+  const [mode, setMode] = useState<'core' | 'practice' | 'setup'>(parsed.mode);
   const [activeProblemId, setActiveProblemId] = useState<number | null>(parsed.problemId);
   const [practiceParent, setPracticeParent] = useState<number | null>(parsed.practiceParent);
+  const [setupParent, setSetupParent] = useState<number | null>(parsed.setupParent);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -69,6 +89,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
     setMode(next.mode);
     setActiveProblemId(next.problemId);
     setPracticeParent(next.practiceParent);
+    setSetupParent(next.setupParent);
   }, [subRoute]);
 
   const [progress, setProgress] = useState<ProgressState>(() => {
@@ -86,6 +107,9 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
         masteredReinforcement: Array.isArray(saved.masteredReinforcement)
           ? saved.masteredReinforcement
           : [],
+        setupAnswers: saved.setupAnswers && typeof saved.setupAnswers === 'object'
+          ? saved.setupAnswers
+          : {},
       };
     } catch {
       return DEFAULT_PROGRESS;
@@ -104,6 +128,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
     setMode('core');
     setActiveProblemId(id);
     setPracticeParent(null);
+    setSetupParent(null);
     onSubRouteChange?.(id ? `problem-${id}` : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -112,7 +137,17 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
     setMode('practice');
     setActiveProblemId(null);
     setPracticeParent(parentId);
+    setSetupParent(null);
     onSubRouteChange?.(parentId ? `practice/p${parentId}` : 'practice');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToSetup = (parentId: number | null = null) => {
+    setMode('setup');
+    setActiveProblemId(null);
+    setPracticeParent(null);
+    setSetupParent(parentId);
+    onSubRouteChange?.(parentId ? `setup/p${parentId}` : 'setup');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -165,10 +200,24 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
     });
   };
 
+  const answerSetup = (questionId: string, optionIdx: number) => {
+    setProgress((prev) => ({
+      ...prev,
+      setupAnswers: { ...(prev.setupAnswers || {}), [questionId]: optionIdx },
+    }));
+  };
+
+  const resetSetupAnswers = () => {
+    setProgress((prev) => ({
+      ...prev,
+      setupAnswers: {},
+    }));
+  };
+
   const resetProgress = () => {
     if (
       window.confirm(
-        'Reset all completed problems, revealed steps, quiz scores, flashcards, and reinforcement checkmarks?',
+        'Reset all completed problems, revealed steps, quiz scores, flashcards, reinforcement checkmarks, and setup drills?',
       )
     ) {
       setProgress(DEFAULT_PROGRESS);
@@ -177,6 +226,10 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
 
   const activeProblem = activeProblemId ? getProblemById(activeProblemId) : undefined;
   const masteredReinforcement = progress.masteredReinforcement || [];
+  const setupAnswers = progress.setupAnswers || {};
+  const setupCorrectCount = SETUP_DRILLS.filter(
+    (q) => setupAnswers[q.id] === q.correctIndex,
+  ).length;
 
   return (
     <div className="os-dot-grid min-h-[calc(100vh-3.25rem)] bg-[#fbfbfd] text-slate-900 transition-colors duration-200 dark:bg-[#07080b] dark:text-slate-100">
@@ -221,7 +274,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" />
-                <span>20 Practice Variants</span>
+                <span>20 Practice</span>
                 <span
                   className={`rounded px-1 font-mono text-[10px] ${
                     mode === 'practice'
@@ -230,6 +283,27 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
                   }`}
                 >
                   {masteredReinforcement.length}/20
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateToSetup(null)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  mode === 'setup'
+                    ? 'bg-emerald-600 text-white shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                }`}
+              >
+                <Zap className="h-3.5 w-3.5" />
+                <span>100 Setups</span>
+                <span
+                  className={`rounded px-1 font-mono text-[10px] ${
+                    mode === 'setup'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-200/80 text-slate-600 dark:bg-white/10 dark:text-slate-300'
+                  }`}
+                >
+                  {setupCorrectCount}/100
                 </span>
               </button>
             </div>
@@ -275,7 +349,15 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
 
       {/* Main Content */}
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        {mode === 'practice' ? (
+        {mode === 'setup' ? (
+          <SetupDrillView
+            initialParentFilter={setupParent}
+            setupAnswers={setupAnswers}
+            onAnswerSetup={answerSetup}
+            onResetSetupAnswers={resetSetupAnswers}
+            onOpenParentProblem={(parentId) => navigateToProblem(parentId)}
+          />
+        ) : mode === 'practice' ? (
           <ReinforcementView
             initialParentFilter={practiceParent}
             masteredIds={masteredReinforcement}
@@ -290,6 +372,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
             onBack={() => navigateToProblem(null)}
             onNavigate={(id) => navigateToProblem(id)}
             onOpenPracticeForParent={(id) => navigateToPractice(id)}
+            onOpenSetupForParent={(id) => navigateToSetup(id)}
             onToggleComplete={toggleComplete}
             onUpdateRevealed={updateRevealed}
             onAnswerQuiz={answerQuiz}

@@ -91,4 +91,5 @@ export interface ProgressState {
   quizAnswers: Record<string, number>; // key: `${problemId}-${questionId}` -> selected option index
   masteredFlashcards: string[];
   masteredReinforcement?: string[]; // e.g. ['1A', '1B', ...]
+  setupAnswers?: Record<string, number>; // key: 'S001'..'S100' -> original option index
 }
