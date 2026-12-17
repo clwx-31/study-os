@@ -91,5 +91,6 @@ export interface ProgressState {
   quizAnswers: Record<string, number>; // key: `${problemId}-${questionId}` -> selected option index
   masteredFlashcards: string[];
   masteredReinforcement?: string[]; // e.g. ['1A', '1B', ...]
-  setupAnswers?: Record<string, number>; // key: 'S001'..'S100' -> original option index
+  setupAnswers?: Record<string, number>; // legacy MCQ storage
+  setupResults?: Record<string, 'correct' | 'missed'>; // key: 'S001'..'S200' -> mastery status
 }

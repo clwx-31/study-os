@@ -17,7 +17,7 @@ const DEFAULT_PROGRESS: ProgressState = {
   quizAnswers: {},
   masteredFlashcards: [],
   masteredReinforcement: [],
-  setupAnswers: {},
+  setupResults: {},
 };
 
 export interface PhysicsLabAppProps {
@@ -107,8 +107,8 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
         masteredReinforcement: Array.isArray(saved.masteredReinforcement)
           ? saved.masteredReinforcement
           : [],
-        setupAnswers: saved.setupAnswers && typeof saved.setupAnswers === 'object'
-          ? saved.setupAnswers
+        setupResults: saved.setupResults && typeof saved.setupResults === 'object'
+          ? saved.setupResults
           : {},
       };
     } catch {
@@ -200,17 +200,17 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
     });
   };
 
-  const answerSetup = (questionId: string, optionIdx: number) => {
+  const recordSetupResult = (questionId: string, result: 'correct' | 'missed') => {
     setProgress((prev) => ({
       ...prev,
-      setupAnswers: { ...(prev.setupAnswers || {}), [questionId]: optionIdx },
+      setupResults: { ...(prev.setupResults || {}), [questionId]: result },
     }));
   };
 
-  const resetSetupAnswers = () => {
+  const resetSetupResults = () => {
     setProgress((prev) => ({
       ...prev,
-      setupAnswers: {},
+      setupResults: {},
     }));
   };
 
@@ -226,9 +226,9 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
 
   const activeProblem = activeProblemId ? getProblemById(activeProblemId) : undefined;
   const masteredReinforcement = progress.masteredReinforcement || [];
-  const setupAnswers = progress.setupAnswers || {};
+  const setupResults = progress.setupResults || {};
   const setupCorrectCount = SETUP_DRILLS.filter(
-    (q) => setupAnswers[q.id] === q.correctIndex,
+    (q) => setupResults[q.id] === 'correct',
   ).length;
 
   return (
@@ -295,7 +295,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
                 }`}
               >
                 <Zap className="h-3.5 w-3.5" />
-                <span>100 Setups</span>
+                <span>200 Setups</span>
                 <span
                   className={`rounded px-1 font-mono text-[10px] ${
                     mode === 'setup'
@@ -303,7 +303,7 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
                       : 'bg-slate-200/80 text-slate-600 dark:bg-white/10 dark:text-slate-300'
                   }`}
                 >
-                  {setupCorrectCount}/100
+                  {setupCorrectCount}/{SETUP_DRILLS.length}
                 </span>
               </button>
             </div>
@@ -352,9 +352,9 @@ export const PhysicsLabApp: React.FC<PhysicsLabAppProps> = ({
         {mode === 'setup' ? (
           <SetupDrillView
             initialParentFilter={setupParent}
-            setupAnswers={setupAnswers}
-            onAnswerSetup={answerSetup}
-            onResetSetupAnswers={resetSetupAnswers}
+            setupResults={setupResults}
+            onRecordSetupResult={recordSetupResult}
+            onResetSetupResults={resetSetupResults}
             onOpenParentProblem={(parentId) => navigateToProblem(parentId)}
           />
         ) : mode === 'practice' ? (
