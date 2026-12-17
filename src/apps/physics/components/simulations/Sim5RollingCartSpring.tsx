@@ -238,7 +238,7 @@ export const Sim5RollingCartSpring: React.FC<Props> = ({ isDark }) => {
             ctx.fillText(`${bar.lbl}: ${bar.val.toFixed(1)}J`, bx, by - 5);
           });
 
-          // Right plot: F_s(x) = kx with shaded work integral ∫kx dx = 1/2 k x^2
+          // Right plot: F_s(x) = kx with shaded triangle area = 1/2 k x^2
           const pS: PlotBox = {
             x: 472,
             y: 36,
@@ -248,7 +248,7 @@ export const Sim5RollingCartSpring: React.FC<Props> = ({ isDark }) => {
             xMax: Math.max(0.5, xmIdeal * 1.15),
             yMin: 0,
             yMax: Math.max(50, k * xmIdeal * 1.15),
-            title: 'Spring Work ∫kx dx = ½kx²',
+            title: 'Spring Work Area = ½kx²',
             xLabel: 'Compression x (m)',
             yLabel: '|F_s| (N)',
           };

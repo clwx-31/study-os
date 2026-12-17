@@ -112,7 +112,7 @@ export const FinalHubView: React.FC<FinalHubViewProps> = ({ telemetry, onNavigat
             onClick={() => onNavigate({ section: 'final', course: 'physics', subRoute: '' })}
             className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
           >
-            Launch IB Physics SL Calculus Lab
+            Launch IB Physics SL Review Lab
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>

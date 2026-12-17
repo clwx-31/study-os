@@ -433,7 +433,7 @@ export const Sim1Ballistic: React.FC<Props> = ({ isDark }) => {
               xMax: maxVisL,
               yMin: 0,
               yMax: v0Drag * 1.15,
-              title: 'Phase Space v(x) — Constant Slope dv/dx = −b/m',
+              title: 'Speed vs. Depth v(x) — Constant Slope Δv/Δx = −b/m',
               xLabel: 'Penetration Depth x (m)',
               yLabel: 'Speed v (m/s)',
             };
@@ -470,7 +470,7 @@ export const Sim1Ballistic: React.FC<Props> = ({ isDark }) => {
 
             ctx.fillStyle = c.emerald;
             ctx.font = '600 11px JetBrains Mono, monospace';
-            ctx.fillText(`Slope dv/dx = −${(bDrag / mDrag).toFixed(2)} s⁻¹`, pVx.x + 125, pVx.y + 24);
+            ctx.fillText(`Slope Δv/Δx = −${(bDrag / mDrag).toFixed(2)} s⁻¹`, pVx.x + 125, pVx.y + 24);
           }
         }
       }
@@ -531,7 +531,7 @@ export const Sim1Ballistic: React.FC<Props> = ({ isDark }) => {
         <TelemetryStrip
           items={[
             { label: 'Stopping Depth x_max = mv₀/b', value: `${Lstop.toFixed(2)} m`, accent: 'emerald' },
-            { label: 'Spatial Slope dv/dx = −b/m', value: `${(-bDrag / mDrag).toFixed(2)} s⁻¹`, accent: 'indigo' },
+            { label: 'Spatial Slope Δv/Δx = −b/m', value: `${(-bDrag / mDrag).toFixed(2)} s⁻¹`, accent: 'indigo' },
             { label: 'Time Constant τ = m/b', value: `${(mDrag / bDrag).toFixed(3)} s`, accent: 'sky' },
             { label: 'Initial Drag |F₀| = bv₀', value: `${(bDrag * v0Drag).toFixed(1)} N`, accent: 'rose' },
           ]}

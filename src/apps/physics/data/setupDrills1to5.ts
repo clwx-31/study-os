@@ -211,20 +211,20 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     kind: 'equation-builder',
     skillTag: 'Linear Drag Setup',
     prompt:
-      'A $0.050\\text{ kg}$ dart enters a fixed wooden target block horizontally at speed $v_0 = 60\\text{ m s}^{-1}$. Inside the block, the dart experiences a velocity-dependent resistive force $F = -bv$ with $b = 2.5\\text{ kg s}^{-1}$.',
-    question: 'Assemble the first-principles calculus equation (after canceling $dt$) that directly links tiny speed change $dv$ to tiny penetration step $dx$.',
-    tiles: ['m\\,dv', '=', '-b\\,dx', '-b\\,v\\,dx', 'm v\\,dv', '+b\\,dx'],
+      'A $0.050\\text{ kg}$ dart enters a fixed wooden target block horizontally at speed $v_0 = 60\\text{ m s}^{-1}$ and comes to rest ($v_f = 0$) after penetrating distance $x_{\\max}$. Inside the block, the dart experiences a linear resistive force $F = -bv$ with $b = 2.5\\text{ kg s}^{-1}$, so its average force is $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$ and its displacement is $x_{\\max} = v_{\\text{avg}}\\,\\Delta t$.',
+    question: 'Assemble the Impulse–Momentum equation ($F_{\\text{avg}}\\,\\Delta t = m\\,\\Delta v$, after substituting $v_{\\text{avg}}\\,\\Delta t = x_{\\max}$) that directly links stopping distance $x_{\\max}$ to initial speed $v_0$.',
+    tiles: ['-b\\,x_{\\max}', '=', 'm(0 - v_0)', '-b v_0\\,x_{\\max}', '+m v_0', '\\frac{1}{2}m v_0^2'],
     slotCount: 3,
     validSequences: [
       [0, 1, 2],
       [2, 1, 0],
     ],
-    hint: 'Start from $m\\frac{dv}{dt} = -b v$, substitute $v = \\frac{dx}{dt}$, and multiply both sides by $dt$!',
-    formulaUsed: 'm\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx \\implies x_{\\max} = \\frac{m v_0}{b}',
+    hint: 'Start from $J = F_{\\text{avg}}\\,\\Delta t = (-b\\,v_{\\text{avg}})\\Delta t$, replace $v_{\\text{avg}}\\,\\Delta t$ with $x_{\\max}$, and set it equal to $\\Delta p = m(0 - v_0)$!',
+    formulaUsed: 'J = F_{\\text{avg}}\\,\\Delta t = -b(v_{\\text{avg}}\\,\\Delta t) = -b\\,x_{\\max} = m(0 - v_0) \\implies x_{\\max} = \\frac{m v_0}{b}',
     explanation:
-      'Replacing $v$ with $dx/dt$ lets $dt$ cancel cleanly, leaving $m\\,dv = -b\\,dx$—which integrates in one line from $(v_0, 0)$ to $(0, x_{\\max})$.',
+      'Substituting $x_{\\max} = v_{\\text{avg}}\\,\\Delta t$ into $F_{\\text{avg}}\\,\\Delta t = -b\\,v_{\\text{avg}}\\,\\Delta t = m(0 - v_0)$ eliminates time $\\Delta t$ cleanly and yields $x_{\\max} = m v_0 / b$ in one line.',
     trapNote:
-      'Writing $-b v\\,dx$ forgets that $v = dx/dt$ was already absorbed into $dx$ when canceling $dt$!',
+      'Writing $-b v_0\\,x_{\\max}$ treats drag as constant at its initial peak value instead of using $v_{\\text{avg}}\\,\\Delta t = x_{\\max}$!',
   },
   {
     id: 'S009',
@@ -236,21 +236,21 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     kind: 'mcq',
     skillTag: 'Partial Viscous Braking',
     prompt:
-      'A $0.015\\text{ kg}$ dart enters a long viscous braking trough at initial speed $v_1 = 120\\text{ m s}^{-1}$ and slows to a lower nonzero speed $v_2 = 40\\text{ m s}^{-1}$ under a linear drag force $F = -bv$ (with $b = 0.60\\text{ kg s}^{-1}$).',
-    question: 'Which definite integral setup correctly gives the travel distance $\\Delta x$ between $v_1$ and $v_2$?',
+      'A $0.015\\text{ kg}$ dart enters a long viscous braking trough at initial speed $v_1 = 120\\text{ m s}^{-1}$ and slows to a lower nonzero speed $v_2 = 40\\text{ m s}^{-1}$ over time interval $\\Delta t$ under a linear drag force $F = -bv$ (with $b = 0.60\\text{ kg s}^{-1}$).',
+    question: 'Using $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$ and $\\Delta x = v_{\\text{avg}}\\,\\Delta t$, which Impulse–Momentum setup correctly gives the travel distance $\\Delta x$ between $v_1$ and $v_2$?',
     options: [
-      '$m\\int_{v_2}^{v_1} dv = -b\\int_{0}^{\\Delta x} dx \\implies \\Delta x = \\frac{m(v_2 - v_1)}{b}$',
-      '$m\\int_{v_1}^{v_2} dv = -b\\int_{0}^{\\Delta x} dx \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}$',
-      '$\\int_{0}^{\\Delta x} (-b v_1)\\,dx = \\frac{1}{2}m(v_2^2 - v_1^2)$',
-      '$m\\int_{v_1}^{v_2} v\\,dv = -b\\int_{0}^{\\Delta x} dx$',
+      '$-b\\,\\Delta x = m(v_1 - v_2) \\implies \\Delta x = \\frac{m(v_2 - v_1)}{b}$',
+      '$F_{\\text{avg}}\\,\\Delta t = -b(v_{\\text{avg}}\\,\\Delta t) = -b\\,\\Delta x = m(v_2 - v_1) \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}$',
+      '$(-b v_1)\\,\\Delta x = \\frac{1}{2}m(v_2^2 - v_1^2) \\implies \\Delta x = \\frac{m(v_1^2 - v_2^2)}{2 b v_1}$',
+      '$-b\\,\\Delta x = \\frac{1}{2}m(v_2^2 - v_1^2) \\implies \\Delta x = \\frac{m(v_1^2 - v_2^2)}{2b}$',
     ],
     correctIndex: 1,
-    hint: 'Match the lower limit $(v_1, x = 0)$ and upper limit $(v_2, x = \\Delta x)$ on both sides of $m\\,dv = -b\\,dx$.',
-    formulaUsed: 'm\\int_{v_1}^{v_2} dv = -b\\int_{0}^{\\Delta x} dx \\implies m(v_2 - v_1) = -b\\,\\Delta x \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
+    hint: 'Compute signed impulse $J = (-b\\,v_{\\text{avg}})\\Delta t = -b\\,\\Delta x$ and equate it to signed momentum change $\\Delta p = m(v_{\\text{final}} - v_{\\text{initial}}) = m(v_2 - v_1)$.',
+    formulaUsed: 'J = F_{\\text{avg}}\\,\\Delta t = -b(v_{\\text{avg}}\\,\\Delta t) = -b\\,\\Delta x = m(v_2 - v_1) \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
     explanation:
-      'With matching limits, $m(v_2 - v_1) = -b\\Delta x$; dividing both sides by $-b$ flips the numerator to positive $m(v_1 - v_2)/b$.',
+      'With final minus initial velocity on the right, $-b\\,\\Delta x = m(v_2 - v_1)$; dividing both sides by $-b$ flips the numerator to positive $m(v_1 - v_2)/b$.',
     trapNote:
-      'Treating drag as constant $-b v_1$ ignores that drag weakens continuously as the dart slows.',
+      'Treating drag as constant $-b v_1$ ignores that drag weakens continuously as the dart slows, and writing $m(v_1 - v_2)$ for $\\Delta p$ gives a negative distance.',
   },
   {
     id: 'S010',
@@ -432,7 +432,7 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     skillTag: 'Tunnel Gravity Work',
     prompt:
       'A $50\\text{ kg}$ probe is released from rest at the surface ($r = R$) of a uniform planet of surface gravity $g_0$ and falls freely down an evacuated diametric tunnel to the center ($r = 0$). Inside the planet, the inward gravitational pull is $|F(r)| = m g_0(r/R)$.',
-    question: 'Assemble the Work–Energy equation (evaluating the triangle work integral $\\int_0^R |F(r)|\\,dr$) to find the probe’s speed $v_{\\max}$ at the center.',
+    question: 'Assemble the Work–Energy equation (using the triangle area under the linear $|F(r)|$ vs. $r$ graph) to find the probe’s speed $v_{\\max}$ at the center.',
     tiles: [
       '\\frac{1}{2}m g_0 R',
       '=',
@@ -446,8 +446,8 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
       [0, 1, 2],
       [2, 1, 0],
     ],
-    hint: 'Force drops linearly from $mg_0$ at $r = R$ to $0$ at $r = 0$, so the area under $|F(r)|$ is a triangle: $\\frac{1}{2}(R)(mg_0)$.',
-    formulaUsed: 'W = \\int_0^R m g_0\\frac{r}{R}\\,dr = \\frac{1}{2}m g_0 R = \\frac{1}{2}m v_{\\max}^2 \\implies v_{\\max} = \\sqrt{g_0 R}',
+    hint: 'Force drops linearly from $mg_0$ at $r = R$ to $0$ at $r = 0$, so the area under the $F$–$r$ graph is a triangle: $\\frac{1}{2}(R)(mg_0)$.',
+    formulaUsed: 'W = \\text{Area}_{\\triangle} = \\frac{1}{2}(R)(m g_0) = \\frac{1}{2}m g_0 R = \\frac{1}{2}m v_{\\max}^2 \\implies v_{\\max} = \\sqrt{g_0 R}',
     explanation:
       'Equating the triangular gravitational work $\\frac{1}{2}mg_0 R$ to $\\frac{1}{2}mv_{\\max}^2$ cancels $\\frac{1}{2}m$ cleanly, giving $v_{\\max} = \\sqrt{g_0 R}$.',
     trapNote:
@@ -467,16 +467,16 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     question: 'Select and order the 3 valid first-principles steps (omitting any invalid constant-$g$ traps!).',
     cards: [
       'Express the linear interior pull: $|F(r)| = m g_0 (r/R)$ from $r = R$ down to $r = 0$',
-      'Integrate $|F(r)|$ (triangle area) to get total work: $W = \\int_0^R m g_0(r/R)\\,dr = \\frac{1}{2}m g_0 R$',
+      'Find total work from the triangle area under the linear $|F(r)|$ vs. $r$ graph: $W = \\frac{1}{2}(R)(m g_0) = \\frac{1}{2}m g_0 R$',
       'Apply the Work–Energy Theorem: $\\frac{1}{2}m v_{\\max}^2 = W \\implies v_{\\max} = \\sqrt{g_0 R}$',
-      'Use constant-acceleration free fall $v_{\\max} = \\sqrt{2 g_0 R}$',
+      'Assume constant surface gravity $g_0$ throughout: $m g_0 R = \\frac{1}{2}m v_{\\max}^2 \\implies v_{\\max} = \\sqrt{2 g_0 R}$',
       'Set gravitational force equal to centripetal force $\\frac{GMm}{R^2} = \\frac{mv^2}{R}$',
     ],
     correctOrder: [0, 1, 2],
-    hint: 'Gravity varies linearly inside the tunnel, so you need the variable-force area integral followed by Work–Energy.',
-    formulaUsed: '|F(r)| = mg_0\\frac{r}{R} \\;\\to\\; W = \\frac{1}{2}mg_0 R \\;\\to\\; v_{\\max} = \\sqrt{g_0 R}',
+    hint: 'Gravity varies linearly from $m g_0$ to $0$ inside the tunnel, so you need the triangle area under the $F$–$r$ graph followed by Work–Energy.',
+    formulaUsed: '|F(r)| = mg_0\\frac{r}{R} \\;\\to\\; W = \\text{Area}_{\\triangle} = \\frac{1}{2}mg_0 R \\;\\to\\; v_{\\max} = \\sqrt{g_0 R}',
     explanation:
-      'The probe moves straight along a diameter (not in a circle) under a linearly varying force, so integrating $F(r)$ and applying Work–Energy is the exact derivation.',
+      'The probe moves straight along a diameter (not in a circle) under a linearly varying force, so computing the triangle area under $|F(r)|$ and applying Work–Energy is the exact derivation.',
     trapNote:
       'Notice $v_{\\max} = \\sqrt{g_0 R}$ happens to match surface orbital speed numerically, but circular-orbit $F_g = F_c$ is NOT the physics happening in a straight tunnel!',
   },
@@ -540,23 +540,23 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     ibTopics: ['A.3', 'D.1'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Partial Tunnel Drop Limits',
+    skillTag: 'Partial Tunnel Drop Area',
     prompt:
-      'A probe of mass $m$ is released from rest at the surface ($r = R$) of a uniform spherical planet (surface gravity $g_0$) and falls halfway to the center ($r = R/2$) down a frictionless diametric tunnel.',
-    question: 'Which definite integral setup gives the probe’s kinetic energy $\\frac{1}{2}mv^2$ as it passes $r = R/2$?',
+      'A probe of mass $m$ is released from rest at the surface ($r = R$) of a uniform spherical planet (surface gravity $g_0$) and falls halfway to the center ($r = R/2$) down a frictionless diametric tunnel. Inside the planet, inward gravitational pull varies linearly as $|F(r)| = m g_0(r/R)$ from $0$ at $r = 0$ to $m g_0$ at $r = R$.',
+    question: 'Which $F$–$r$ graph area setup gives the probe’s kinetic energy $\\frac{1}{2}mv^2$ as it passes $r = R/2$?',
     options: [
-      '$\\frac{1}{2}m v^2 = \\int_{0}^{R/2} m g_0\\frac{r}{R}\\,dr = \\frac{1}{8} m g_0 R$',
-      '$\\frac{1}{2}m v^2 = \\int_{R/2}^{R} m g_0\\frac{r}{R}\\,dr = \\frac{3}{8} m g_0 R$',
+      '$\\frac{1}{2}m v^2 = \\text{Inner triangle on } [0, R/2] = \\frac{1}{2}\\left(\\frac{R}{2}\\right)\\left(\\frac{m g_0}{2}\\right) = \\frac{1}{8} m g_0 R$',
+      '$\\frac{1}{2}m v^2 = \\text{Trapezoid on } [R/2, R] = \\frac{1}{2}\\left(\\frac{m g_0}{2} + m g_0\\right)\\left(\\frac{R}{2}\\right) = \\frac{3}{8} m g_0 R$',
       '$\\frac{1}{2}m v^2 = m g_0\\left(\\frac{R}{2}\\right) = \\frac{1}{2} m g_0 R$',
       '$\\frac{1}{2}m v^2 = \\frac{1}{2} m g_0\\left(\\frac{R}{2}\\right) = \\frac{1}{4} m g_0 R$',
     ],
     correctIndex: 1,
-    hint: 'Which half of the radial interval $[0, R]$ did the probe actually travel through—the weak inner half $[0, R/2]$ or the strong outer half $[R/2, R]$?',
-    formulaUsed: 'E_k = \\int_{R/2}^{R} m g_0\\frac{r}{R}\\,dr = \\left[\\frac{m g_0 r^2}{2R}\\right]_{R/2}^{R} = \\frac{m g_0}{2R}\\left(R^2 - \\frac{R^2}{4}\\right) = \\frac{3}{8}m g_0 R',
+    hint: 'Which half of the radial interval $[0, R]$ did the probe actually travel through—the weak inner triangle $[0, R/2]$ or the strong outer trapezoid $[R/2, R]$?',
+    formulaUsed: 'E_k = \\text{Area}_{\\text{trapezoid}} = \\frac{1}{2}\\left(\\frac{m g_0}{2} + m g_0\\right)\\left(\\frac{R}{2}\\right) = \\frac{1}{2}m g_0 R - \\frac{1}{8}m g_0 R = \\frac{3}{8}m g_0 R',
     explanation:
-      'Because gravity is strongest near the surface, falling through the outer half $[R/2, R]$ delivers a trapezoid area equal to $75\\%$ ($\\frac{3}{8}mg_0 R$ out of $\\frac{4}{8}mg_0 R$) of the total energy!',
+      'Because gravity is strongest near the surface, falling through the outer half $[R/2, R]$ covers a trapezoid (full triangle $\\frac{1}{2}mg_0 R$ minus inner triangle $\\frac{1}{8}mg_0 R$), delivering $75\\%$ ($\\frac{3}{8}mg_0 R$ out of $\\frac{4}{8}mg_0 R$) of the total energy!',
     trapNote:
-      'Integrating from $0$ to $R/2$ calculates the work of the INNER half, where the probe has not traveled yet.',
+      'Taking the triangle area on $[0, R/2]$ calculates the work of the INNER half, where the probe has not traveled yet.',
   },
 
   // =========================================================================
@@ -573,16 +573,16 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     skillTag: 'Falling Drag Equation',
     prompt:
       'A rubber ball of mass $m = 0.20\\text{ kg}$ is dropped from rest off a tall cliff and falls downward through air exerting an upward quadratic drag force $F_d = bv^2$. Take **downward as positive**.',
-    question: 'Toggle the correct signs in Newton’s 2nd Law differential equation for instantaneous downward speed $v(t)$.',
-    segments: ['m\\frac{dv}{dt} = ', ' mg ', ' bv^2'],
+    question: 'Toggle the correct signs in Newton’s 2nd Law for the ball’s instantaneous downward acceleration $a$ at speed $v$.',
+    segments: ['m a = ', ' mg ', ' bv^2'],
     toggles: [
       { label: 'Sign of weight', choices: ['+', '-'], correctIndex: 0 },
       { label: 'Sign of air drag', choices: ['+', '-'], correctIndex: 1 },
     ],
     hint: 'With downward positive, gravity pulls in the positive direction while air drag pushes upward against the fall.',
-    formulaUsed: 'F_{\\text{net}} = m a \\implies m\\frac{dv}{dt} = +mg - bv^2',
+    formulaUsed: 'F_{\\text{net}} = m a \\implies m a = +mg - bv^2',
     explanation:
-      'Downward weight accelerates the ball ($+mg$) and upward quadratic drag opposes it ($-bv^2$), causing $dv/dt$ to shrink from $g$ toward $0$.',
+      'Downward weight accelerates the ball ($+mg$) and upward quadratic drag opposes it ($-bv^2$), causing acceleration $a$ to shrink from $g$ toward $0$.',
     trapNote:
       'Always check your chosen positive direction before assigning signs to $mg$ and $bv^2$.',
   },
@@ -598,7 +598,7 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     prompt:
       'A hailstone of mass $m = 0.025\\text{ kg}$ drops from a storm cloud and reaches its steady terminal speed $v_t$ under upward quadratic air drag $F_d = bv^2$.',
     question: 'Fill in the two blanks showing the terminal-speed condition and resulting symbolic formula for $v_t$.',
-    segments: ['\\text{At } v = v_t:\\; \\frac{dv}{dt} = ', ' \\implies v_t = \\sqrt{', '}'],
+    segments: ['\\text{At } v = v_t:\\; a = ', ' \\implies v_t = \\sqrt{', '}'],
     blanks: [
       { label: 'Acceleration at terminal speed', choices: ['0', 'g', '-g', 'b/m'], correctIndex: 0 },
       { label: 'Expression inside square root', choices: ['\\frac{mg}{b}', '\\frac{b}{mg}', '\\frac{2mg}{b}', '\\frac{m}{bg}'], correctIndex: 0 },
@@ -621,14 +621,14 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     skillTag: 'Upward Throw With Drag',
     prompt:
       'A rubber ball of mass $m = 0.15\\text{ kg}$ is thrown straight **UPWARD** into air that exerts quadratic air resistance of magnitude $bv^2$. Take **upward as positive** while the ball is rising.',
-    question: 'Toggle BOTH force signs in the differential equation while the ball is moving upward.',
-    segments: ['m\\frac{dv}{dt} = ', ' mg ', ' bv^2'],
+    question: 'Toggle BOTH force signs in Newton’s 2nd Law while the ball is moving upward.',
+    segments: ['m a = ', ' mg ', ' bv^2'],
     toggles: [
       { label: 'Weight direction', choices: ['+', '-'], correctIndex: 1 },
       { label: 'Drag direction while rising', choices: ['+', '-'], correctIndex: 1 },
     ],
     hint: 'While moving UPWARD, gravity pulls DOWN and air drag ALSO pushes DOWN against the upward velocity!',
-    formulaUsed: 'm\\frac{dv}{dt} = -mg - bv^2 \\quad (\\text{while rising, upward positive})',
+    formulaUsed: 'm a = -mg - bv^2 \\quad (\\text{while rising, upward positive})',
     explanation:
       'Both forces act downward while the ball rises, so their magnitudes ADD together, producing downward deceleration greater than $g$.',
     trapNote:
@@ -669,7 +669,7 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     skillTag: 'Drag Energy Dissipation',
     prompt:
       'A $0.040\\text{ kg}$ hailstone drops from rest from a cloud at height $h = 500\\text{ m}$ and reaches its constant terminal speed $v_t = 24\\text{ m s}^{-1}$ well before striking the ground.',
-    question: 'Assemble the Conservation of Energy setup that finds the thermal energy $E_{\\text{diss}}$ dissipated into the air WITHOUT integrating the drag force.',
+    question: 'Assemble the Conservation of Energy setup that finds the thermal energy $E_{\\text{diss}}$ dissipated into the air WITHOUT tracking the changing drag force step-by-step.',
     tiles: [
       'E_{\\text{diss}}',
       '=',
@@ -691,7 +691,7 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     hint: 'Initial gravitational potential energy $mgh$ splits into final kinetic energy $\\frac{1}{2}mv_t^2$ plus dissipated heat $E_{\\text{diss}}$.',
     formulaUsed: 'E_{p,\\text{top}} = E_{k,\\text{bottom}} + E_{\\text{diss}} \\implies E_{\\text{diss}} = mgh - \\frac{1}{2}m v_t^2',
     explanation:
-      'Endpoint energy conservation skips integrating the non-constant drag force completely—any missing mechanical energy became heat in the air.',
+      'Endpoint energy conservation skips tracking the changing drag force step-by-step—any missing mechanical energy became heat in the air.',
     trapNote:
       'Using $b v_t^2 h = mgh$ assumes the hailstone fell at terminal speed from the very first millisecond (giving $E_k = 0$!).',
   },
@@ -864,7 +864,7 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     prompt:
       'A force sensor records a symmetric triangular contact force pulse during a cart collision lasting $\\Delta t = 0.040\\text{ s}$ with peak contact force $F_{\\max} = 40\\text{ N}$.',
     question: 'Fill in the missing geometric factor in the impulse–momentum setup.',
-    segments: ['|\\Delta p| = |J| = \\int_{t_1}^{t_2} F(t)\\,dt = ', '\\,F_{\\max}\\,\\Delta t'],
+    segments: ['|\\Delta p| = |J| = \\text{Area under } F\\text{–}t = ', '\\,F_{\\max}\\,\\Delta t'],
     blanks: [
       {
         label: 'Triangle area factor',
@@ -1055,23 +1055,23 @@ export const SETUP_DRILLS_1_TO_5: SetupQuestion[] = [
     ibTopics: ['A.2'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Curved Force-Pulse Integral',
+    skillTag: 'Two-Pulse Signed F–t Area',
     prompt:
-      'A gel cushion exerts a smooth parabolic contact force $F(t) = c\\,t(T - t)$ from $t = 0$ to $t = T$ on a $1.2\\text{ kg}$ cart.',
-    question: 'Which exact setup computes the total impulse $J$ delivered by the gel cushion?',
+      'A $2.0\\text{ kg}$ cart initially moving right at $u = +1.0\\text{ m s}^{-1}$ experiences a two-stage net horizontal force recorded on an $F$–$t$ graph (right positive): first a positive trapezoidal push lasting $0.20\\text{ s}$ with a flat plateau of $0.10\\text{ s}$ at $+40\\text{ N}$, immediately followed by a negative triangular braking pulse lasting $0.25\\text{ s}$ with peak $-80\\text{ N}$.',
+    question: 'Which signed $F$–$t$ area and Impulse–Momentum setup correctly predicts the cart’s final velocity $v$?',
     options: [
-      '$J = \\frac{1}{2} F(T/2)\\,T = \\frac{1}{8} c T^3$',
-      '$J = \\int_0^T c\\,t(T - t)\\,dt = c\\left[\\frac{1}{2}T t^2 - \\frac{1}{3}t^3\\right]_0^T = \\frac{1}{6}c T^3$',
-      '$J = F(T/2)\\,T = \\frac{1}{4} c T^3$',
-      '$J = \\left.\\frac{dF}{dt}\\right|_{t=0} \\cdot T = c T^2$',
+      '$J_{\\text{net}} = \\frac{1}{2}(0.20 + 0.10)(40) + \\frac{1}{2}(0.25)(80) = +16.0\\text{ N s} \\implies v = +9.0\\text{ m s}^{-1}$',
+      '$J_{\\text{net}} = \\frac{1}{2}(0.20 + 0.10)(40) - \\frac{1}{2}(0.25)(80) = -4.0\\text{ N s} \\implies v = 1.0 + \\frac{-4.0}{2.0} = -1.0\\text{ m s}^{-1}$',
+      '$J_{\\text{net}} = \\frac{1}{2}(0.20)(40) - \\frac{1}{2}(0.25)(80) = -6.0\\text{ N s} \\implies v = 1.0 + \\frac{-6.0}{2.0} = -2.0\\text{ m s}^{-1}$',
+      '$J_{\\text{net}} = (0.20)(40) - (0.25)(80) = -12.0\\text{ N s} \\implies v = 1.0 + \\frac{-12.0}{2.0} = -5.0\\text{ m s}^{-1}$',
     ],
     correctIndex: 1,
-    hint: 'Expand $c\\,t(T - t) = c T t - c t^2$ and integrate term-by-term from $0$ to $T$!',
-    formulaUsed: 'J = \\int_0^T (c T t - c t^2)\\,dt = c\\left(\\frac{1}{2}T^3 - \\frac{1}{3}T^3\\right) = \\frac{1}{6}c T^3',
+    hint: 'Add the positive trapezoid area $\\frac{1}{2}(b_1 + b_2)F_1$ above the time axis and SUBTRACT the negative triangle area $\\frac{1}{2}\\Delta t_2 |F_2|$ below the axis, then apply $J_{\\text{net}} = m(v - u)$!',
+    formulaUsed: 'J_{\\text{net}} = \\frac{1}{2}(0.20 + 0.10)(40) - \\frac{1}{2}(0.25)(80) = +6.0 - 10.0 = -4.0\\text{ N s} \\implies v = u + \\frac{J_{\\text{net}}}{m} = -1.0\\text{ m s}^{-1}',
     explanation:
-      'A rounded arch holds MORE area ($\\frac{1}{6}cT^3$) than an inscribed triangle ($\\frac{1}{8}cT^3$), so exact integration is required.',
+      'The positive trapezoid delivers $+6.0\\text{ N s}$ and the negative triangle delivers $-10.0\\text{ N s}$, giving net impulse $-4.0\\text{ N s}$—enough to stop the cart and reverse its velocity to $-1.0\\text{ m s}^{-1}$.',
     trapNote:
-      'Only straight-sided triangles have area $\\frac{1}{2}F_{\\max}T$—parabolic pulses have area $\\frac{2}{3}F_{\\max}T$!',
+      'Area below the time axis is NEGATIVE impulse, and treating the trapezoid as a triangle ($\\frac{1}{2}b_1 F_1$) drops the flat plateau area!',
   },
   {
     id: 'S040',

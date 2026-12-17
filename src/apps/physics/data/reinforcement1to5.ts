@@ -52,7 +52,7 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
       '(c) Calculate the tension $T$ in the string at the lowest point just after impact.',
       '(d) Calculate the maximum penetration distance $x_{\\max}$ if the clay enters the fixed gel block ($F = -bv$) at speed $v_0$.',
     ],
-    hint: 'Work backward from the horizontal position ($h = \\ell$): use energy conservation for $v_f$, momentum conservation for $v_0$, circular motion for $T$, and $m\\,dv = -b\\,dx$ for part (d).',
+    hint: 'Work backward from the horizontal position ($h = \\ell$): use energy conservation for $v_f$, momentum conservation for $v_0$, circular motion for $T$, and Impulse–Momentum with $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$ ($-b\\,\\Delta x = m\\,\\Delta v$) for part (d).',
     steps: [
       {
         title: '(a) Stage 2 First (Working Backward): Find Required Post-Impact Speed $v_f$',
@@ -102,10 +102,10 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(d) Fixed-Gel Penetration Depth via Gentle Linear-Drag Calculus ($m\\,dv = -b\\,dx$)',
+        title: '(d) Fixed-Gel Penetration Depth via Impulse–Momentum & Average Speed',
         explanation:
-          'Because drag $F = -bv$ drops as the clay slows, write $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$, cancel $dt$, and integrate from $(v_0, 0)$ to $(0, x_{\\max})$:',
-        formula: 'm\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx \\implies x_{\\max} = \\frac{m v_0}{b}',
+          'Because linear drag $F = -bv$ is directly proportional to velocity at every instant, the average drag force is $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$. Apply Impulse–Momentum $F_{\\text{avg}}\\,\\Delta t = m(v_f - v_i)$ and substitute $v_{\\text{avg}}\\,\\Delta t = x_{\\max}$ with $v_i = v_0$ and $v_f = 0$:',
+        formula: '(-b\\,v_{\\text{avg}})\\Delta t = m(0 - v_0) \\implies -b\\,x_{\\max} = -m v_0 \\implies x_{\\max} = \\frac{m v_0}{b}',
         visual: 'p2-linear-drag',
         equations: [
           'x_{\\max} = \\frac{(0.040\\text{ kg})(48.5\\text{ m s}^{-1})}{4.0\\text{ kg s}^{-1}} = \\frac{1.94}{4.0} = 0.485\\text{ m}',
@@ -141,7 +141,7 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
       '(c) Calculate the cord tension $T$ immediately after the projectile exits.',
       '(d) Calculate the distance $\\Delta x$ the exiting projectile travels inside the viscous trough while slowing from $120\\text{ m s}^{-1}$ down to $40\\text{ m s}^{-1}$.',
     ],
-    hint: 'Write full two-body momentum conservation $m u_b = m v_b + M v_{\\text{block}}$ (only mass $M$ swings!). For part (d), integrate $m\\,dv = -b\\,dx$ between $v_1 = 120$ and $v_2 = 40\\text{ m s}^{-1}$.',
+    hint: 'Write full two-body momentum conservation $m u_b = m v_b + M v_{\\text{block}}$ (only mass $M$ swings!). For part (d), apply Impulse–Momentum with $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$ to get $-b\\,\\Delta x = m(v_2 - v_1)$.',
     steps: [
       {
         title: '(a) Two-Body Conservation of Horizontal Momentum (Pass-Through)',
@@ -189,8 +189,8 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
       {
         title: '(d) Partial Slowing Distance in Viscous Trough ($v_1 = 120 \\to v_2 = 40\\text{ m s}^{-1}$)',
         explanation:
-          'Cancel $dt$ in $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$ to get $m\\,dv = -b\\,dx$, then integrate between the two nonzero speeds $v_1 = 120\\text{ m s}^{-1}$ and $v_2 = 40\\text{ m s}^{-1}$:',
-        formula: 'm\\int_{v_1}^{v_2} dv = -b\\int_{0}^{\\Delta x} dx \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
+          'With linear drag $F = -bv$, the average drag force is $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$. Apply Impulse–Momentum $F_{\\text{avg}}\\,\\Delta t = m(v_2 - v_1)$ and substitute $v_{\\text{avg}}\\,\\Delta t = \\Delta x$ between $v_1 = 120\\text{ m s}^{-1}$ and $v_2 = 40\\text{ m s}^{-1}$:',
+        formula: '(-b\\,v_{\\text{avg}})\\Delta t = m(v_2 - v_1) \\implies -b\\,\\Delta x = m(v_2 - v_1) \\implies \\Delta x = \\frac{m(v_1 - v_2)}{b}',
         visual: 'p2-linear-drag',
         equations: [
           '\\Delta x = \\frac{(0.015)(120 - 40)}{0.60} = \\frac{(0.015)(80)}{0.60}',
@@ -230,7 +230,7 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
       '(b) Using the area under the linear $|F(r)|$ graph from $r = R$ to $r = 0$, calculate the total work $W$ done by gravity on the probe as it falls to the center.',
       '(c) Calculate the probe’s maximum speed $v_{\\max}$ as it passes through the center of the planet.',
     ],
-    hint: 'Enclosed mass scales as $(r/R)^3$, while interior force scales linearly as $r/R$. Because $|F(r)|$ is a straight line from $0$ to $F_R$, the work integral from $0$ to $R$ is simply the area of a triangle: $\\frac{1}{2} F_R R$!',
+    hint: 'Enclosed mass scales as $(r/R)^3$, while interior force scales linearly as $r/R$. Because $|F(r)|$ is a straight line from $0$ to $F_R$, the work done from $0$ to $R$ is simply the area of a triangle: $\\frac{1}{2} F_R R$!',
     steps: [
       {
         title: '(a) Enclosed Mass Fraction $(r/R)^3$ and Interior Force at $r = 0.50R$',
@@ -245,10 +245,10 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(b) Work Done by Gravity from Surface to Center (Triangle Area Integral)',
+        title: '(b) Work Done by Gravity from Surface to Center (Triangle Area Under $F$–$r$)',
         explanation:
-          'Because the inward force varies linearly from $F_R = 320\\text{ N}$ at $r = R$ down to $0$ at $r = 0$, the work done is the triangular area under the $|F(r)|$ graph (equivalently $\\int_0^R F_R(r/R)\\,dr$):',
-        formula: 'W = \\int_{0}^{R} F_R\\left(\\frac{r}{R}\\right)dr = \\frac{1}{2} F_R R',
+          'Because the inward force varies linearly from $F_R = 320\\text{ N}$ at $r = R$ down to $0$ at $r = 0$, the work done is the geometric triangle area under the $|F(r)|$ graph:',
+        formula: 'W = \\text{Area}_{\\triangle} = \\frac{1}{2}\\times\\text{base}\\times\\text{height} = \\frac{1}{2} F_R R',
         visual: 'p2-twin-gravity',
         equations: [
           'W = \\frac{1}{2}(320\\text{ N})(4.0 \\times 10^6\\text{ m})',
@@ -477,7 +477,7 @@ export const REINFORCEMENT_1_TO_5: ReinforcementProblem[] = [
       {
         title: '(a) Compute Impulse Magnitude as the Trapezoid Area Under $F(t)$',
         explanation:
-          'Impulse equals the area under the force–time graph ($J = \\int F\\,dt$). Here the pulse is a trapezoid with bottom base $b_1 = 0.02 + 0.04 + 0.02 = 0.08\\text{ s}$, flat top $b_2 = 0.04\\text{ s}$, and height $F_{\\max} = 30\\text{ N}$:',
+          'Impulse equals the area under the force–time graph. Here the pulse is a trapezoid with bottom base $b_1 = 0.02 + 0.04 + 0.02 = 0.08\\text{ s}$, flat top $b_2 = 0.04\\text{ s}$, and height $F_{\\max} = 30\\text{ N}$:',
         formula: '|J| = \\text{Area}_{\\text{trapezoid}} = \\frac{1}{2}(b_1 + b_2)\\,F_{\\max}',
         visual: 'p4-trapezoid-impulse',
         equations: [

@@ -27,7 +27,7 @@ const PHASE_STYLES: Record<StepPhase, string> = {
     'bg-violet-500/10 text-violet-700 border-violet-500/25 dark:text-violet-300',
   Substitution:
     'bg-sky-500/10 text-sky-700 border-sky-500/25 dark:text-sky-300',
-  'Integral Setup':
+  'Graph Area':
     'bg-indigo-500/10 text-indigo-700 border-indigo-500/25 dark:text-indigo-300',
   Evaluation:
     'bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-300',

@@ -177,7 +177,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
             <text x="42" y="85" textAnchor="end" fill="#10b981" fontSize="10.5" fontFamily="monospace">v₂</text>
             <text x="252" y="122" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="700" fontFamily="monospace">Δx = m(v₀−v₂)/b</text>
             <text x="355" y="122" textAnchor="middle" fill="#f43f5e" fontSize="10" fontWeight="700" fontFamily="monospace">x_max = mv₀/b</text>
-            <text x="220" y="42" fill="#6366f1" fontSize="10.5" fontWeight="700" fontFamily="monospace">slope dv/dx = −b/m</text>
+            <text x="220" y="42" fill="#6366f1" fontSize="10.5" fontWeight="700" fontFamily="monospace">slope Δv/Δx = −b/m</text>
           </svg>
         </Frame>
       );
@@ -283,7 +283,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
 
     case 'p3-energy-bar':
       return (
-        <Frame caption="Energy Conservation Bypasses Drag Integration: Initial gravitational potential energy (mgh) splits into final kinetic energy (½mv_t²) + heat dissipated.">
+        <Frame caption="Energy Conservation Bypasses Varying Drag: Initial gravitational potential energy (mgh) splits into final kinetic energy (½mv_t²) + heat dissipated.">
           <svg viewBox="0 0 440 82" className="mx-auto h-auto w-full max-w-md">
             <rect x="20" y="14" width="400" height="22" rx="6" fill="#10b981" fillOpacity="0.25" stroke="#10b981" strokeWidth="1.6" />
             <text x="220" y="29" textAnchor="middle" fill="currentColor" fontSize="10.5" fontWeight="700" fontFamily="monospace">Initial Energy: E_p = mgh (100%)</text>
@@ -411,7 +411,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
 
     case 'p7-nonlinear-area':
       return (
-        <Frame caption="Why Nonlinear Springs Need Integration: Curved F(x) = Axⁿ sits BELOW the straight triangle ½Fx, so work = shaded integral ∫ F(x) dx!">
+        <Frame caption="Nonlinear Spring F–x Area: Curved F(x) = Ax² sits BELOW the straight triangle ½Fx, filling ⅓ of the enclosing rectangle: W = ⅓F_max·x = ⅓Ax³!">
           <svg viewBox="0 0 440 135" className="mx-auto h-auto w-full max-w-md">
             <line x1="48" y1="16" x2="48" y2="108" stroke="currentColor" strokeOpacity="0.35" />
             <line x1="48" y1="108" x2="396" y2="108" stroke="currentColor" strokeOpacity="0.35" />
@@ -423,7 +423,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
             {/* Non-zero strip highlight */}
             <line x1="210" y1="86" x2="210" y2="108" stroke="#10b981" strokeDasharray="3 3" strokeWidth="1.6" />
             <text x="190" y="54" fill="#f43f5e" fontSize="9.5" fontWeight="700" fontFamily="monospace">Linear ½Fx (overestimates!)</text>
-            <text x="278" y="96" textAnchor="middle" fill="#6366f1" fontSize="10.5" fontWeight="700" fontFamily="monospace">W = ∫ F(x) dx</text>
+            <text x="278" y="96" textAnchor="middle" fill="#6366f1" fontSize="10.5" fontWeight="700" fontFamily="monospace">W = Area = ⅓Ax³</text>
             <text x="210" y="122" textAnchor="middle" fill="#10b981" fontSize="9.5" fontFamily="monospace">x₁</text>
             <text x="340" y="122" textAnchor="middle" fill="currentColor" fontSize="9.5" fontFamily="monospace">x₂</text>
           </svg>
@@ -467,7 +467,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
 
     case 'p8-projectile-split':
       return (
-        <Frame caption="Independent Horizontal & Vertical Motion (Zero SUVAT): Integrating a_y = g gives v_y = gt, and the v_y–t triangle area gives H = ∫₀ᵗ gτ dτ = ½gt²; horizontally, x = ∫₀ᵗ v dτ = v·t.">
+        <Frame caption="Independent Horizontal & Vertical Motion: Vertical speed grows linearly (v_y = gt), so the v_y–t triangle area gives H = ½t(gt) = ½gt²; horizontally, x = v·t.">
           <svg viewBox="0 0 440 132" className="mx-auto h-auto w-full max-w-md">
             <line x1="24" y1="36" x2="140" y2="36" stroke="currentColor" strokeOpacity="0.55" strokeWidth="3" />
             <line x1="140" y1="36" x2="140" y2="110" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2" />
@@ -475,7 +475,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
             <path d="M 140 36 Q 245 36 335 110" fill="none" stroke="#10b981" strokeWidth="2.4" strokeDasharray="5 3" />
             <circle cx="140" cy="36" r="5" fill="#f59e0b" />
             <circle cx="335" cy="110" r="5" fill="#10b981" />
-            <text x="128" y="76" textAnchor="end" fill="#f43f5e" fontSize="10.5" fontWeight="700" fontFamily="monospace">H = ∫₀ᵗ gτ dτ</text>
+            <text x="128" y="76" textAnchor="end" fill="#f43f5e" fontSize="10.5" fontWeight="700" fontFamily="monospace">H = ½gt² (area)</text>
             <text x="236" y="125" textAnchor="middle" fill="#10b981" fontSize="10.5" fontWeight="700" fontFamily="monospace">x = v·t (a_x = 0)</text>
             <text x="242" y="28" fill="#6366f1" fontSize="10.5" fontWeight="700" fontFamily="monospace">v_x = v, v_y(0) = 0</text>
           </svg>
@@ -520,7 +520,7 @@ export const StepVisual: React.FC<{ kind: StepVisualKind }> = ({ kind }) => {
 
     case 'p9-motion-graphs':
       return (
-        <Frame caption="Integrating Constant Acceleration from Rest: v(t) = ∫₀ᵗ a₁ dτ = a₁t is linear (triangle area = displacement x), and x(t) = ∫₀ᵗ a₁τ dτ = ½a₁t² is an upward parabola starting flat (slope = 0).">
+        <Frame caption="Constant Acceleration Motion Graphs from Rest: v(t) = a₁t is linear (triangle area = displacement x), and x(t) = ½a₁t² is an upward parabola starting flat (slope = 0).">
           <svg viewBox="0 0 440 128" className="mx-auto h-auto w-full max-w-md">
             {/* v(t) */}
             <line x1="40" y1="18" x2="40" y2="102" stroke="currentColor" strokeOpacity="0.35" />

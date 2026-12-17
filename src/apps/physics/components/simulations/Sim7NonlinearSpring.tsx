@@ -153,7 +153,7 @@ export const Sim7NonlinearSpring: React.FC<Props> = ({ isDark }) => {
           ctx.arc(cartFrontX - 14, floorY - 5, 5, 0, Math.PI * 2);
           ctx.fill();
 
-          // Bottom Left Plot: F(x) = Ax^2 curve with LIVE SHADED CUBIC INTEGRAL W = ∫Ax^2 dx
+          // Bottom Left Plot: F(x) = Ax^2 curve with LIVE SHADED PARABOLIC AREA W = ⅓Ax^3
           const xPlotMax = Math.max(0.26, xMax * 1.2);
           const fPlotMax = Math.max(120, A * xPlotMax * xPlotMax * 1.1);
           const pFx: PlotBox = {
@@ -165,13 +165,13 @@ export const Sim7NonlinearSpring: React.FC<Props> = ({ isDark }) => {
             xMax: xPlotMax,
             yMin: 0,
             yMax: fPlotMax,
-            title: 'Nonlinear Force F(x) = Ax² (Shaded Area = ∫Ax² dx)',
+            title: 'Nonlinear Force F(x) = Ax² (Shaded Area = ⅓Ax³)',
             xLabel: 'Compression x (m)',
             yLabel: 'F (N)',
           };
           drawPlotAxes(ctx, pFx, c);
 
-          // Shaded integral up to live compression
+          // Shaded area up to live compression
           if (comp > 0.0005) {
             const [bx0, by0] = mapPoint(pFx, 0, 0);
             ctx.fillStyle = isDark ? 'rgba(52, 211, 153, 0.30)' : 'rgba(16, 185, 129, 0.24)';

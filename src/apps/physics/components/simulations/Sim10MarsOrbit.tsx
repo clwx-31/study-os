@@ -199,7 +199,7 @@ export const Sim10MarsOrbit: React.FC<Props> = ({ isDark }) => {
             286
           );
 
-          // Right plot: Gravitational Potential Well U(r) = −∫_∞^r F dr = −GMm/r
+          // Right plot: Gravitational Potential Well U(r) = −GMm/r
           const pU: PlotBox = {
             x: 432,
             y: 38,

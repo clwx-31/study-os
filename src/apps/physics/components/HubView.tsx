@@ -53,7 +53,7 @@ export const HubView: React.FC<Props> = ({
             Mechanics Study Guide &amp; Lab
           </h1>
           <p className="max-w-xl text-sm text-slate-500 dark:text-slate-400">
-            All 10 problems solved the IB Physics SL way—with gentle calculus only where it helps—plus
+            All 10 problems solved the pure IB Physics SL way—zero SUVAT and zero calculus—with
             workable diagrams, full LaTeX steps, and interactive simulations.
           </p>
         </div>

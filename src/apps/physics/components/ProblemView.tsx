@@ -316,7 +316,7 @@ export const ProblemView: React.FC<Props> = ({
         </div>
       )}
 
-      {/* TAB 2: Step-by-Step LaTeX Calculus Solution */}
+      {/* TAB 2: Step-by-Step LaTeX IB SL Solution */}
       {tab === 'solution' && (
         <WalkthroughSection
           problem={problem}
@@ -337,8 +337,8 @@ export const ProblemView: React.FC<Props> = ({
               Interactive RK4 Physics Simulation
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Adjust physical parameters and inspect live derivatives (tangent slopes) and definite
-              integrals (shaded areas).
+              Adjust physical parameters and inspect live motion graphs, force vectors, and shaded
+              graph areas.
             </p>
           </div>
           <SimulationRouter

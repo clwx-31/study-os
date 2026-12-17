@@ -19,7 +19,7 @@ export const IB_TOPICS: Record<IBTopicId, IBTopicMeta> = {
     title: 'A.1 Kinematics',
     shortTitle: 'A.1 Kinematics',
     description:
-      'First-principles kinematics via motion graphs (gradient & area), derivatives/integrals (v = dx/dt, a = dv/dt), and independent projectile components—zero memorized SUVAT shortcuts.',
+      'IB SL kinematics via motion graphs (gradient & area), impulse–momentum, work–energy, and independent projectile components—zero memorized SUVAT shortcuts.',
     accent: 'sky',
     badgeClass:
       'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30',
@@ -80,18 +80,18 @@ export interface FormulaSection {
 export const FORMULA_SECTIONS: FormulaSection[] = [
   {
     id: 'A.1',
-    title: 'A.1 Kinematics (Derivatives, Integrals & Graph Areas — Zero SUVAT)',
+    title: 'A.1 Kinematics (Motion Graph Gradient & Area — Zero SUVAT)',
     subtitle: 'Theme A: Space, Time & Motion',
     entries: [
       {
-        name: 'First-Principles Kinematics (Gradient & Area)',
-        tex: 'v(t) = \\frac{dx}{dt}, \\qquad a(t) = \\frac{dv}{dt}, \\qquad \\Delta v = \\int_{t_1}^{t_2} a(t)\\,dt, \\qquad \\Delta x = \\int_{t_1}^{t_2} v(t)\\,dt',
+        name: 'Motion Graphs (Gradient & Area)',
+        tex: 'v = \\text{gradient of } x\\text{–}t, \\qquad a = \\text{gradient of } v\\text{–}t, \\qquad \\Delta v = \\text{Area under } a\\text{–}t, \\qquad \\Delta x = \\text{Area under } v\\text{–}t',
         units: 'x: \\text{m}, \\quad v: \\text{m s}^{-1}, \\quad a: \\text{m s}^{-2}',
         ibNote: 'No memorized SUVAT needed: area under $a$–$t$ gives velocity change $\\Delta v$, and area under $v$–$t$ gives displacement $\\Delta x$.',
       },
       {
         name: 'Graph Area Shortcut for Constant Acceleration from Rest',
-        tex: 'v(t) = \\int_0^t a\\,d\\tau = at, \\qquad \\Delta x = \\text{Area}_{\\triangle} = \\int_0^t a\\tau\\,d\\tau = \\frac{1}{2}at^2',
+        tex: 'v(t) = \\text{Area}_{\\square}(a\\text{–}t) = at, \\qquad \\Delta x = \\text{Area}_{\\triangle}(v\\text{–}t) = \\frac{1}{2}\\,t\\,(at) = \\frac{1}{2}at^2',
         units: 'v: \\text{m s}^{-1}, \\quad \\Delta x: \\text{m}',
         ibNote: 'When time $t$ is NOT needed, use the Work–Energy Theorem ($W_{\\text{net}} = \\Delta E_k$) instead of kinematics.',
       },
@@ -116,7 +116,7 @@ export const FORMULA_SECTIONS: FormulaSection[] = [
       },
       {
         name: 'Impulse & Conservation of Momentum',
-        tex: 'J = F_{\\text{avg}}\\Delta t = \\text{Area under } F\\text{–}t = \\int_{t_1}^{t_2} F(t)\\,dt = \\Delta p = m(v - u)',
+        tex: 'J = F_{\\text{avg}}\\Delta t = \\text{Area under } F\\text{–}t = \\Delta p = m(v - u)',
         units: 'J, \\Delta p: \\text{N s}',
         ibNote: 'When no net external force acts on a system, total momentum is conserved: $\\sum p_{\\text{before}} = \\sum p_{\\text{after}}$.',
       },
@@ -136,7 +136,7 @@ export const FORMULA_SECTIONS: FormulaSection[] = [
         name: 'Terminal Speed with Drag',
         tex: 'F_{\\text{net}} = 0 \\implies mg = F_{\\text{drag}} \\quad (\\text{e.g. } mg = bv_t^2 \\implies v_t = \\sqrt{\\frac{mg}{b}})',
         units: 'v_t: \\text{m s}^{-1}',
-        ibNote: 'At terminal speed, upward drag balances weight so acceleration $a = \\frac{dv}{dt} = 0$.',
+        ibNote: 'At terminal speed, upward drag balances weight so net force and acceleration are zero ($a = 0$).',
       },
     ],
   },
@@ -147,15 +147,15 @@ export const FORMULA_SECTIONS: FormulaSection[] = [
     entries: [
       {
         name: 'Work Done (Constant & Variable Force)',
-        tex: 'W = Fs\\cos\\theta \\quad (\\text{constant } F), \\qquad W = \\text{Area under } F\\text{–}x = \\int_{x_1}^{x_2} F(x)\\,dx',
+        tex: 'W = Fs\\cos\\theta \\quad (\\text{constant } F), \\qquad W = \\text{Area under } F\\text{–}x \\text{ graph}',
         units: 'W: \\text{J} = \\text{N m}',
-        ibNote: 'Use $W = Fs\\cos\\theta$ for constant forces; use area / simple integral when $F$ changes with $x$ (like $F = Ax^2$).',
+        ibNote: 'Use $W = Fs\\cos\\theta$ for constant forces; use graph area (triangle, trapezoid, or parabolic $\\frac{1}{3}F_{\\max}x$) when $F$ changes with $x$.',
       },
       {
         name: 'Kinetic, Gravitational & Elastic Potential Energy',
         tex: 'E_k = \\frac{1}{2}mv^2, \\qquad \\Delta E_p = mg\\Delta h, \\qquad E_H = \\frac{1}{2}kx^2',
         units: 'E: \\text{J}',
-        ibNote: 'IB SL Data Booklet energy forms. For a nonlinear spring $F = Ax^2$, integrate $W = \\int_0^x Ax^2\\,dx = \\frac{1}{3}Ax^3$.',
+        ibNote: 'IB SL Data Booklet energy forms. For a parabolic spring $F = Ax^2$, area under $F$–$x$ is $\\frac{1}{3}$ of the bounding rectangle: $W = \\frac{1}{3}Ax^3$.',
       },
       {
         name: 'Conservation of Energy & Work-Energy Theorem',

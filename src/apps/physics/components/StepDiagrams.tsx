@@ -303,7 +303,7 @@ export const StepDiagram: React.FC<Props> = ({ type }) => {
       return (
         <div className="my-3 flex flex-col items-center rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/80 p-4">
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-            Calculus Kinematics Graphs from Rest (v(0) = 0, x(0) = 0)
+            IB SL Motion Graphs from Rest (v(0) = 0, x(0) = 0)
           </div>
           <svg viewBox="0 0 460 195" className="w-full max-w-[460px] h-auto">
             {/* Left: v(t) */}
@@ -314,7 +314,7 @@ export const StepDiagram: React.FC<Props> = ({ type }) => {
             <text x="28" y="30" className="fill-slate-700 dark:fill-slate-300 text-[12px] font-bold">v</text>
             <text x="208" y="169" className="fill-slate-700 dark:fill-slate-300 text-[12px] font-bold">t</text>
             <text x="115" y="148" textAnchor="middle" className="fill-indigo-600 dark:fill-indigo-300 text-[10px] font-semibold">
-              Area = ∫v dt = x(t)
+              Triangle Area = ½a₁t² = x(t)
             </text>
             <text x="90" y="74" className="fill-indigo-600 dark:fill-indigo-400 text-[11px] font-semibold">
               v(t) = a₁t (slope a₁)

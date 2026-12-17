@@ -356,7 +356,7 @@ export const SetupDrillView: React.FC<Props> = ({
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/80 pb-5 dark:border-white/[0.08]">
         <div className="space-y-1.5">
           <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-            IB Physics SL • 200 Full Standalone Problems • 5 Interactive Modes • Zero SUVAT
+            IB Physics SL • 200 Full Standalone Problems • 5 Interactive Modes • Zero SUVAT &amp; Zero Calculus
           </div>
           <h1 className="text-2xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-3xl dark:text-white">
             200 Exam Setup Drills

@@ -330,7 +330,7 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
         correctIndex: 0,
       },
     ],
-    hint: 'At static equilibrium, the upward restoring force $F(x_{\\text{eq}}) = A x_{\\text{eq}}^2$ balances the downward weight $m g$ directly—no energy integral is needed for static equilibrium!',
+    hint: 'At static equilibrium, the upward restoring force $F(x_{\\text{eq}}) = A x_{\\text{eq}}^2$ balances the downward weight $m g$ directly—no energy calculation is needed for static equilibrium!',
     formulaUsed:
       '\\sum F_y = 0 \\implies A x_{\\text{eq}}^2 - m g = 0 \\implies x_{\\text{eq}} = \\sqrt{\\frac{m g}{A}}',
     explanation:
@@ -343,27 +343,26 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     round: 2,
     parentId: 7,
     parentTitle: 'Nonlinear Spring $F(x) = Ax^2$',
-    ibTopics: ['A.3'],
+    ibTopics: ['A.2', 'A.3'],
     difficulty: 'Easy',
     kind: 'sign-toggle',
-    skillTag: 'Differentiating Potential Energy',
+    skillTag: 'Spring Restoring Force vs Energy Sign',
     prompt:
-      'A hardening shock-absorber spring has stored potential energy $U(x) = \\frac{1}{2} k x^2 + \\frac{1}{4} B x^4$ as a function of displacement $x$ from equilibrium (with constants $k > 0$ and $B > 0$).',
+      'A horizontal spring of stiffness $k = 200\\text{ N m}^{-1}$ has its relaxed end at $x = 0$ (take **right as positive**). A block pushes the spring to the **left**, compressing it to negative displacement $x = -0.15\\text{ m} < 0$.',
     question:
-      'Using $F_x(x) = -\\frac{dU}{dx}$, toggle the signs and power to recover the restoring force law $F_x(x)$.',
-    segments: ['F_x(x) = ', '\\,k x ', '\\,B x^{', '}'],
+      'Toggle the exact signs of the spring’s horizontal restoring force $F_x$ and stored elastic potential energy $E_e$ while compressed at $x < 0$.',
+    segments: ['F_x = -k x ', ' 0, \\qquad E_e = ', '\\,\\frac{1}{2} k x^2 > 0'],
     toggles: [
-      { label: 'Sign of linear term', choices: ['+', '-'], correctIndex: 1 },
-      { label: 'Sign of nonlinear term', choices: ['+', '-'], correctIndex: 1 },
-      { label: 'Exponent of x', choices: ['3', '4', '2'], correctIndex: 0 },
+      { label: 'Sign of restoring force at x < 0', choices: ['>', '<', '='], correctIndex: 0 },
+      { label: 'Sign of elastic energy term', choices: ['+', '-'], correctIndex: 0 },
     ],
-    hint: 'Differentiate term-by-term with the power rule ($\\frac{d}{dx}x^n = n x^{n-1}$) and include the minus sign in $F_x = -\\frac{dU}{dx}$ for a restoring force!',
+    hint: 'Because $x < 0$, the minus sign in Hooke’s law $F_x = -kx$ makes $F_x$ POSITIVE (pushing right back toward $x = 0$), while squaring $x$ keeps elastic energy $E_e = +\\frac{1}{2}kx^2$ strictly positive!',
     formulaUsed:
-      'F_x(x) = -\\frac{dU}{dx} = -\\frac{d}{dx}\\left(\\frac{1}{2}k x^2 + \\frac{1}{4}B x^4\\right) = -k x - B x^3',
+      'x < 0 \\implies F_x = -k x > 0 \\;(\\text{rightward}), \\qquad E_e = +\\frac{1}{2} k x^2 > 0',
     explanation:
-      'The derivative of $\\frac{1}{4}B x^4$ is $B x^3$, and the minus sign ensures $F_x$ always points back toward equilibrium $x = 0$ (opposite to displacement $x$).',
+      'A compressed spring ($x < 0$) pushes rightward ($F_x > 0$) to restore equilibrium, and stored elastic potential energy $E_e = +\\frac{1}{2}kx^2$ is positive for BOTH stretching ($x > 0$) and compression ($x < 0$).',
     trapNote:
-      'Omitting the minus sign gives the external agent’s applied force $+kx + Bx^3$ rather than the spring’s internal restoring force.',
+      'Do not assume compression stores negative energy—elastic potential energy depends on $x^2$, which is always positive whether the spring is stretched or compressed!',
   },
   {
     id: 'S163',
@@ -375,10 +374,10 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     kind: 'fill-blank',
     skillTag: 'Constant A from Stored Energy',
     prompt:
-      'Compressing a nonlinear bumper obeying $F(x) = A x^2$ slowly from $x = 0$ to maximum compression $x_m = 0.25\\text{ m}$ stores a measured elastic potential energy $U = 15\\text{ J}$.',
+      'Compressing a nonlinear bumper obeying the parabolic force law $F(x) = A x^2$ slowly from $x = 0$ to maximum compression $x_m = 0.25\\text{ m}$ (peak force $F_{\\max} = A x_m^2$) stores a measured elastic potential energy $U = 15\\text{ J}$. The area beneath a parabola $F = A x^2$ from $0$ to $x_m$ is exactly one-third of its bounding rectangle ($\\frac{1}{3} F_{\\max} x_m$).',
     question:
-      'Fill in the evaluated work integral to isolate the nonlinear stiffness constant $A$.',
-    segments: ['U = \\int_0^{x_m} A x^2\\,dx = ', ' \\implies A = \\frac{3 U}{x_m^3}'],
+      'Fill in the parabolic $F$–$x$ graph area expression to isolate the nonlinear stiffness constant $A$.',
+    segments: ['U = \\frac{1}{3} F_{\\max} x_m = ', ' \\implies A = \\frac{3 U}{x_m^3}'],
     blanks: [
       {
         label: 'Stored elastic energy U',
@@ -386,11 +385,11 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
         correctIndex: 1,
       },
     ],
-    hint: 'Apply the power rule $\\int_0^{x_m} x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_0^{x_m}$.',
+    hint: 'Substitute peak force $F_{\\max} = A x_m^2$ directly into the parabolic area $U = \\frac{1}{3} F_{\\max} x_m$.',
     formulaUsed:
-      'U = \\int_0^{x_m} A x^2\\,dx = \\frac{1}{3} A x_m^3 \\implies A = \\frac{3 U}{x_m^3}',
+      'U = \\frac{1}{3} F_{\\max} x_m = \\frac{1}{3}(A x_m^2)x_m = \\frac{1}{3} A x_m^3 \\implies A = \\frac{3 U}{x_m^3}',
     explanation:
-      'Integrating $A x^2$ raises the exponent to $3$ and divides by $3$, so solving for $A$ gives $A = 3U / x_m^3$ (with units $\\text{N m}^{-2}$).',
+      'Substituting $F_{\\max} = A x_m^2$ into the parabolic $F$–$x$ area $\\frac{1}{3}F_{\\max}x_m$ gives $U = \\frac{1}{3}A x_m^3$, so solving for $A$ gives $A = 3U / x_m^3$ (with units $\\text{N m}^{-2}$).',
     trapNote:
       'Using $\\frac{1}{2}A x_m^2$ wrongly copies Hooke’s law for a linear spring—even the units ($\\text{N}$) fail to match energy ($\\text{J}$)!',
   },
@@ -402,32 +401,38 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Medium',
     kind: 'equation-builder',
-    skillTag: 'Quartic Spring Work Integral',
+    skillTag: 'Nonlinear Bumper + Friction Stop',
     prompt:
-      'A stiffening elastomeric pad resists compression according to the quartic force law $F(x) = C x^4$, where $C = 5.0 \\times 10^4\\text{ N m}^{-4}$. You compress the pad steadily from $x = 0$ to $x = x_m$.',
+      'A $2.0\\text{ kg}$ lab cart gliding at speed $v_0 = 4.0\\text{ m s}^{-1}$ enters a rough horizontal braking zone (kinetic friction coefficient $\\mu_k = 0.20$) and compresses a nonlinear bumper obeying $F(x) = A x^2$ (stored elastic energy $U(x) = \\frac{1}{3} A x^3$, with $A = 600\\text{ N m}^{-2}$). The cart comes to rest at maximum compression $x_m$.',
     question:
-      'Assemble the definite integral equation giving the total work $W$ stored in the quartic pad.',
+      'Assemble the Work–Energy equation linking initial kinetic energy, stored nonlinear bumper energy, and friction heat over distance $x_m$.',
     tiles: [
-      '\\int_0^{x_m}',
-      'C x^4\\,dx',
+      '\\frac{1}{2} m v_0^2',
       '=',
-      '\\frac{1}{5}',
-      'C x_m^5',
-      '\\frac{1}{4}',
-      'C x_m^4',
+      '\\frac{1}{3} A x_m^3',
+      '+',
+      '\\mu_k m g x_m',
+      '-',
+      '\\frac{1}{2} A x_m^2',
     ],
     slotCount: 5,
     validSequences: [
       [0, 1, 2, 3, 4],
-      [3, 4, 2, 0, 1],
+      [0, 1, 4, 3, 2],
+      [2, 3, 4, 1, 0],
+      [4, 3, 2, 1, 0],
+      [0, 5, 4, 1, 2],
+      [2, 1, 0, 5, 4],
+      [0, 5, 2, 1, 4],
+      [4, 1, 0, 5, 2],
     ],
-    hint: 'Raise the power $n = 4$ by one to $n + 1 = 5$, and divide by the new exponent $5$.',
+    hint: 'The cart’s initial kinetic energy $\\frac{1}{2}m v_0^2$ splits into elastic potential energy $\\frac{1}{3}A x_m^3$ stored in the bumper PLUS thermal energy $\\mu_k m g x_m$ dissipated by friction!',
     formulaUsed:
-      'W = \\int_0^{x_m} C x^4\\,dx = C\\left[\\frac{x^5}{5}\\right]_0^{x_m} = \\frac{1}{5} C x_m^5',
+      '\\frac{1}{2} m v_0^2 = \\frac{1}{3} A x_m^3 + \\mu_k m g x_m',
     explanation:
-      'Because $x^4$ curves steeply downward toward the axis, the area beneath it from $0$ to $x_m$ is only $\\frac{1}{5}$ of the bounding rectangle $(C x_m^4)(x_m) = C x_m^5$.',
+      'Because the cart stops at $x_m$, all initial kinetic energy $\\frac{1}{2}m v_0^2$ is accounted for by the parabolic bumper energy $\\frac{1}{3}A x_m^3$ plus kinetic friction heat $\\mu_k m g x_m$.',
     trapNote:
-      'Dividing by the original exponent $4$ instead of the incremented exponent $5$ overestimates the stored energy by $25\\%$.',
+      'Using $\\frac{1}{2}A x_m^2$ copies the linear-spring formula (wrong units and shape!), and subtracting friction heat on the right side would wrongly claim friction increases compression!',
   },
   {
     id: 'S165',
@@ -437,20 +442,20 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Medium',
     kind: 'fill-blank',
-    skillTag: 'Tapering Winch Work Integral',
+    skillTag: 'Tapering Winch F–x Triangle Area',
     prompt:
-      'A motorized cable winch pulls a $50\\text{ kg}$ sled across frictionless ice from $x = 0$ to $x = L = 12\\text{ m}$ using a horizontal force that decreases linearly with position: $F(x) = F_0\\left(1 - \\frac{x}{L}\\right)$, where $F_0 = 200\\text{ N}$.',
+      'A motorized cable winch pulls a $50\\text{ kg}$ sled across frictionless ice from $x = 0$ to $x = L = 12\\text{ m}$ using a horizontal force that decreases linearly with position from $F(0) = F_0 = 200\\text{ N}$ down to $F(L) = 0$: $F(x) = F_0\\left(1 - \\frac{x}{L}\\right)$. On a force–displacement ($F$–$x$) graph, this forms a straight line from $(0, F_0)$ to $(L, 0)$.',
     question:
-      'Fill in the antiderivative term and final evaluated work done by the winch across the full distance $L$.',
+      'Fill in the average force and total work done by the winch using the right-triangle area under the $F$–$x$ graph.',
     segments: [
-      'W = \\int_0^L F_0\\left(1 - \\frac{x}{L}\\right)dx = F_0\\left[x - ',
-      '\\right]_0^L = ',
+      'W = F_{\\text{avg}} L = \\left(',
+      '\\right) L = ',
       '',
     ],
     blanks: [
       {
-        label: 'Antiderivative of x/L',
-        choices: ['\\frac{x^2}{L}', '\\frac{x^2}{2L}', '\\frac{x}{2L}', '\\frac{x^3}{3L}'],
+        label: 'Average force F_avg',
+        choices: ['F_0', '\\frac{1}{2} F_0', '\\frac{1}{3} F_0', '2 F_0'],
         correctIndex: 1,
       },
       {
@@ -459,13 +464,13 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
         correctIndex: 1,
       },
     ],
-    hint: 'Integrate $\\frac{x}{L}$ to $\\frac{x^2}{2L}$, and cross-check geometrically: the $F(x)$ graph is a right triangle of base $L$ and height $F_0$!',
+    hint: 'A straight line from $(0, F_0)$ to $(L, 0)$ bounds a right triangle of base $L$ and height $F_0$, whose area is $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$ (equivalently $F_{\\text{avg}} = \\frac{1}{2}(F_0 + 0)$).',
     formulaUsed:
-      'W = \\int_0^L F_0\\left(1 - \\frac{x}{L}\\right)dx = F_0\\left(L - \\frac{L^2}{2L}\\right) = \\frac{1}{2} F_0 L',
+      'W = \\text{Area}_{\\triangle} = \\frac{1}{2}(\\text{base})(\\text{height}) = \\frac{1}{2} F_0 L',
     explanation:
-      'Evaluating $x - \\frac{x^2}{2L}$ at $x = L$ yields $\\frac{1}{2}L$, giving $W = \\frac{1}{2}F_0 L$—matching the exact triangular area under the linearly decreasing $F(x)$ graph.',
+      'Because $F(x)$ decreases linearly from $F_0$ to $0$ over distance $L$, the $F$–$x$ graph is a right triangle with area $W = \\frac{1}{2}F_0 L = 1200\\text{ J}$ (average force $\\frac{1}{2}F_0$).',
     trapNote:
-      'Forgetting the factor of $\\frac{1}{2}$ in $\\int x\\,dx = \\frac{1}{2}x^2$ gives $L - L = 0$, which is impossible for a strictly positive forward force!',
+      'Multiplying peak force $F_0$ by $L$ computes the full bounding rectangle and doubles the true work of a linearly tapering force!',
   },
   {
     id: 'S166',
@@ -542,28 +547,28 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     round: 2,
     parentId: 7,
     parentTitle: 'Nonlinear Spring $F(x) = Ax^2$',
-    ibTopics: ['A.3'],
+    ibTopics: ['A.3', 'D.1'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Inverse-Square Work Integral',
+    skillTag: 'Inverse-Square Potential Energy Work',
     prompt:
-      'Two magnetically repelling gliders on a frictionless air track push apart with an inverse-square force $F(x) = \\frac{k}{x^2}$ (where $k = 12\\text{ N m}^2$). One glider is bolted at $x = 0$ while the second moves outward from $x_1 = 0.20\\text{ m}$ to $x_2 = 0.60\\text{ m}$.',
+      'A small test mass interacts with a fixed central body via an attractive inverse-square force whose IB SL potential energy is $E_p(r) = -\\frac{k}{r}$ (where $k = 12\\text{ J m}$ and $E_p \\to 0$ as $r \\to \\infty$). An external winch slowly pulls the test mass outward from $r_1 = 0.20\\text{ m}$ to $r_2 = 0.60\\text{ m}$.',
     question:
-      'Which definite work integral setup correctly calculates the positive work done BY the repulsive magnetic force?',
+      'Using the potential energy formula $E_p(r) = -\\frac{k}{r}$ directly, which exact energy-difference setup gives the positive external work $W_{\\text{ext}}$ done by the winch?',
     options: [
-      '$W = \\int_{x_1}^{x_2} k x^{-2}\\,dx = k\\left[-\\frac{1}{x}\\right]_{x_1}^{x_2} = k\\left(\\frac{1}{x_1} - \\frac{1}{x_2}\\right)$',
-      '$W = \\int_{x_1}^{x_2} k x^{-2}\\,dx = k\\left[+\\frac{1}{x}\\right]_{x_1}^{x_2} = k\\left(\\frac{1}{x_2} - \\frac{1}{x_1}\\right)$',
-      '$W = \\int_{x_1}^{x_2} k x^{-2}\\,dx = k\\left[-\\frac{1}{3x^3}\\right]_{x_1}^{x_2}$',
-      '$W = \\frac{k}{x_2^2}(x_2 - x_1)$',
+      '$W_{\\text{ext}} = \\Delta E_p = E_p(r_2) - E_p(r_1) = \\left(-\\frac{k}{r_2}\\right) - \\left(-\\frac{k}{r_1}\\right) = k\\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right)$',
+      '$W_{\\text{ext}} = E_p(r_2) - E_p(r_1) = \\frac{k}{r_2} - \\frac{k}{r_1} = k\\left(\\frac{1}{r_2} - \\frac{1}{r_1}\\right)$',
+      '$W_{\\text{ext}} = \\frac{k}{r_1 - r_2} = -\\frac{k}{r_2 - r_1}$',
+      '$W_{\\text{ext}} = \\frac{k}{r_2^2}(r_2 - r_1)$',
     ],
     correctIndex: 0,
-    hint: 'Apply $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1}$ with $n = -2$: here $n + 1 = -1$, giving $-x^{-1} = -\\frac{1}{x}$!',
+    hint: 'Keep the minus sign in $E_p(r) = -\\frac{k}{r}$ when computing $\\Delta E_p = E_p(r_2) - E_p(r_1)$: subtracting a negative turns $-\\left(-\\frac{k}{r_1}\\right)$ into $+\\frac{k}{r_1}$!',
     formulaUsed:
-      'W = \\int_{x_1}^{x_2} k x^{-2}\\,dx = k\\left[-\\frac{1}{x}\\right]_{x_1}^{x_2} = k\\left(\\frac{1}{x_1} - \\frac{1}{x_2}\\right)',
+      'W_{\\text{ext}} = \\Delta E_p = \\left(-\\frac{k}{r_2}\\right) - \\left(-\\frac{k}{r_1}\\right) = k\\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right)',
     explanation:
-      'Because $x_2 > x_1$, $\\frac{1}{x_1} > \\frac{1}{x_2}$, so the negative sign from $\\int x^{-2}\\,dx = -x^{-1}$ automatically produces a positive work $W > 0$ as the repulsive force pushes the glider outward.',
+      'Because $r_2 > r_1$, $\\frac{1}{r_1} > \\frac{1}{r_2}$, so $W_{\\text{ext}} = k(1/r_1 - 1/r_2) = 40\\text{ J} > 0$: pulling outward against an attractive inverse-square force raises potential energy closer to zero.',
     trapNote:
-      'Writing $+1/x$ gives a negative work value even though the repulsive force pushes in the exact direction of outward motion!',
+      'Dropping the minus sign on $E_p = -k/r$ gives negative external work, while using $\\frac{k}{r_2^2}(r_2 - r_1)$ wrongly treats the inverse-square force as constant!',
   },
   {
     id: 'S169',
@@ -573,25 +578,25 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Piecewise Bumper Integral',
+    skillTag: 'Piecewise-Linear Bumper F–x Area',
     prompt:
-      'A two-stage crash buffer obeys linear Hooke’s law $F(x) = k x$ for $0 \\le x \\le d$, and then engages a secondary quadratic elastomer so $F(x) = k d + A(x - d)^2$ for $d \\le x \\le x_m$ (with $d = 0.10\\text{ m}$ and $x_m = 0.25\\text{ m}$).',
+      'A two-stage crash buffer obeys linear stiffness $k_1$ for $0 \\le x \\le d$ (reaching force $F_d = k_1 d$ at $x = d$), and then engages a stiffer secondary slope $k_2$ for $d \\le x \\le x_m$ so $F(x) = k_1 d + k_2(x - d)$ rises linearly from $F_d$ to $F_m = k_1 d + k_2(x_m - d)$ (with $d = 0.10\\text{ m}$ and $x_m = 0.25\\text{ m}$).',
     question:
-      'Which piecewise work integral setup correctly computes the total energy absorbed when compressed from $x = 0$ to $x = x_m$?',
+      'Using the exact triangle + trapezoid area under the two-stage $F$–$x$ graph, which setup computes the total energy absorbed from $x = 0$ to $x = x_m$?',
     options: [
-      '$W = \\frac{1}{2} k x_m^2 + \\frac{1}{3} A x_m^3$',
-      '$W = \\frac{1}{2} k d^2 + \\frac{1}{3} A(x_m - d)^3$',
-      '$W = \\int_0^d k x\\,dx + \\int_d^{x_m} \\left[k d + A(x - d)^2\\right]dx = \\frac{1}{2}k d^2 + k d(x_m - d) + \\frac{1}{3}A(x_m - d)^3$',
-      '$W = \\int_0^{x_m} \\left[k x + A(x - d)^2\\right]dx = \\frac{1}{2}k x_m^2 + \\frac{1}{3}A(x_m - d)^3$',
+      '$W = \\frac{1}{2} k_1 x_m^2 + \\frac{1}{2} k_2 x_m^2$',
+      '$W = \\frac{1}{2} k_1 d^2 + \\frac{1}{2} k_2(x_m - d)^2$',
+      '$W = \\frac{1}{2}k_1 d^2 + \\frac{1}{2}(F_d + F_m)(x_m - d) = \\frac{1}{2}k_1 d^2 + k_1 d(x_m - d) + \\frac{1}{2}k_2(x_m - d)^2$',
+      '$W = \\frac{1}{2} F_m x_m = \\frac{1}{2}\\left[k_1 d + k_2(x_m - d)\\right]x_m$',
     ],
     correctIndex: 2,
-    hint: 'Split the integral at the transition point $x = d$, and don’t drop the constant baseline force $k d$ over the second interval $[d, x_m]$!',
+    hint: 'Split the $F$–$x$ graph at $x = d$: Stage 1 is a right triangle $\\frac{1}{2}k_1 d^2$, and Stage 2 is a trapezoid of width $(x_m - d)$ sitting on top of the constant baseline force $F_d = k_1 d$!',
     formulaUsed:
-      'W = \\int_0^d k x\\,dx + \\int_d^{x_m} \\left[k d + A(x - d)^2\\right]dx = \\frac{1}{2}k d^2 + k d(x_m - d) + \\frac{1}{3}A(x_m - d)^3',
+      'W = \\text{Area}_{\\triangle} + \\text{Area}_{\\text{trap}} = \\frac{1}{2}k_1 d^2 + \\frac{1}{2}(F_d + F_m)(x_m - d) = \\frac{1}{2}k_1 d^2 + k_1 d(x_m - d) + \\frac{1}{2}k_2(x_m - d)^2',
     explanation:
-      'The total area under $F(x)$ consists of three geometric pieces: the initial triangle $\\frac{1}{2}kd^2$, the rectangular pedestal $kd(x_m - d)$ beneath the second curve, and the quadratic cap $\\frac{1}{3}A(x_m - d)^3$.',
+      'The Stage 2 trapezoid splits into a rectangular pedestal $F_d(x_m - d) = k_1 d(x_m - d)$ plus a top triangle $\\frac{1}{2}k_2(x_m - d)^2$, added to the Stage 1 triangle $\\frac{1}{2}k_1 d^2$.',
     trapNote:
-      'Omitting the rectangular term $kd(x_m - d)$ pretends the primary spring force suddenly dropped to zero at $x = d$!',
+      'Omitting the rectangular pedestal $k_1 d(x_m - d)$ pretends the primary spring force suddenly dropped to zero at $x = d$, while $\\frac{1}{2}F_m x_m$ ignores the bend in the graph!',
   },
   {
     id: 'S170',
@@ -615,7 +620,7 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     correctIndex: 3,
     hint: 'Because the spring force is conservative, $W_{\\text{ext}} = \\Delta U = U_{\\text{final}} - U_{\\text{initial}}$—and check whether $U(+x_0)$ and $U(-x_0)$ are equal!',
     formulaUsed:
-      'W_1 = \\int_{-x_0}^{+x_0} A x|x|\\,dx = U(+x_0) - U(-x_0) = 0, \\qquad W_2 = U(+x_0) - U(0) = \\frac{1}{3}A x_0^3',
+      'W_1 = \\left(-\\frac{1}{3}A x_0^3\\right) + \\left(+\\frac{1}{3}A x_0^3\\right) = U(+x_0) - U(-x_0) = 0, \\qquad W_2 = U(+x_0) - U(0) = \\frac{1}{3}A x_0^3',
     explanation:
       'Moving slowly from $-x_0$ back to $0$ does NEGATIVE external work $-\\frac{1}{3}A x_0^3$ (the compressed spring pushes the agent), which exactly cancels the positive work $+\\frac{1}{3}A x_0^3$ needed from $0$ to $+x_0$, giving $W_1 = 0$.',
     trapNote:
@@ -697,7 +702,7 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     prompt:
       'A stone is thrown off a sea cliff of height $H = 35\\text{ m}$ with initial speed $v = 14\\text{ m s}^{-1}$ directed at angle $\\alpha = 25^\\circ$ **below** the horizontal. Take **upward as the positive $y$-direction**, so $a_y = -g$.',
     question:
-      'Integrating $\\frac{dv_y}{dt} = -g$ from $t = 0$ to $t = \\tau$, toggle both signs in the stone’s vertical velocity equation $v_y(\\tau)$.',
+      'Using the linear $v_y$–$t$ graph starting from initial vertical velocity $v_{y,0}$ with constant slope $a_y = -g$, toggle both signs in the stone’s vertical velocity equation $v_y(\\tau)$.',
     segments: ['v_y(\\tau) = ', '\\,v\\sin\\alpha ', '\\,g\\tau'],
     toggles: [
       { label: 'Sign of initial vertical velocity', choices: ['+', '-'], correctIndex: 1 },
@@ -705,7 +710,7 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ],
     hint: 'With upward chosen positive, BOTH the initial downward throw component and the downward gravitational acceleration carry negative signs.',
     formulaUsed:
-      'v_y(\\tau) = v_{y,0} + \\int_0^\\tau (-g)\\,dt = -v\\sin\\alpha - g\\tau',
+      'v_y(\\tau) = v_{y,0} + a_y\\tau = -v\\sin\\alpha - g\\tau',
     explanation:
       'Because the stone starts moving downward ($v_{y,0} = -v\\sin\\alpha$) and accelerates downward ($-g$), both terms share the same negative sign so vertical speed grows continuously downward.',
     trapNote:
@@ -863,7 +868,7 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     prompt:
       'A steel marble leaves the edge of a horizontal tabletop of height $H = 1.80\\text{ m}$ with horizontal launch speed $v_0 = 4.0\\text{ m s}^{-1}$. A thin vertical barrier wall of height $h_w = 1.00\\text{ m}$ stands on the floor at horizontal distance $d = 1.20\\text{ m}$ from the table edge.',
     question:
-      'Using horizontal travel time $t_w = d/v_0$ and vertical drop $\\Delta y(t) = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}g t^2$, which exact inequality tests whether the marble clears the top of the wall?',
+      'Using horizontal travel time $t_w = d/v_0$ and the $v_y$–$t$ triangle area for vertical drop $\\Delta y(t) = \\frac{1}{2}t(g t) = \\frac{1}{2}g t^2$, which exact inequality tests whether the marble clears the top of the wall?',
     options: [
       '$\\frac{1}{2} g\\left(\\frac{d}{v_0}\\right)^2 > h_w$',
       '$H - \\frac{1}{2} g\\left(\\frac{v_0}{d}\\right)^2 > h_w$',
@@ -1023,7 +1028,7 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ],
     hint: 'Only the force component PARALLEL to the horizontal velocity ($F\\cos\\theta$) does work and delivers power!',
     formulaUsed:
-      'P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v} = F v\\cos\\theta',
+      'P = \\frac{\\Delta W}{\\Delta t} = \\vec{F}\\cdot\\vec{v} = F v\\cos\\theta',
     explanation:
       'The vertical component $F\\sin\\theta$ is perpendicular to the horizontal motion and delivers zero power, leaving $P = Fv\\cos\\theta$.',
     trapNote:
@@ -1071,23 +1076,27 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.1'],
     difficulty: 'Medium',
     kind: 'sign-toggle',
-    skillTag: 'Concavity & Slope on x(t)',
+    skillTag: 'Graph Gradient & Curvature on x–t',
     prompt:
-      'A test sled glides along a straight track. On its position–time graph $x(t)$ during the interval $t \\in (2\\text{ s}, 4\\text{ s})$, the curve slopes steadily UPWARD ($x$ is increasing) while bending CONCAVE-DOWN toward a smooth maximum at $t = 4\\text{ s}$.',
+      'A test sled glides along a straight track. On its position–time ($x$–$t$) graph during the interval $t \\in (2\\text{ s}, 4\\text{ s})$, the curve slopes steadily UPWARD ($x$ is increasing) while flattening out (bending CONCAVE-DOWN) toward a smooth peak at $t = 4\\text{ s}$.',
     question:
-      'Toggle the exact signs of velocity $v = \\frac{dx}{dt}$ and acceleration $a = \\frac{dv}{dt}$ during $t \\in (2\\text{ s}, 4\\text{ s})$.',
-    segments: ['v = \\frac{dx}{dt} ', ' 0, \\qquad a = \\frac{dv}{dt} ', ' 0'],
+      'Using graph gradients (velocity $v$ = gradient of $x$–$t$; acceleration $a$ = gradient of $v$–$t$), toggle the exact signs of $v$ and $a$ during $t \\in (2\\text{ s}, 4\\text{ s})$.',
+    segments: [
+      'v = \\text{gradient of } x\\text{-}t\\; ',
+      ' \\;0, \\qquad a = \\text{gradient of } v\\text{-}t\\; ',
+      ' \\;0',
+    ],
     toggles: [
       { label: 'Sign of velocity v', choices: ['>', '<', '='], correctIndex: 0 },
       { label: 'Sign of acceleration a', choices: ['>', '<', '='], correctIndex: 1 },
     ],
-    hint: 'An upward slope means $v = dx/dt > 0$, while curving concave-down means the slope $v$ is DECREASING toward zero, so $a = dv/dt < 0$!',
+    hint: 'An upward slope on $x$–$t$ means $v > 0$, while flattening out (concave-down) means that positive slope $v$ is DECREASING toward zero, so $a < 0$!',
     formulaUsed:
-      'v = \\frac{dx}{dt} > 0 \\;(\\text{rising }x), \\qquad a = \\frac{d^2 x}{dt^2} = \\frac{dv}{dt} < 0 \\;(\\text{concave-down, slowing})',
+      'v = \\text{gradient of } x\\text{-}t > 0 \\;(\\text{rising }x), \\qquad a = \\text{gradient of } v\\text{-}t < 0 \\;(\\text{flattening slope, slowing})',
     explanation:
-      'Because $v > 0$ and $a < 0$ have opposite signs, the sled is still moving forward in the positive direction while slowing down to a momentary stop at the $x(t)$ peak.',
+      'Because $v > 0$ and $a < 0$ have opposite signs, the sled is still moving forward in the positive direction while slowing down to a momentary stop at the $x$–$t$ peak.',
     trapNote:
-      'Negative acceleration ($a < 0$) does NOT mean the object is moving backward—it means the slope of $x(t)$ is becoming less positive!',
+      'Negative acceleration ($a < 0$) does NOT mean the object is moving backward—it means the gradient of the $x$–$t$ graph is becoming less positive!',
   },
   {
     id: 'S186',
@@ -1139,26 +1148,26 @@ export const SETUP_DRILLS_R2_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.1'],
     difficulty: 'Medium',
     kind: 'stage-order',
-    skillTag: 'Non-Constant a(t) Graph Area',
+    skillTag: 'Two-Stage Motion Graph Area',
     prompt:
-      'An electric cart starts from rest at $x = 0$ and undergoes linearly increasing acceleration $a(t) = c t$ (with $c = 0.60\\text{ m s}^{-3}$) for duration $t_1 = 5.0\\text{ s}$.',
+      'An electric cart starts from rest at $x = 0$, accelerates uniformly at constant acceleration $a_1 = 2.0\\text{ m s}^{-2}$ for duration $t_1 = 4.0\\text{ s}$, and then coasts at constant velocity $v_1$ for a further duration $t_2 = 6.0\\text{ s}$.',
     question:
-      'Select and order the exact 3 calculus/graph-area steps needed to find the cart’s displacement $x(t_1)$ at $t_1$ (leave out trap cards!).',
+      'Select and order the exact 3 graph-area steps needed to find the cart’s total displacement $x_{\\text{tot}}$ from its $a$–$t$ and $v$–$t$ graphs (leave out trap cards!).',
     cards: [
-      'Multiply average speed $\\frac{1}{2}v(t_1)$ by $t_1$ assuming the $v(t)$ graph is a straight line',
-      'Find instantaneous velocity from the triangular area under $a(t) = ct$: $v(t) = \\int_0^t c\\tau\\,d\\tau = \\frac{1}{2}c t^2$',
-      'Plug average acceleration $a_{\\text{avg}} = \\frac{1}{2}c t_1$ into $\\frac{1}{2}a_{\\text{avg}} t_1^2$',
-      'Express displacement as the area under the parabolic $v(t)$ curve: $x(t_1) = \\int_0^{t_1} \\frac{1}{2}c t^2\\,dt$',
-      'Evaluate the integral with the power rule to obtain $x(t_1) = \\frac{1}{6} c t_1^3$',
+      'Treat the entire journey as a single triangle of base $(t_1 + t_2)$ and height $v_1$: $x_{\\text{tot}} = \\frac{1}{2}v_1(t_1 + t_2)$',
+      'Find the cruising velocity $v_1$ from the rectangular area under the $a$–$t$ graph over $[0, t_1]$: $v_1 = a_1 t_1$',
+      'Multiply $a_1$ by total time $(t_1 + t_2)$ to claim the cruising velocity is $v_1 = a_1(t_1 + t_2)$',
+      'Find the acceleration-stage displacement from the triangular area under the $v$–$t$ graph over $[0, t_1]$: $x_1 = \\frac{1}{2}v_1 t_1 = \\frac{1}{2}a_1 t_1^2$',
+      'Add the coasting-stage rectangular area under the $v$–$t$ graph ($x_2 = v_1 t_2$) to obtain total displacement $x_{\\text{tot}} = \\frac{1}{2}a_1 t_1^2 + a_1 t_1 t_2$',
     ],
     correctOrder: [1, 3, 4],
-    hint: 'Integrate $a(t)$ once to get the parabolic curve $v(t) = \\frac{1}{2}ct^2$, then integrate $v(t)$ a second time—the area under a parabola is $\\frac{1}{3}$ (not $\\frac{1}{2}$) of the bounding rectangle!',
+    hint: 'First find $v_1$ from the $a$–$t$ rectangle over $t_1$, then split the $v$–$t$ graph into a triangle (during acceleration $t_1$) plus a rectangle (during coasting $t_2$)!',
     formulaUsed:
-      'v(t) = \\int_0^t c\\tau\\,d\\tau = \\frac{1}{2}c t^2 \\;\\to\\; x(t_1) = \\int_0^{t_1} \\frac{1}{2}c t^2\\,dt = \\frac{1}{6}c t_1^3',
+      'v_1 = a_1 t_1 \\;\\to\\; x_1 = \\frac{1}{2}v_1 t_1 = \\frac{1}{2}a_1 t_1^2 \\;\\to\\; x_{\\text{tot}} = x_1 + v_1 t_2 = \\frac{1}{2}a_1 t_1^2 + a_1 t_1 t_2',
     explanation:
-      'Double integration yields $x(t_1) = \\frac{1}{6}c t_1^3$, which is noticeably smaller than the false constant-acceleration guess $\\frac{1}{4}c t_1^3$ because speed stays low during the early part of the run.',
+      'The $a$–$t$ rectangle gives $v_1 = 8.0\\text{ m s}^{-1}$; on the $v$–$t$ graph, the acceleration triangle covers $x_1 = 16\\text{ m}$ and the flat coasting rectangle covers $x_2 = 48\\text{ m}$, totaling $x_{\\text{tot}} = 64\\text{ m}$.',
     trapNote:
-      'Never use average acceleration or triangular $v$–$t$ area when $a(t)$ varies with time—the $v(t)$ curve bows downward as a parabola!',
+      'Using one triangle across $(t_1 + t_2)$ ignores the flat constant-speed plateau, while multiplying $a_1$ by $(t_1 + t_2)$ wrongly assumes the cart kept accelerating during coasting!',
   },
   {
     id: 'S188',

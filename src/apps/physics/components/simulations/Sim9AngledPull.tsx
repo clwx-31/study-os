@@ -157,7 +157,7 @@ export const Sim9AngledPull: React.FC<Props> = ({ isDark }) => {
             );
           }
 
-          // Bottom Left Plot: v(t) = ∫a1 dt = a1 t (Shaded area = x(t))
+          // Bottom Left Plot: v(t) = a1 t (Shaded triangle area = x(t))
           const tMax = 3.2;
           const vMax = Math.max(8, a1 * tMax * 1.15);
           const pV: PlotBox = {
@@ -169,7 +169,7 @@ export const Sim9AngledPull: React.FC<Props> = ({ isDark }) => {
             xMax: tMax,
             yMin: 0,
             yMax: vMax,
-            title: 'v(t) = ∫₀ᵗ a₁ dt′ = a₁t (Shaded Area = x)',
+            title: 'v(t) = a₁t (Shaded Triangle Area = x)',
             xLabel: 'Time t (s)',
             yLabel: 'v (m/s)',
           };
@@ -192,7 +192,7 @@ export const Sim9AngledPull: React.FC<Props> = ({ isDark }) => {
           ctx.lineTo(vxNow, vyNow);
           ctx.stroke();
 
-          // Bottom Right Plot: x(t) = ∫v(t)dt = ½a1 t² with LIVE TANGENT SLOPE = v(t)
+          // Bottom Right Plot: x(t) = ½a1 t² with LIVE TANGENT GRADIENT = v(t)
           const xMaxPlot = Math.max(12, 0.5 * a1 * tMax * tMax * 1.15);
           const pX: PlotBox = {
             x: 428,
@@ -203,7 +203,7 @@ export const Sim9AngledPull: React.FC<Props> = ({ isDark }) => {
             xMax: tMax,
             yMin: 0,
             yMax: xMaxPlot,
-            title: 'x(t) = ∫₀ᵗ v(t′) dt′ = ½a₁t² (Tangent Slope = v)',
+            title: 'x(t) = ½a₁t² (Graph Gradient = v)',
             xLabel: 'Time t (s)',
             yLabel: 'x (m)',
           };

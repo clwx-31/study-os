@@ -144,57 +144,57 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     parentId: 7,
     parentTitle: 'Nonlinear Spring $F(x) = Ax^2$',
     variantLabel: 'Variant A',
-    title: 'Cubic Dock Bumper $F(x) = Bx^3$',
+    title: 'Parabolic Dock Bumper $F(x) = Ax^2$ (Lab Calibration & Parabolic Area)',
     ibTopics: ['A.3'],
     whatsDifferent:
-      'Changes the power law from quadratic ($Ax^2$) to cubic ($Bx^3$), forcing you to choose the right linearization axis, deduce new units ($\\text{N m}^{-3}$), and integrate $\\int Bx^3\\,dx = \\frac{1}{4}Bx^4$!',
+      'Applies Problem 7’s $F(x) = Ax^2$ linearization and parabolic area geometry ($\\frac{1}{3}\\times\\text{base}\\times\\text{height}$) to a stiffer dock bumper with fresh calibration data and a heavier trolley!',
     statement:
-      'A heavy rubber dock bumper obeys the cubic force law $F(x) = B x^3$, where $x$ is compression distance. Lab testing shows that a force of $64\\text{ N}$ compresses the bumper by $0.20\\text{ m}$.',
+      'A heavy rubber dock bumper obeys the parabolic force law $F(x) = A x^2$, where $x$ is compression distance. Lab testing shows that a force of $96\\text{ N}$ compresses the bumper by $0.20\\text{ m}$.',
     given: [
-      'Force law $F(x) = B x^3$; calibration point $F(0.20\\text{ m}) = 64\\text{ N}$',
+      'Force law $F(x) = A x^2$; calibration point $F(0.20\\text{ m}) = 96\\text{ N}$',
       'A $4.0\\text{ kg}$ trolley hits the bumper horizontally on a frictionless track and stops at $x_{\\max} = 0.25\\text{ m}$',
     ],
     questions: [
-      '(a) State which graph linearizes this law and calculate $B$ with its SI units.',
-      '(b) Use a power-rule integral to find the work done compressing the bumper from $0$ to $0.25\\text{ m}$.',
+      '(a) State which graph linearizes this law and calculate $A$ with its SI units.',
+      '(b) Using the parabolic $F$–$x$ area factor ($W = \\frac{1}{3}\\times\\text{base}\\times\\text{height}$), calculate the work done compressing the bumper from $0$ to $0.25\\text{ m}$.',
       '(c) Calculate the impact speed $v_0$ of the $4.0\\text{ kg}$ trolley.',
     ],
-    hint: 'Plot $F$ vs. $x^3$ for a straight line of slope $B$. Then integrate $W = \\int_0^{0.25} Bx^3\\,dx = \\frac{1}{4}B(0.25)^4$.',
+    hint: 'Plot $F$ vs. $x^2$ for a straight line of gradient $A$. Then compute peak force $F_{\\max} = A(0.25)^2$ and apply parabolic area geometry $W = \\frac{1}{3}\\,x_{\\max}\\,F_{\\max} = \\frac{1}{3}A x_{\\max}^3$.',
     steps: [
       {
-        title: '(a) Linearize $F(x) = Bx^3$ and Calculate $B$ with Proper SI Units',
+        title: '(a) Linearize $F(x) = Ax^2$ and Calculate $A$ with Proper SI Units',
         explanation:
-          'Match $F = B(x^3) + 0$ to $y = mX + c$: plot **$F$ (N) on the y-axis vs. $x^3$ ($\\text{m}^3$) on the x-axis** to get a straight line through $(0,0)$ of gradient $B$. Solve $B = F / x^3$ at $x = 0.20\\text{ m}$:',
-        formula: 'F = B x^3 \\implies B = \\frac{F}{x^3}',
+          'Match $F = A(x^2) + 0$ to $y = mX + c$: plot **$F$ ($\\text{N}$) on the y-axis vs. $x^2$ ($\\text{m}^2$) on the x-axis** to get a straight line through $(0,0)$ of gradient $A$. Solve $A = F / x^2$ at $x = 0.20\\text{ m}$:',
+        formula: 'F = A x^2 \\implies A = \\frac{F}{x^2}',
         equations: [
-          'B = \\frac{64\\text{ N}}{(0.20\\text{ m})^3} = \\frac{64\\text{ N}}{0.0080\\text{ m}^3} = 8.0 \\times 10^3\\text{ N m}^{-3}',
+          'A = \\frac{96\\text{ N}}{(0.20\\text{ m})^2} = \\frac{96\\text{ N}}{0.040\\text{ m}^2} = 2.4 \\times 10^3\\text{ N m}^{-2}',
         ],
       },
       {
-        title: '(b) Area Under Cubic $F(x) = Bx^3$ via Gentle Power-Rule Integral',
+        title: '(b) Area Under Parabolic $F(x) = Ax^2$ (Parabolic Graph Geometry)',
         explanation:
-          'Work equals the area under the curved $F$–$x$ graph from $0$ to $x_{\\max} = 0.25\\text{ m}$. Apply the power rule $\\int x^3\\,dx = \\frac{1}{4}x^4$:',
-        formula: 'W = \\int_{0}^{x_{\\max}} B x^3\\,dx = \\left[\\frac{1}{4}B x^4\\right]_{0}^{x_{\\max}} = \\frac{1}{4}B x_{\\max}^4',
+          'Work equals the area under the $F$–$x$ curve from $0$ to $x_{\\max} = 0.25\\text{ m}$. A parabola $y = Ax^2$ fills **$\\frac{1}{3}$** of its enclosing rectangle (of base $x_{\\max}$ and height $F_{\\max} = A x_{\\max}^2$):',
+        formula: 'W = \\text{Area under } F\\text{–}x = \\frac{1}{3}\\,x_{\\max}\\,F_{\\max} = \\frac{1}{3}A x_{\\max}^3',
         visual: 'p7-nonlinear-area',
         equations: [
-          'W = \\frac{1}{4}(8000)(0.25)^4 = (2000)(0.003906)',
-          'W = 7.8125\\text{ J} \\approx 7.81\\text{ J}',
+          'F_{\\max} = (2400\\text{ N m}^{-2})(0.25\\text{ m})^2 = (2400)(0.0625) = 150\\text{ N}',
+          'W = \\frac{1}{3}(0.25\\text{ m})(150\\text{ N}) = \\frac{37.5}{3} = 12.5\\text{ J}',
         ],
       },
       {
         title: '(c) Impact Speed via IB SL Conservation of Energy',
         explanation:
-          'On a frictionless track, the $4.0\\text{ kg}$ trolley’s initial kinetic energy converts entirely into the $7.8125\\text{ J}$ of work stored in the bumper:',
+          'On a frictionless track, the $4.0\\text{ kg}$ trolley’s initial kinetic energy converts entirely into the $12.5\\text{ J}$ of elastic energy stored in the bumper:',
         formula: '\\frac{1}{2} m v_0^2 = W \\implies v_0 = \\sqrt{\\frac{2W}{m}}',
         equations: [
-          'v_0 = \\sqrt{\\frac{2(7.8125)}{4.0}} = \\sqrt{\\frac{15.625}{4.0}} = \\sqrt{3.906} = 1.98\\text{ m s}^{-1}',
+          'v_0 = \\sqrt{\\frac{2(12.5\\text{ J})}{4.0\\text{ kg}}} = \\sqrt{\\frac{25.0}{4.0}} = \\sqrt{6.25} = 2.50\\text{ m s}^{-1}',
         ],
       },
     ],
     finalAnswers: [
-      '(a)\\; \\text{Plot } F \\text{ vs. } x^3; \\quad B = 8.0 \\times 10^3\\text{ N m}^{-3}',
-      '(b)\\; W = 7.81\\text{ J}',
-      '(c)\\; v_0 = 1.98\\text{ m s}^{-1}',
+      '(a)\\; \\text{Plot } F \\text{ vs. } x^2; \\quad A = 2.4 \\times 10^3\\text{ N m}^{-2}',
+      '(b)\\; W = 12.5\\text{ J}',
+      '(c)\\; v_0 = 2.50\\text{ m s}^{-1}',
     ],
   },
   {
@@ -202,56 +202,55 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     parentId: 7,
     parentTitle: 'Nonlinear Spring $F(x) = Ax^2$',
     variantLabel: 'Variant B',
-    title: 'Hybrid Shock Absorber $F(x) = 200x + 900x^2$ (Nonzero Limits)',
+    title: 'Pre-Compressed Hooke’s-Law Spring (Trapezoid Area Between Nonzero Limits)',
     ibTopics: ['A.3'],
     whatsDifferent:
-      'Combines a Hooke’s-law term AND a nonlinear term, AND integrates between two NONZERO compressions ($0.10\\text{ m}$ to $0.20\\text{ m}$) so you cannot ignore the lower limit!',
+      'Compresses a linear Hooke’s-law spring between two NONZERO positions ($0.10\\text{ m}$ to $0.20\\text{ m}$)—testing the trapezoid $F$–$x$ area vs. the common trap of plugging $(x_2 - x_1)$ into $\\frac{1}{2}k(\\Delta x)^2$!',
     statement:
-      'A progressive shock-absorber spring resists compression according to $F(x) = 200x + 900x^2$ (with $F$ in $\\text{N}$ and $x$ in $\\text{m}$).',
+      'A linear shock-absorber spring obeys Hooke’s law $F(x) = k x$ with spring constant $k = 300\\text{ N m}^{-1}$. It is compressed further from an initial compression $x_1 = 0.10\\text{ m}$ to a final compression $x_2 = 0.20\\text{ m}$.',
     given: [
-      'Force law $F(x) = 200x + 900x^2$ (SI units)',
+      'Hooke’s-law spring constant $k = 300\\text{ N m}^{-1}$',
       'Compression interval from $x_1 = 0.10\\text{ m}$ to $x_2 = 0.20\\text{ m}$; block mass $m = 1.0\\text{ kg}$',
     ],
     questions: [
-      '(a) Calculate the work required to compress the spring from $x_1 = 0.10\\text{ m}$ to $x_2 = 0.20\\text{ m}$.',
+      '(a) Using the trapezoid area under the $F$–$x$ graph, calculate the work required to compress the spring from $x_1 = 0.10\\text{ m}$ to $x_2 = 0.20\\text{ m}$.',
       '(b) A $1.0\\text{ kg}$ block is held against the spring at $x = 0.20\\text{ m}$ on a frictionless track and released from rest. Find its speed as it passes $x = 0.10\\text{ m}$.',
     ],
-    hint: 'Evaluate the antiderivative $U(x) = 100x^2 + 300x^3$ at BOTH endpoints and subtract: $W = U(0.20) - U(0.10)$.',
+    hint: 'Find the endpoint forces $F_1 = kx_1$ and $F_2 = kx_2$, then take the trapezoid area $W = \\frac{1}{2}(F_1 + F_2)(x_2 - x_1)$ (equivalently $\\frac{1}{2}kx_2^2 - \\frac{1}{2}kx_1^2$, never $\\frac{1}{2}k(x_2 - x_1)^2$!).',
     steps: [
       {
-        title: '(a) Set Up the Definite Integral from $x_1 = 0.10\\text{ m}$ to $x_2 = 0.20\\text{ m}$',
+        title: '(a) Find Endpoint Forces $F_1$ and $F_2$ and Compute the $F$–$x$ Trapezoid Area',
         explanation:
-          'Work equals the area under $F(x) = 200x + 900x^2$ strictly **between** $x_1 = 0.10\\text{ m}$ and $x_2 = 0.20\\text{ m}$. Apply the power rule term by term ($\\int x\\,dx = \\frac{1}{2}x^2$ and $\\int x^2\\,dx = \\frac{1}{3}x^3$):',
-        formula: 'W = \\int_{x_1}^{x_2} F(x)\\,dx = \\int_{x_1}^{x_2} (k x + A x^2)\\,dx = \\left[\\frac{1}{2}k x^2 + \\frac{1}{3}A x^3\\right]_{x_1}^{x_2}',
-        visual: 'p7-nonlinear-area',
+          'Work done compressing the spring strictly **between** $x_1 = 0.10\\text{ m}$ and $x_2 = 0.20\\text{ m}$ equals the area of the trapezoid under the straight line $F = kx$, with parallel vertical sides $F_1 = k x_1$ and $F_2 = k x_2$ and width $(x_2 - x_1)$:',
+        formula: 'W = \\text{Area}_{\\text{trapezoid}} = \\frac{1}{2}(F_1 + F_2)(x_2 - x_1)',
         equations: [
-          'W = \\int_{0.10}^{0.20} (200x + 900x^2)\\,dx = \\Big[100x^2 + 300x^3\\Big]_{0.10}^{0.20}',
+          'F_1 = (300\\text{ N m}^{-1})(0.10\\text{ m}) = 30\\text{ N}, \\qquad F_2 = (300\\text{ N m}^{-1})(0.20\\text{ m}) = 60\\text{ N}',
+          'W = \\frac{1}{2}(30\\text{ N} + 60\\text{ N})(0.20\\text{ m} - 0.10\\text{ m}) = (45\\text{ N})(0.10\\text{ m}) = 4.50\\text{ J}',
         ],
       },
       {
-        title: '(a) Evaluate Upper Limit Minus Lower Limit (Watch Both Endpoints!)',
+        title: '(a) Verify via Big-Triangle Minus Small-Triangle Elastic Energy ($\\Delta E_H$)',
         explanation:
-          'Evaluate the antiderivative $U(x) = 100x^2 + 300x^3$ at $x_2 = 0.20\\text{ m}$ and at $x_1 = 0.10\\text{ m}$, then subtract:',
-        formula: 'W = U(x_2) - U(x_1)',
+          'Equivalently, subtract stored elastic energy at $x_1$ from stored elastic energy at $x_2$ (notice why $\\frac{1}{2}k(x_2 - x_1)^2 = 1.50\\text{ J}$ would be wrong—it misses the rectangle of height $F_1$ underneath!):',
+        formula: 'W = E_H(x_2) - E_H(x_1) = \\frac{1}{2}k(x_2^2 - x_1^2)',
         equations: [
-          'U(0.20) = 100(0.20)^2 + 300(0.20)^3 = 100(0.04) + 300(0.008) = 4.00 + 2.40 = 6.40\\text{ J}',
-          'U(0.10) = 100(0.10)^2 + 300(0.10)^3 = 100(0.01) + 300(0.001) = 1.00 + 0.30 = 1.30\\text{ J}',
-          'W = 6.40\\text{ J} - 1.30\\text{ J} = 5.10\\text{ J}',
+          'E_H(0.20) = \\frac{1}{2}(300)(0.20)^2 = 6.00\\text{ J}, \\qquad E_H(0.10) = \\frac{1}{2}(300)(0.10)^2 = 1.50\\text{ J}',
+          'W = 6.00\\text{ J} - 1.50\\text{ J} = 4.50\\text{ J} \\;\\checkmark',
         ],
       },
       {
         title: '(b) Block Speed at $x = 0.10\\text{ m}$ via Conservation of Energy',
         explanation:
-          'As the spring expands from $0.20\\text{ m}$ back to $0.10\\text{ m}$, it releases that exact $5.10\\text{ J}$ of stored energy into the $1.0\\text{ kg}$ block’s kinetic energy:',
-        formula: '\\frac{1}{2} m v^2 = \\Delta U = 5.10\\text{ J} \\implies v = \\sqrt{\\frac{2\\Delta U}{m}}',
+          'As the spring expands from $0.20\\text{ m}$ back to $0.10\\text{ m}$, it releases that exact $4.50\\text{ J}$ of stored elastic energy into the $1.0\\text{ kg}$ block’s kinetic energy:',
+        formula: '\\frac{1}{2} m v^2 = \\Delta E_H = 4.50\\text{ J} \\implies v = \\sqrt{\\frac{2\\Delta E_H}{m}}',
         equations: [
-          'v = \\sqrt{\\frac{2(5.10)}{1.0}} = \\sqrt{10.2} = 3.19\\text{ m s}^{-1}',
+          'v = \\sqrt{\\frac{2(4.50\\text{ J})}{1.0\\text{ kg}}} = \\sqrt{9.00} = 3.00\\text{ m s}^{-1}',
         ],
       },
     ],
     finalAnswers: [
-      '(a)\\; W = 5.10\\text{ J}',
-      '(b)\\; v = 3.19\\text{ m s}^{-1}',
+      '(a)\\; W = 4.50\\text{ J}',
+      '(b)\\; v = 3.00\\text{ m s}^{-1}',
     ],
   },
 
@@ -277,7 +276,7 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
       '(a) Find the block’s acceleration down the rough ramp and its speed $v$ at the bottom.',
       '(b) Calculate the horizontal distance $x$ from the table edge to where the block hits the floor.',
     ],
-    hint: 'On an incline, normal force is $N = mg\\cos\\theta$, so $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$. Use the Work–Energy Theorem ($W_{\\text{net}} = \\Delta E_k$) for bottom speed $v$, and integrate $a_y = g$ twice ($H = \\int_0^t g\\tau\\,d\\tau$) for the vertical drop!',
+    hint: 'On an incline, normal force is $N = mg\\cos\\theta$, so $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$. Use the Work–Energy Theorem ($W_{\\text{net}} = \\Delta E_k$) for bottom speed $v$, and use the vertical $v_y$–$t$ triangle area ($H = \\frac{1}{2}t(gt) = \\frac{1}{2}gt^2$) for the drop time!',
     steps: [
       {
         title: '(a) Resolve Incline Forces With Friction to Find Acceleration $a$',
@@ -300,10 +299,10 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(b) Fall Time $t$ via Vertical Integration & Horizontal Range $x = vt$',
+        title: '(b) Fall Time $t$ via Vertical $v_y$–$t$ Triangle Area & Horizontal Range $x = vt$',
         explanation:
-          'Leaving the horizontal table ($v_y(0) = 0$, drop height $H = 1.25\\text{ m}$), integrate downward acceleration $a_y = g$ twice ($v_y = gt$, then triangle area $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$) to get $t$, then multiply by constant horizontal launch speed $v$:',
-        formula: 'v_y(t) = \\int_0^t g\\,d\\tau = gt, \\qquad H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t',
+          'Leaving the horizontal table ($v_y(0) = 0$, drop height $H = 1.25\\text{ m}$), vertical speed grows linearly as $v_y(t) = g t$, so the $v_y$–$t$ triangle area gives $H = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}g t^2$. Solve for $t$, then multiply by constant horizontal launch speed $v$ ($v_x$–$t$ rectangle area):',
+        formula: 'v_y(t) = g t, \\qquad H = \\text{Area}_{\\triangle} = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t',
         visual: 'p8-projectile-split',
         equations: [
           't = \\sqrt{\\frac{2(1.25)}{9.8}} = \\sqrt{0.2551} = 0.5051\\text{ s}',
@@ -338,10 +337,10 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
     hint: 'Find fall time $t = \\sqrt{2H/g}$ first, divide $x/t$ to get required speed $v$, then use $v^2 = 2gL\\sin\\theta$ to isolate $L$.',
     steps: [
       {
-        title: '(a) Work Backward: Find Fall Time $t$ via Vertical Integration & Required Launch Speed $v$',
+        title: '(a) Work Backward: Find Fall Time $t$ via Vertical $v_y$–$t$ Triangle Area & Required Speed $v$',
         explanation:
-          'Vertical drop time depends only on table height $H = 0.80\\text{ m}$ ($v_y(0) = 0$). Integrate $a_y = g$ twice ($v_y = gt$, then triangle area $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$) to get $t$, then divide target range $x = 1.60\\text{ m}$ by $t$:',
-        formula: 'H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t \\implies v = \\frac{x}{t}',
+          'Vertical drop time depends only on table height $H = 0.80\\text{ m}$ ($v_y(0) = 0$). Vertical speed grows linearly as $v_y(t) = g t$, so the $v_y$–$t$ triangle area gives $H = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}g t^2$. Solve for $t$, then divide target range $x = 1.60\\text{ m}$ by $t$:',
+        formula: 'H = \\text{Area}_{\\triangle} = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2} g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}, \\qquad x = v\\,t \\implies v = \\frac{x}{t}',
         visual: 'p8-projectile-split',
         equations: [
           't = \\sqrt{\\frac{2(0.80)}{9.8}} = \\sqrt{0.1633} = 0.4041\\text{ s}',
@@ -443,7 +442,7 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
       '(a) Calculate the exact rope tension $F_{\\max}$ that causes the sled to lift off the snow.',
       '(b) With a steady pull of $F = 50\\text{ N}$ starting from rest, calculate the sled’s acceleration $a$, speed after $3.0\\text{ s}$, and distance traveled in $3.0\\text{ s}$.',
     ],
-    hint: 'For liftoff, set $N = mg - F_{\\max}\\sin 37^\\circ = 0$. For part (b), verify $50\\text{ N} < F_{\\max}$, compute $N$ and $f_k$, then integrate $a$ (or use Impulse $F_{\\text{net}}t = mv$) and take the triangle area under $v(t)$!',
+    hint: 'For liftoff, set $N = mg - F_{\\max}\\sin 37^\\circ = 0$. For part (b), verify $50\\text{ N} < F_{\\max}$, compute $N$ and $f_k$, then find $v(t) = a t$ (via the $a$–$t$ rectangle area or Impulse–Momentum $F_{\\text{net}}t = mv$) and take the triangle area under $v(t)$!',
     steps: [
       {
         title: '(a) Liftoff Pull Force $F_{\\max}$ (Condition: $N = 0$)',
@@ -475,10 +474,10 @@ export const REINFORCEMENT_6_TO_10: ReinforcementProblem[] = [
         ],
       },
       {
-        title: '(b) Final Speed & Distance After $3.0\\text{ s}$ via Integration / $v$–$t$ Triangle Area',
+        title: '(b) Final Speed & Distance After $3.0\\text{ s}$ via Motion Graph Areas',
         explanation:
-          'Starting from rest ($v(0) = 0$) with constant acceleration $a = 7.05\\text{ m s}^{-2}$, integrate $a$ once (equivalently Impulse–Momentum $F_{\\text{net}}t = mv$) to find $v(3.0\\text{ s})$, then integrate $v(t)$ (the area of the $v$–$t$ triangle: $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$) to find distance $s$:',
-        formula: 'v(t) = \\int_0^t a\\,d\\tau = a t, \\qquad s = \\int_0^t v(\\tau)\\,d\\tau = \\frac{1}{2}\\,t\\,v(t)',
+          'Starting from rest ($v(0) = 0$) with constant acceleration $a = 7.05\\text{ m s}^{-2}$, the $a$–$t$ rectangle area (equivalently Impulse–Momentum $F_{\\text{net}}t = mv$) gives $v(3.0\\text{ s}) = a t$. Then the area of the $v$–$t$ right triangle ($\\frac{1}{2}\\times\\text{base}\\times\\text{height}$) gives distance $s$:',
+        formula: 'v(t) = \\text{Area}_{a\\text{–}t} = a t, \\qquad s = \\text{Area}_{\\triangle} = \\frac{1}{2}\\,t\\,v(t)',
         visual: 'p9-motion-graphs',
         equations: [
           'v(3.0) = (7.05\\text{ m s}^{-2})(3.0\\text{ s}) = 21.15\\text{ m s}^{-1} \\approx 21.2\\text{ m s}^{-1}',

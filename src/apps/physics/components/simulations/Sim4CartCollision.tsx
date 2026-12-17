@@ -28,7 +28,7 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
   const t2 = 0.35 + dtCol / 2;
   const vf = -vfMag;
   const aAvg = (vf - vi) / dtCol;
-  const impulse = 0.5 * dtCol * fMax; // ∫F(t)dt for triangular pulse
+  const impulse = 0.5 * dtCol * fMax; // Triangle area under F(t)
   const mass = impulse / Math.abs(vf - vi);
   const eLost = Math.max(0, 0.5 * mass * (vi * vi - vf * vf));
 
@@ -43,7 +43,7 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
     [t1, t2, fMax]
   );
 
-  // Integral of triangular F(t) divided by mass gives exact v(t)
+  // Cumulative area of triangular F(t) divided by mass gives exact v(t)
   const velAt = useCallback(
     (t: number) => {
       if (t <= t1) return vi;
@@ -122,7 +122,7 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
           ctx.fillStyle = c.text;
           ctx.fillText('Force Sensor', 688, trackY - 42);
 
-          // Cart position by integrating velAt from 0.30 to tCurr
+          // Cart position from cumulative area under velAt from 0.30 to tCurr
           let xRel = 0;
           const steps = 60;
           const hStep = (tCurr - 0.30) / steps;
@@ -212,7 +212,7 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
           ctx.arc(vcx, vcy, 4.5, 0, Math.PI * 2);
           ctx.fill();
 
-          // Bottom Right Plot: F(t) with LIVE SHADED IMPULSE INTEGRAL ∫F(t)dt
+          // Bottom Right Plot: F(t) with LIVE SHADED IMPULSE AREA
           const pF: PlotBox = {
             x: 425,
             y: 118,
@@ -222,13 +222,13 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
             xMax: 0.40,
             yMin: 0,
             yMax: Math.max(50, fMax * 1.25),
-            title: 'Force Sensor F(t) — Shaded Area = ∫F(t)dt = |Δp|',
+            title: 'Force Sensor F(t) — Shaded Area = J = |Δp|',
             xLabel: 'Time t (s)',
             yLabel: 'F (N)',
           };
           drawPlotAxes(ctx, pF, c);
 
-          // Shaded integral up to tCurr
+          // Shaded area up to tCurr
           const [fxBase0, fyBase] = mapPoint(pF, 0.30, 0);
           ctx.fillStyle = isDark ? 'rgba(52, 211, 153, 0.28)' : 'rgba(16, 185, 129, 0.24)';
           ctx.beginPath();
@@ -258,7 +258,7 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
           ctx.fillStyle = c.emerald;
           ctx.font = '600 11px JetBrains Mono, monospace';
           ctx.textAlign = 'left';
-          ctx.fillText(`∫F dt = ${impulse.toFixed(2)} N·s`, pF.x + 10, pF.y + 20);
+          ctx.fillText(`Area J = ${impulse.toFixed(2)} N·s`, pF.x + 10, pF.y + 20);
         }
       }
 
@@ -281,7 +281,7 @@ export const Sim4CartCollision: React.FC<Props> = ({ isDark }) => {
       <TelemetryStrip
         items={[
           { label: 'Average Accel a_avg', value: `${aAvg.toFixed(1)} m/s²`, accent: 'amber' },
-          { label: 'Impulse |Δp| = ∫F dt', value: `${impulse.toFixed(2)} N·s`, accent: 'emerald' },
+          { label: 'Impulse |Δp| = Area(F–t)', value: `${impulse.toFixed(2)} N·s`, accent: 'emerald' },
           { label: 'Computed Mass m', value: `${mass.toFixed(2)} kg`, accent: 'indigo' },
           { label: 'Energy Lost |ΔK|', value: `${eLost.toFixed(4)} J`, accent: 'rose' },
         ]}

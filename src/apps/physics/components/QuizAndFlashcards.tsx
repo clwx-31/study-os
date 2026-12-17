@@ -41,10 +41,10 @@ export const QuizAndFlashcards: React.FC<Props> = ({
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Award className="h-5 w-5 text-emerald-500" />
-            Self-Check Quiz & Calculus Flashcards
+            Self-Check Quiz & IB SL Flashcards
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Verify conceptual mastery and rapid-fire integral setups for Problem {problem.id}.
+            Verify conceptual mastery and rapid-fire formula setups for Problem {problem.id}.
           </p>
         </div>
 
@@ -171,7 +171,7 @@ export const QuizAndFlashcards: React.FC<Props> = ({
                   <div className="ml-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/85 dark:bg-slate-950/60 p-4 space-y-2.5">
                     <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
                       <BookOpen className="h-3.5 w-3.5" />
-                      <span>Full Calculus Worked Solution</span>
+                      <span>Full IB SL Worked Solution</span>
                     </div>
                     {q.steps && q.steps.length > 0 ? (
                       <ol className="space-y-2">
@@ -236,7 +236,7 @@ export const QuizAndFlashcards: React.FC<Props> = ({
                         : 'text-indigo-600 dark:text-indigo-400'
                     }
                   >
-                    {isFlipped ? 'Calculus Derivation / Result' : 'Prompt — Click to Flip'}
+                    {isFlipped ? 'IB SL Derivation / Result' : 'Prompt — Click to Flip'}
                   </span>
                   <RotateCw className="h-3.5 w-3.5 text-slate-400 group-hover:text-indigo-500 transition" />
                 </div>

@@ -12,7 +12,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     worksheetTag: 'Mech 1 — Block on Slab Friction',
     ibTopics: ['A.2', 'A.3'],
     ibAlignmentSummary:
-      'IB SL A.2 Momentum Conservation & Friction FBD ($F_f = \\mu_k N$), paired with A.3 Work–Energy Theorem ($W_{\\text{net}} = f_k x_S = \\Delta E_k$)—zero SUVAT needed.',
+      'IB SL A.2 Momentum Conservation & Friction FBD ($F_f = \\mu_k N$), paired with A.3 Work–Energy Theorem ($W_{\\text{net}} = f_k x_S = \\Delta E_k$) to find distance directly.',
     calculusPreview:
       'M_B v_0 = (M_B + M_S)v_f, \\qquad f_k = \\mu_k M_B g, \\qquad f_k x_S = \\frac{1}{2}M_S v_f^2',
     statement:
@@ -217,12 +217,12 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     id: 7,
     slug: 'nonlinear-spring-ax2',
     title: 'Nonlinear Spring $F(x) = Ax^2$',
-    subtitle: 'IB Lab Linearization, Area-Under-Curve Integral & Cart Impact Speed',
+    subtitle: 'IB Lab Linearization, Parabolic $F$–$x$ Area & Cart Impact Speed',
     worksheetTag: 'Mech 2 — Nonlinear Spring Lab',
     ibTopics: ['A.3'],
     ibAlignmentSummary:
-      'IB SL Data Linearization ($F$ vs. $x^2$), gentle power-rule work integral $W = \\int Ax^2\\,dx$ (area under $F$–$x$), and IB SL Energy Conservation.',
-    calculusPreview: 'F(x) = Ax^2 \\implies W = \\int_0^{0.10} Ax^2\\,dx = \\frac{1}{3}A(0.10)^3',
+      'IB SL Data Linearization ($F$ vs. $x^2$), parabolic area under the $F$–$x$ graph ($W = \\frac{1}{3}F_{\\max}x = \\frac{1}{3}Ax^3$), and IB SL Energy Conservation.',
+    calculusPreview: 'F(x) = Ax^2 \\implies W = \\text{Area under } F\\text{–}x = \\frac{1}{3}F_{\\max}x = \\frac{1}{3}A(0.10)^3',
     statement:
       'A nonlinear spring is compressed various distances $x$, and the force $F$ required to compress it is measured for each distance (see data table below). Assume that the magnitude of the force applied by the spring is of the form $F(x) = Ax^2$. The spring is then placed horizontally on a frictionless floor with one end fixed to a wall. A cart of mass $0.50\\text{ kg}$ collides head-on with the free end, compressing it a maximum distance of $0.10\\text{ m}$.',
     givenSummary: [
@@ -304,15 +304,16 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '7e-1',
-            phase: 'Integral Setup',
-            title: 'Area Under Curved $F(x) = Ax^2$ — One Gentle Power-Rule Integral',
+            phase: 'Graph Area',
+            title: 'Area Under Curved $F(x) = Ax^2$ (Parabolic Graph Geometry)',
             explanation:
-              'Work done compressing any spring equals the **area under its $F$–$x$ graph**. Because $F(x) = Ax^2$ curves upward like a parabola (not a straight Hooke’s-law triangle!), you cannot use $\\frac{1}{2}kx^2$. Use the power rule $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1}$ with $n = 2$:',
-            formula: 'W = \\int_{0}^{x_{\\max}} F(x)\\,dx = \\int_{0}^{x_{\\max}} A x^2\\,dx = \\frac{1}{3} A x_{\\max}^3',
+              'Work done compressing any spring equals the **area under its $F$–$x$ graph**. A straight Hooke’s-law line $F = kx$ fills $\\frac{1}{2}$ of its enclosing rectangle ($\\text{Area}_{\\triangle} = \\frac{1}{2}F_{\\max}x = \\frac{1}{2}kx^2$), while the parabola $F(x) = Ax^2$ curves underneath the line and fills **$\\frac{1}{3}$** of the enclosing rectangle of base $x_{\\max}$ and height $F_{\\max} = A x_{\\max}^2$:',
+            formula: 'W = \\text{Area under } F\\text{–}x = \\frac{1}{3}\\times\\text{base}\\times\\text{height} = \\frac{1}{3}\\,x_{\\max}\\,(A x_{\\max}^2) = \\frac{1}{3} A x_{\\max}^3',
             visual: 'p7-nonlinear-area',
             equations: [
-              'W = \\left[\\frac{1}{3}A x^3\\right]_0^{0.10} = \\frac{1}{3}A(0.10)^3 - 0',
+              'W = \\frac{1}{3}\\,x_{\\max}\\,F_{\\max} = \\frac{1}{3}(0.10)\\bigl(A(0.10)^2\\bigr) = \\frac{1}{3}A(0.10)^3',
             ],
+            note: 'Standard geometric result for a parabola $y = Ax^2$ from $0$ to $x$: area $= \\frac{1}{3}\\times\\text{base}\\times\\text{height}$ (compared with $\\frac{1}{2}$ for a straight-line triangle).',
           },
           {
             id: '7e-2',
@@ -365,12 +366,12 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         ],
         correctIndex: 1,
         explanation:
-          'A linear Hooke’s-law graph is a triangle (area $\\frac{1}{2}bh$), whereas a parabola $Ax^2$ has area $\\int_0^x Ax^2\\,dx = \\frac{1}{3}Ax^3$.',
+          'A linear Hooke’s-law graph fills $\\frac{1}{2}$ of the enclosing rectangle (triangle area $\\frac{1}{2}Fx$), whereas a parabola $F = Ax^2$ curves underneath the line and fills $\\frac{1}{3}$ of the enclosing rectangle ($\\frac{1}{3}Fx = \\frac{1}{3}Ax^3$).',
         steps: [
           {
-            label: 'Step 1: Integrate the Power Law',
-            content: 'Area under $F = Ax^2$ from $0$ to $x$:',
-            equation: 'W = \\int_0^x A x^2\\,dx = \\frac{1}{3}Ax^3',
+            label: 'Step 1: Apply Parabolic Area Geometry',
+            content: 'Standard geometric area under the parabola $F = Ax^2$ from $0$ to $x$ is $\\frac{1}{3}\\times\\text{base}\\times\\text{height}$:',
+            equation: 'W = \\frac{1}{3}\\,x\\,(A x^2) = \\frac{1}{3}Ax^3',
           },
         ],
       },
@@ -413,7 +414,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'fc7-1',
         front: 'Area under a nonlinear spring curve $F(x) = Ax^2$',
-        back: 'Use the simple power-rule integral: $\\int_0^x Ax^2\\,dx = \\frac{1}{3}Ax^3$ (never $\\frac{1}{2}kx^2$!).',
+        back: 'Standard parabolic geometry fills $\\frac{1}{3}$ of the enclosing rectangle: $\\frac{1}{3}\\times\\text{base}\\times\\text{height} = \\frac{1}{3}x(Ax^2) = \\frac{1}{3}Ax^3$ (never $\\frac{1}{2}kx^2$!).',
         equation: 'W = U(x) = \\frac{1}{3}Ax^3',
       },
       {
@@ -432,11 +433,11 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     id: 8,
     slug: 'hoop-ramp-projectile',
     title: 'Ramp to Table Edge Projectile',
-    subtitle: 'Incline Dynamics, Energy Conservation & Horizontal Projectile Area Integration',
+    subtitle: 'Incline Dynamics, Energy Conservation & Horizontal Projectile Motion Graphs',
     worksheetTag: 'Mech 3 — Ramp & Table Projectile',
     ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
-      'IB SL A.2 Inclined Plane ($a = g\\sin\\theta$), A.3 Conservation of Energy ($v = \\sqrt{2gL\\sin\\theta}$), and first-principles vertical integration ($H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$).',
+      'IB SL A.2 Inclined Plane ($a = g\\sin\\theta$), A.3 Conservation of Energy ($v = \\sqrt{2gL\\sin\\theta}$), and A.1 Motion Graph Geometry ($v_y$–$t$ triangle area $H = \\frac{1}{2}gt^2$).',
     classNote:
       'Default view follows your class worksheet instruction ("ignore rotating", part (d) omitted). Use the toggle if you want to compare the rolling-hoop extension.',
     calculusPreview:
@@ -494,7 +495,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8b-2',
             phase: 'Concept',
-            title: 'Independent Check via the Work–Energy Theorem ($W = \\int F\\,ds = \\Delta E_k$)',
+            title: 'Independent Check via the Work–Energy Theorem ($W_{\\text{net}} = F_{\\parallel} L = \\Delta E_k$)',
             explanation:
               'The down-ramp net force $F_{\\parallel} = Mg\\sin\\theta$ does work $W = (Mg\\sin\\theta)L$ over distance $L$, giving $(Mg\\sin\\theta)L = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}$!',
             formula: 'W_{\\text{net}} = F_{\\parallel}\\,L = \\Delta E_k',
@@ -511,24 +512,24 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '8c-1',
-            phase: 'Integral Setup',
-            title: 'Step 1 — Find Fall Time $t$ by Integrating Vertical Gravity (Area Under $v_y$–$t$)',
+            phase: 'Graph Area',
+            title: 'Step 1 — Find Fall Time $t$ from the Vertical $v_y$–$t$ Triangle Area',
             explanation:
-              'Leaving the horizontal tabletop, vertical motion starts at $v_y(0) = 0$ with constant downward acceleration $a_y = \\frac{dv_y}{dt} = g$. First integrate acceleration to get vertical velocity $v_y(t) = gt$, then integrate $v_y(t)$ (the area of a triangle of base $t$ and height $gt$) to relate drop height $H$ to fall time $t$:',
-            formula: 'v_y(t) = \\int_0^t g\\,d\\tau = gt, \\qquad H = \\int_0^t v_y(\\tau)\\,d\\tau = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2',
+              'Leaving the horizontal tabletop, vertical motion starts at $v_y(0) = 0$ with constant downward acceleration $a_y = g$. Because the gradient of the $v_y$–$t$ graph is $g$, vertical speed grows linearly as $v_y(t) = g t$, forming a right triangle of base $t$ and height $g t$. Its area equals the vertical drop height $H$:',
+            formula: 'v_y(t) = g t, \\qquad H = \\text{Area}_{\\triangle} = \\frac{1}{2}\\cdot\\text{base}\\cdot\\text{height} = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}g t^2',
             visual: 'p8-projectile-split',
             equations: [
-              'H = \\left[\\frac{1}{2}g\\tau^2\\right]_0^t = \\frac{1}{2}gt^2 \\implies t^2 = \\frac{2H}{g}',
+              'H = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}g t^2 \\implies t^2 = \\frac{2H}{g}',
               't = \\sqrt{\\frac{2H}{g}}',
             ],
           },
           {
             id: '8c-2',
             phase: 'Result',
-            title: 'Step 2 — Integrate Constant Horizontal Velocity ($x = \\int_0^t v\\,d\\tau = vt$)',
+            title: 'Step 2 — Find Horizontal Range from the $v_x$–$t$ Rectangle Area ($x = v\\,t$)',
             explanation:
-              'With no air resistance, horizontal velocity stays constant at $v = \\sqrt{2gL\\sin\\theta}$ ($a_x = 0$). Multiply $v$ and $t$ under a single square root so $g$ cancels cleanly:',
-            formula: 'x = \\int_0^t v\\,d\\tau = v\\,t',
+              'With no air resistance, horizontal velocity stays constant at $v = \\sqrt{2gL\\sin\\theta}$ ($a_x = 0$), so the $v_x$–$t$ graph is a rectangle of width $t$ and height $v$. Multiply $v$ and $t$ under a single square root so $g$ cancels cleanly:',
+            formula: 'x = \\text{Area}_{\\text{rect}} = v\\,t',
             equations: [
               'x = \\sqrt{2gL\\sin\\theta}\\cdot\\sqrt{\\frac{2H}{g}} = \\sqrt{\\frac{4gHL\\sin\\theta}{g}}',
               'x = \\sqrt{4HL\\sin\\theta} = 2\\sqrt{HL\\sin\\theta}',
@@ -549,14 +550,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8ra-1',
             phase: 'Principle',
-            title: 'Energy Split for a Rolling Hoop ($I = MR^2$), Then Differentiate $\\frac{d}{dt}$',
+            title: 'Combine Newton’s 2nd Law Down the Ramp with Rolling Torque ($\\tau = I\\alpha$)',
             explanation:
-              'For a thin hoop rolling without slipping ($\\omega = v/R$), gravitational energy after traveling distance $s$ down the ramp ($h = s\\sin\\theta$) splits equally into translational and rotational kinetic energy. Differentiate $Mg(s\\sin\\theta) = Mv^2$ with respect to time ($\\frac{ds}{dt} = v, \\frac{dv}{dt} = a$) to read off acceleration directly:',
-            formula: 'M g(s\\sin\\theta) = \\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2 \\qquad \\text{with } I = MR^2,\\; \\omega = \\frac{v}{R}',
+              'Static friction $f_s$ acts up the ramp to spin the thin hoop ($I = MR^2$) without slipping ($\\alpha = a/R$). Write Newton’s 2nd Law for translation down the ramp and torque about the hoop’s center, then substitute $f_s = Ma$ to isolate $a$:',
+            formula: 'Mg\\sin\\theta - f_s = M a, \\qquad \\tau = f_s R = I\\alpha = (M R^2)\\!\\left(\\frac{a}{R}\\right)',
             visual: 'p8-ramp-fbd',
             equations: [
-              'Mg(s\\sin\\theta) = \\frac{1}{2}Mv^2 + \\frac{1}{2}(MR^2)\\left(\\frac{v}{R}\\right)^2 = Mv^2 \\implies v^2 = (g\\sin\\theta)\\,s',
-              '\\frac{d}{dt}\\bigl(v^2\\bigr) = \\frac{d}{dt}\\bigl(g\\sin\\theta\\cdot s\\bigr) \\implies 2v\\,a = (g\\sin\\theta)\\,v \\implies a = \\frac{1}{2}g\\sin\\theta',
+              'f_s R = (M R^2)\\!\\left(\\frac{a}{R}\\right) = M R a \\implies f_s = M a',
+              'M g\\sin\\theta - M a = M a \\implies 2 M a = M g\\sin\\theta \\implies a = \\frac{1}{2}g\\sin\\theta',
             ],
           },
         ],
@@ -570,10 +571,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
           {
             id: '8rb-1',
             phase: 'Evaluation',
-            title: 'Evaluate at Bottom of Ramp ($s = L$)',
-            explanation: 'Plug $s = L$ into $v^2 = (g\\sin\\theta)s$ and take the square root:',
-            formula: 'M g L\\sin\\theta = M v^2',
-            equations: ['v^2 = gL\\sin\\theta \\implies v = \\sqrt{gL\\sin\\theta}'],
+            title: 'Split Gravitational Energy Equally into Translation and Rotation ($I = MR^2$)',
+            explanation:
+              'For a thin hoop rolling without slipping ($\\omega = v/R$), gravitational potential energy $Mg(L\\sin\\theta)$ at the top splits equally between translational and rotational kinetic energy at the bottom:',
+            formula: 'M g L\\sin\\theta = \\frac{1}{2}M v^2 + \\frac{1}{2}I\\omega^2 \\qquad \\text{with } I = MR^2,\\; \\omega = \\frac{v}{R}',
+            equations: [
+              'M g L\\sin\\theta = \\frac{1}{2}M v^2 + \\frac{1}{2}(MR^2)\\!\\left(\\frac{v}{R}\\right)^2 = M v^2',
+              'v^2 = gL\\sin\\theta \\implies v = \\sqrt{gL\\sin\\theta}',
+            ],
           },
         ],
         finalAnswer: 'v = \\sqrt{gL\\sin\\theta}',
@@ -643,21 +648,21 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'q8-3',
         question:
-          'How do you derive the vertical fall time $t$ from a horizontal tabletop of height $H$ from first principles (without memorizing formulas)?',
+          'How do you derive the vertical fall time $t$ from a horizontal tabletop of height $H$ using motion graphs?',
         options: [
-          'Integrate $a_y = g$ twice ($v_y = gt$, then triangle area $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$)',
+          'Use the $v_y$–$t$ triangle area: $v_y(t) = gt$ gives $H = \\frac{1}{2}\\,t\\,(gt) = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$',
           'Set $H = vt$',
           'Set $v = gH$',
           'Set $t = H/g$',
         ],
         correctIndex: 0,
         explanation:
-          'Vertical and horizontal motions are independent. Starting with $v_y(0) = 0$, integrating $a_y = g$ gives $v_y(t) = gt$, and the area under the $v_y$–$t$ triangle is $H = \\frac{1}{2}(t)(gt) = \\frac{1}{2}gt^2$.',
+          'Vertical and horizontal motions are independent. Starting from rest ($v_y(0) = 0$) with constant slope $a_y = g$, vertical speed grows linearly as $v_y(t) = gt$, and the area under the $v_y$–$t$ right triangle is $H = \\frac{1}{2}(t)(gt) = \\frac{1}{2}gt^2$.',
         steps: [
           {
-            label: 'Step 1: Integrate $a_y = g$ Twice (Area Under $v_y$–$t$ Triangle)',
-            content: 'With $v_y(0) = 0$, $v_y(\\tau) = g\\tau$, so vertical drop $H$ equals the triangle area:',
-            equation: 'H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
+            label: 'Step 1: Compute the Area Under the $v_y$–$t$ Triangle',
+            content: 'With $v_y(0) = 0$ and constant downward acceleration $g$, the $v_y$–$t$ graph is a triangle of base $t$ and height $gt$:',
+            equation: 'H = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
           },
         ],
       },
@@ -665,8 +670,8 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     flashcards: [
       {
         id: 'fc8-1',
-        front: 'Two-step Zero-SUVAT solution for the Ramp → Table Edge Projectile (Problem 8)',
-        back: '1) Ramp speed from Energy Conservation ($MgL\\sin\\theta = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}$). 2) Fall time from vertical integration ($H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$). Multiply $x = vt$.',
+        front: 'Two-step Energy + Graph-Area solution for the Ramp → Table Edge Projectile (Problem 8)',
+        back: '1) Ramp speed from Energy Conservation ($MgL\\sin\\theta = \\frac{1}{2}Mv^2 \\implies v = \\sqrt{2gL\\sin\\theta}$). 2) Fall time from the vertical $v_y$–$t$ triangle area ($H = \\frac{1}{2}t(gt) = \\frac{1}{2}gt^2 \\implies t = \\sqrt{2H/g}$). Multiply by $v$ for the $v_x$–$t$ rectangle area $x = vt$.',
         equation: 'x = 2\\sqrt{HL\\sin\\theta}',
       },
       {
@@ -689,7 +694,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
     worksheetTag: 'Mech 1 — Angled Pull & Liftoff',
     ibTopics: ['A.1', 'A.2'],
     ibAlignmentSummary:
-      'IB SL A.2 Force Components, Normal Force & Friction ($F_f = \\mu_k N$), Liftoff Threshold ($N = 0$), and A.1 Motion Graphs via direct integration ($v = \\int a_1\\,dt$, $x = \\int v\\,dt$).',
+      'IB SL A.2 Force Components, Normal Force & Friction ($F_f = \\mu_k N$), Liftoff Threshold ($N = 0$), and A.1 Motion Graph Geometry ($a$–$t$ rectangle area for $v(t)$, $v$–$t$ triangle area for $x(t)$).',
     calculusPreview:
       'N = mg - F_1\\sin\\theta, \\qquad \\mu_k = \\frac{F_1\\cos\\theta - ma_1}{mg - F_1\\sin\\theta}, \\qquad F_{\\max} = \\frac{mg}{\\sin\\theta}',
     statement:
@@ -777,14 +782,14 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         steps: [
           {
             id: '9d-1',
-            phase: 'Integral Setup',
-            title: 'Integrate Constant Acceleration $a_1$ Twice (Rectangle & Triangle Graph Areas)',
+            phase: 'Graph Area',
+            title: 'Find $v(t)$ and $x(t)$ from Motion Graph Areas (Rectangle & Triangle)',
             explanation:
-              'Starting from rest ($v(0) = 0$) at $x(0) = 0$, integrate constant acceleration $a_1$ once to get speed $v(t)$ (area under the constant $a$–$t$ rectangle), then integrate $v(t)$ once more to get displacement $x(t)$ (area under the $v$–$t$ triangle):',
-            formula: 'v(t) = \\int_0^t a_1\\,d\\tau, \\qquad x(t) = \\int_0^t v(\\tau)\\,d\\tau',
+              'Starting from rest ($v(0) = 0$) at $x(0) = 0$ with constant acceleration $a_1$, the area of the $a$–$t$ rectangle of base $t$ and height $a_1$ gives speed $v(t) = a_1 t$. That straight line forms a right triangle of base $t$ and height $a_1 t$ on the $v$–$t$ graph, whose area gives displacement $x(t)$:',
+            formula: 'v(t) = \\text{Area}_{\\text{rect}} = a_1 t, \\qquad x(t) = \\text{Area}_{\\triangle} = \\frac{1}{2}\\cdot\\text{base}\\cdot\\text{height} = \\frac{1}{2}\\,t\\,(a_1 t) = \\frac{1}{2}a_1 t^2',
             equations: [
-              'v(t) = \\int_0^t a_1\\,d\\tau = a_1 t \\quad (\\text{straight line through origin, gradient } a_1)',
-              'x(t) = \\int_0^t a_1\\tau\\,d\\tau = \\frac{1}{2}a_1 t^2 \\quad (\\text{upward parabola, flat tangent at } t = 0)',
+              'v(t) = a_1 t \\quad (\\text{straight line through origin, gradient } a_1)',
+              'x(t) = \\frac{1}{2}\\,t\\,(a_1 t) = \\frac{1}{2}a_1 t^2 \\quad (\\text{upward parabola, flat tangent at } t = 0)',
             ],
           },
           {
@@ -792,7 +797,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
             phase: 'Diagram',
             title: 'Sketches of $v(t)$ and $x(t)$',
             explanation:
-              'Notice the exact derivative/area link: the gradient of $x(t)$ is $\\frac{dx}{dt} = a_1 t = v(t)$ (starts at $0$ and gets steeper), and the triangle area under $v(t)$ is $\\frac{1}{2}(\\text{base } t)(\\text{height } a_1 t) = \\frac{1}{2}a_1 t^2 = x(t)$!',
+              'Notice the exact gradient–area link on IB SL motion graphs: the gradient (slope) of $x(t)$ is instantaneous velocity $v(t) = a_1 t$ (starts flat at $0$ and gets steeper), the gradient of $v(t)$ is constant acceleration $a_1$, and the triangle area under $v(t)$ is $\\frac{1}{2}(\\text{base } t)(\\text{height } a_1 t) = \\frac{1}{2}a_1 t^2 = x(t)$!',
             diagramType: 'sketch-p9',
           },
         ],
@@ -859,7 +864,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
         options: ['$a_1$', 'Zero (horizontal tangent, since initial velocity $u = 0$)', '$\\frac{1}{2}a_1$', 'Undefined'],
         correctIndex: 1,
         explanation:
-          'The gradient of an $x$–$t$ graph is velocity $v = dx/dt$. Since the block starts from rest ($v(0) = 0$), the curve leaves the origin horizontally!',
+          'The gradient (slope) of an $x$–$t$ graph is instantaneous velocity $v$. Since the block starts from rest ($v(0) = 0$), the curve leaves the origin horizontally!',
         steps: [
           {
             label: 'Step 1: Gradient of $x(t)$ Equals Velocity $v(t)$',
@@ -892,7 +897,7 @@ export const PROBLEMS_6_TO_10: ProblemData[] = [
       {
         id: 'fc9-2',
         front: 'Shape of $v(t)$ and $x(t)$ for constant acceleration $a_1$ from rest',
-        back: 'Integrate $a_1$ twice from rest: $v(t) = \\int_0^t a_1\\,d\\tau = a_1 t$ (straight line of slope $a_1$) and $x(t) = \\int_0^t a_1\\tau\\,d\\tau = \\frac{1}{2}a_1 t^2$ (triangle area, upward parabola starting flat).',
+        back: 'From rest with constant acceleration $a_1$: the $a$–$t$ rectangle area gives $v(t) = a_1 t$ (straight line of gradient $a_1$), and the $v$–$t$ triangle area gives $x(t) = \\frac{1}{2}t(a_1 t) = \\frac{1}{2}a_1 t^2$ (upward parabola starting flat).',
         equation: 'v(t) = a_1 t, \\qquad x(t) = \\frac{1}{2}a_1 t^2',
       },
     ],

@@ -106,7 +106,7 @@ export const Sim8RampProjectile: React.FC<Props> = ({
               st.trail = [{ x: 0, y: H }];
             }
           } else if (st.phase === 'air') {
-            // Exact integration of dv_y/dt = -g, dy/dt = v_y
+            // Exact parabolic vertical fall y(t) = H - 0.5*g*t^2 and v_y = -g*t
             st.vy -= G * h;
             st.yAir += st.vy * h;
             st.xAir += st.vx * h;
@@ -269,7 +269,7 @@ export const Sim8RampProjectile: React.FC<Props> = ({
             drawArrow(ctx, objX, objY, objX, objY - st.vy * 12, c.rose, 2, 'v_y', [6, 2]);
           }
 
-          // Right plot: Vertical Projectile Integral y(t) = H − ½gt²
+          // Right plot: Vertical Projectile Fall y(t) = H − ½gt²
           const pY: PlotBox = {
             x: 525,
             y: 38,
@@ -279,7 +279,7 @@ export const Sim8RampProjectile: React.FC<Props> = ({
             xMax: Math.max(0.8, tFall * 1.15),
             yMin: 0,
             yMax: Math.max(1.8, H * 1.15),
-            title: 'Vertical Fall y(t) = H + ∫(−gt′)dt′',
+            title: 'Vertical Fall y(t) = H − ½gt² (v_y–t Triangle Area)',
             xLabel: 'Air Time t (s)',
             yLabel: 'Height y (m)',
           };

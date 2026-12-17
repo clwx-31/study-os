@@ -557,7 +557,7 @@ const DiagramP4: React.FC = () => {
   const velAt = (time: number) => {
     if (time <= 0.33) return 0.22;
     if (time >= 0.37) return -0.18;
-    // Integrate triangle pulse: impulse ratio in [0, 1]
+    // Cumulative triangle area fraction in [0, 1]
     const u = (time - 0.33) / 0.04;
     const areaFrac = u <= 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
     return 0.22 - 0.4 * areaFrac;
@@ -641,7 +641,7 @@ const DiagramP4: React.FC = () => {
 
       <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 text-xs text-slate-700 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-300">
         <MathInline
-          tex={`v(${t.toFixed(3)}) = ${vNow >= 0 ? '+' : ''}${vNow.toFixed(2)}\\text{ m s}^{-1}, \\quad F = ${fNow.toFixed(1)}\\text{ N}, \\quad |J| = \\int_{0.33}^{0.37} F\\,dt = 0.80\\text{ N s}`}
+          tex={`v(${t.toFixed(3)}) = ${vNow >= 0 ? '+' : ''}${vNow.toFixed(2)}\\text{ m s}^{-1}, \\quad F = ${fNow.toFixed(1)}\\text{ N}, \\quad |J| = \\text{Area}_{\\triangle} = 0.80\\text{ N s}`}
         />
       </div>
     </div>
@@ -878,7 +878,7 @@ const DiagramP6: React.FC = () => {
 };
 
 // ============================================================================
-// P7: Nonlinear Spring F(x) = Ax^2 — Live Curve + Area Integral + Cart
+// P7: Nonlinear Spring F(x) = Ax^2 — Live Curve + Shaded Area + Cart
 // ============================================================================
 const DiagramP7: React.FC = () => {
   const [xMax, setXMax] = useState(0.1);
@@ -908,7 +908,7 @@ const DiagramP7: React.FC = () => {
         <line x1="52" y1="22" x2="52" y2="168" stroke="currentColor" strokeOpacity="0.35" />
         <line x1="52" y1="166" x2="396" y2="166" stroke="currentColor" strokeOpacity="0.35" />
 
-        {/* Shaded cubic work integral */}
+        {/* Shaded parabolic work area */}
         <polygon points={areaPts} fill="rgba(99,102,241,0.22)" />
         {/* Curve F = 1700 x^2 */}
         <polyline fill="none" stroke="#6366f1" strokeWidth="2.4" points={curvePts} />
@@ -936,7 +936,7 @@ const DiagramP7: React.FC = () => {
 
       <div className="flex items-center gap-3 text-xs">
         <span className="font-mono text-slate-500 dark:text-slate-400">
-          Integrate to <MathInline tex="x_{\max}" />
+          Compress to <MathInline tex="x_{\max}" />
         </span>
         <input
           type="range"
@@ -954,7 +954,7 @@ const DiagramP7: React.FC = () => {
 
       <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 text-xs text-slate-700 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-300">
         <MathInline
-          tex={`U(${xMax.toFixed(2)}) = \\int_0^{${xMax.toFixed(2)}} Ax^2\\,dx = \\frac{1}{3}A x^3 \\approx ${work.toFixed(2)}\\text{ J}`}
+          tex={`U(${xMax.toFixed(2)}) = \\text{Area under } F\\text{–}x = \\frac{1}{3}A x^3 \\approx ${work.toFixed(2)}\\text{ J}`}
         />
       </div>
     </div>

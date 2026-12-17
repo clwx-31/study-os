@@ -220,7 +220,7 @@ export const Sim6BlockOnSlab: React.FC<Props> = ({ isDark }) => {
             ctx.stroke();
           }
 
-          // Bottom Right Plot: Force f_k vs Slab Displacement x_S (Shaded Work Integral W_f = ∫f_k dx)
+          // Bottom Right Plot: Force f_k vs Slab Displacement x_S (Shaded Work Area W_f = f_k x_S)
           const pW: PlotBox = {
             x: 428,
             y: 168,
@@ -230,7 +230,7 @@ export const Sim6BlockOnSlab: React.FC<Props> = ({ isDark }) => {
             xMax: Math.max(0.8, xSStop * 1.35),
             yMin: 0,
             yMax: Math.max(1.5, fk * 1.5),
-            title: 'Work on Slab: W_f = ∫₀^{x_S} f_k dx',
+            title: 'Work on Slab: W_f = f_k · x_S (Area)',
             xLabel: 'Slab Displacement x_S (m)',
             yLabel: 'f_k (N)',
           };
@@ -250,7 +250,7 @@ export const Sim6BlockOnSlab: React.FC<Props> = ({ isDark }) => {
 
           ctx.fillStyle = c.amber;
           ctx.font = '600 10.5px JetBrains Mono, monospace';
-          ctx.fillText(`∫f_k dx = ${(fk * xActive).toFixed(3)} J (max ${WfSlab.toFixed(3)} J)`, pW.x + 8, pW.y + 18);
+          ctx.fillText(`W_f = f_k·x_S = ${(fk * xActive).toFixed(3)} J (max ${WfSlab.toFixed(3)} J)`, pW.x + 8, pW.y + 18);
         }
       }
 
@@ -275,7 +275,7 @@ export const Sim6BlockOnSlab: React.FC<Props> = ({ isDark }) => {
           { label: 'Common Speed v_f', value: `${vf.toFixed(3)} m/s`, accent: 'emerald' },
           { label: 'Friction Force f_k', value: `${fk.toFixed(2)} N`, accent: 'amber' },
           { label: 'Slab Distance x_S', value: `${xSStop.toFixed(3)} m`, accent: 'indigo' },
-          { label: 'Work W_f = ∫f_k dx', value: `${WfSlab.toFixed(3)} J`, accent: 'sky' },
+          { label: 'Work W_f = f_k · x_S', value: `${WfSlab.toFixed(3)} J`, accent: 'sky' },
         ]}
       />
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-slate-950">

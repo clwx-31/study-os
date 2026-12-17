@@ -12,8 +12,8 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     worksheetTag: 'Mech 1 — Dart & Block (Parts a–d)',
     ibTopics: ['A.1', 'A.2', 'A.3'],
     ibAlignmentSummary:
-      'IB SL A.2 Conservation of Momentum & Circular Motion ($F_c = mv^2/\\ell$), A.3 Conservation of Mechanical Energy ($E_k \\to E_p$), plus gentle calculus for linear drag $F = -bv$ in Part (d).',
-    extensionBadge: 'Gentle Calculus Step in Part (d)',
+      'IB SL A.2 Conservation of Momentum, Circular Motion ($F_c = mv^2/\\ell$), & Impulse–Momentum for linear drag $F = -bv$ in Part (d), plus A.3 Conservation of Mechanical Energy ($E_k \\to E_p$).',
+    extensionBadge: 'Impulse–Momentum Drag Method in Part (d)',
     calculusPreview:
       'mv_0 = (m+M_0)v_f, \\qquad T = (m+M_0)g(3 - 2\\cos\\theta_{\\max}), \\qquad x_{\\max} = \\frac{mv_0}{b}',
     statement:
@@ -146,12 +146,12 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Concept',
             title: 'Method A (Simplest IB Lab): Horizontal Projectile Launch',
             explanation:
-              'Fire the dart horizontally from a measured tabletop height $H$ above the floor (using the **meter stick**) and measure the horizontal landing range $R$ on the floor. Vertically, starting from $v_y(0) = 0$ with $a_y = g$, integrate $v_y(t) = \\int_0^t g\\,d\\tau = gt$ and take the triangle area under $v_y(t)$ to find drop time $t$; horizontally, $a_x = 0$ so $R = v_0 t$. No stopwatch reaction-time error!',
-            formula: 'v_y(t) = \\int_0^t g\\,d\\tau = gt, \\qquad H = \\int_0^t v_y(\\tau)\\,d\\tau = \\frac{1}{2}gt^2, \\qquad R = \\int_0^t v_0\\,d\\tau = v_0 t',
+              'Fire the dart horizontally from a measured tabletop height $H$ above the floor (using the **meter stick**) and measure the horizontal landing range $R$ on the floor. Vertically, starting from $v_y(0) = 0$ with constant acceleration $a_y = g$, the $a_y$–$t$ rectangle area gives $v_y(t) = g t$, forming a right triangle of base $t$ and height $g t$ on the $v_y$–$t$ graph whose area equals drop height $H$. Horizontally, $a_x = 0$, so the $v_x$–$t$ rectangle area gives $R = v_0 t$. No stopwatch reaction-time error!',
+            formula: 'v_y(t) = g t, \\qquad H = \\text{Area}_{\\triangle} = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}g t^2, \\qquad R = \\text{Area}_{\\text{rect}} = v_0\\,t',
             visual: 'p8-projectile-split',
             equations: [
-              '\\text{Vertical area integral: } \\quad H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
-              '\\text{Horizontal } (a_x = 0): \\quad R = v_0 t \\implies v_0 = \\frac{R}{t} = R\\sqrt{\\frac{g}{2H}}',
+              '\\text{Vertical } v_y\\text{–}t \\text{ triangle area: } \\quad H = \\frac{1}{2}\\,t\\,(g t) = \\frac{1}{2}g t^2 \\implies t = \\sqrt{\\frac{2H}{g}}',
+              '\\text{Horizontal } v_x\\text{–}t \\text{ rectangle area: } \\quad R = v_0 t \\implies v_0 = \\frac{R}{t} = R\\sqrt{\\frac{g}{2H}}',
             ],
           },
           {
@@ -187,37 +187,40 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '1d-1',
             phase: 'Principle',
-            title: 'Start with Newton’s Second Law ($F = ma = m\\,dv/dt$)',
+            title: 'Relate Average Drag Force to Average Speed ($F_{\\text{avg}} = -b\\,v_{\\text{avg}}$)',
             explanation:
-              'Because the retarding force $F = -bv$ shrinks continuously as the dart slows down, acceleration $a = -\\frac{b}{m}v$ is **not constant**. Substitute $a = \\frac{dv}{dt}$ and $v = \\frac{dx}{dt}$ directly into Newton’s Second Law:',
-            formula: 'F_{\\text{net}} = m a \\qquad \\text{with } a = \\frac{dv}{dt} \\text{ and } v = \\frac{dx}{dt}',
+              'Because the retarding force $F = -bv$ is directly proportional to velocity $v$ at every instant, the average drag force over any time interval $\\Delta t$ is strictly proportional to the average speed $v_{\\text{avg}}$:',
+            formula: 'F(t) = -b\\,v(t) \\implies F_{\\text{avg}} = -b\\,v_{\\text{avg}}',
             visual: 'p2-linear-drag',
             equations: [
-              'm\\frac{dv}{dt} = -b\\,v',
-              'm\\frac{dv}{dt} = -b\\frac{dx}{dt}',
+              'F_{\\text{avg}} = -b\\,v_{\\text{avg}}',
+              '\\Delta x = v_{\\text{avg}}\\,\\Delta t',
             ],
           },
           {
             id: '1d-2',
-            phase: 'Integral Setup',
-            title: 'Cancel $dt$ — Tiny Changes in Speed and Position Are Proportional',
+            phase: 'Graph Area',
+            title: 'Apply Impulse–Momentum ($J = F_{\\text{avg}}\\,\\Delta t = \\Delta p$) and Recognize $\\Delta x = v_{\\text{avg}}\\,\\Delta t$',
             explanation:
-              'Both sides are derivatives with respect to time $t$. Multiplying through by $dt$ eliminates time completely and relates each tiny speed drop $dv$ directly to each tiny step forward $dx$:',
-            formula: 'm\\,dv = -b\\,dx',
-            equations: ['\\int_{v_i}^{v_f} m\\,dv = \\int_{x_i}^{x_f} (-b)\\,dx'],
-            note: 'No messy exponentials or logarithms needed—just add up all tiny changes from entry to stop!',
+              'By the IB SL Impulse–Momentum Theorem, the impulse $J = F_{\\text{avg}}\\,\\Delta t$ (area under the $F$–$t$ graph) equals the dart’s change in momentum $m(v_f - v_i)$. Substitute $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$ and group $v_{\\text{avg}}\\,\\Delta t = \\Delta x$:',
+            formula: 'J = F_{\\text{avg}}\\,\\Delta t = \\Delta p = m(v_f - v_i)',
+            equations: [
+              '(-b\\,v_{\\text{avg}})\\,\\Delta t = m(v_f - v_i)',
+              '-b(v_{\\text{avg}}\\,\\Delta t) = m(v_f - v_i)',
+              '-b\\,\\Delta x = m(v_f - v_i)',
+            ],
+            note: 'Notice how $\\Delta t$ vanishes completely because $v_{\\text{avg}}\\,\\Delta t$ is the exact total displacement $\\Delta x$!',
           },
           {
             id: '1d-3',
             phase: 'Evaluation',
-            title: 'Evaluate the Definite Integrals from Entry to Stop',
+            title: 'Substitute Entry Speed ($v_i = v_0$) and Full-Stop Speed ($v_f = 0$)',
             explanation:
-              'Plug in the boundary limits: at entry, $x_i = 0$ and $v_i = v_0$; at full stop, $x_f = x_{\\max}$ and $v_f = 0$. Since $m$ and $b$ are constants, pull them outside the integrals:',
-            formula: '\\int_{a}^{b} du = b - a',
+              'Plug in the start and end states of the dart: at entry, $x_i = 0$ and $v_i = v_0$; at full stop, $x_f = x_{\\max}$ (so $\\Delta x = x_{\\max}$) and $v_f = 0$:',
+            formula: '-b\\,\\Delta x = m(v_f - v_i) \\implies \\Delta x = \\frac{m(v_i - v_f)}{b}',
             equations: [
-              'm\\int_{v_0}^{0} dv = -b\\int_{0}^{x_{\\max}} dx',
-              'm(0 - v_0) = -b(x_{\\max} - 0)',
-              '-m v_0 = -b\\,x_{\\max}',
+              '-b\\,x_{\\max} = m(0 - v_0)',
+              '-b\\,x_{\\max} = -m v_0',
             ],
           },
           {
@@ -322,15 +325,15 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         ],
         correctIndex: 1,
         explanation:
-          'From $m\\,dv = -b\\,dx$, stopping distance is $x_{\\max} = mv_0/b$, which is directly proportional to $v_0$ (unlike constant friction where $x \\propto v_0^2$).',
+          'From Impulse–Momentum with $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$, we obtain $-b\\,\\Delta x = m(v_f - v_i) \\implies x_{\\max} = mv_0/b$, which is directly proportional to $v_0$ (unlike constant friction where $x \\propto v_0^2$).',
         steps: [
           {
-            label: 'Step 1: Relate $dv$ and $dx$',
-            content: 'From $m\\frac{dv}{dt} = -b\\frac{dx}{dt}$, cancel $dt$ to get $m\\,dv = -b\\,dx$.',
+            label: 'Step 1: Apply Impulse–Momentum with Average Speed',
+            content: 'Substitute $F_{\\text{avg}} = -b\\,v_{\\text{avg}}$ and $v_{\\text{avg}}\\,\\Delta t = x_{\\max}$ into $F_{\\text{avg}}\\,\\Delta t = m(0 - v_0)$ to get $-b\\,x_{\\max} = -mv_0$.',
           },
           {
             label: 'Step 2: Solve for Stopping Distance',
-            content: 'Summing from $v_0$ to $0$ gives $x_{\\max} = \\frac{mv_0}{b}$, which scales linearly with $v_0$.',
+            content: 'Dividing by $-b$ gives $x_{\\max} = \\frac{mv_0}{b}$, which scales linearly with $v_0$:',
             equation: 'x_{\\max}(2v_0) = \\frac{m(2v_0)}{b} = 2x_{\\max}',
           },
         ],
@@ -352,7 +355,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
       {
         id: 'fc1-3',
         front: 'Dart stopping distance for linear viscous drag $F = -bv$ (Part d)',
-        back: 'Write $m\\frac{dv}{dt} = -b\\frac{dx}{dt} \\implies m\\,dv = -b\\,dx$, then sum from $v_0$ to $0$.',
+        back: 'Use Impulse–Momentum with average speed: $(-b\\,v_{\\text{avg}})\\Delta t = m(0 - v_0) \\implies -b\\,x_{\\max} = -mv_0$.',
         equation: 'x_{\\max} = \\frac{mv_0}{b}',
       },
     ],
@@ -553,7 +556,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     ibAlignmentSummary:
       'IB SL A.2 Forces, Air Resistance & Terminal Velocity ($F_{\\text{net}} = 0$), A.3 Conservation of Energy with Drag Dissipation.',
     calculusPreview:
-      'm\\frac{dv}{dt} = mg - bv^2, \\qquad v_t = \\sqrt{\\frac{mg}{b}}, \\qquad E_{\\text{diss}} = mgh - \\frac{1}{2}mv_t^2',
+      'ma = mg - bv^2, \\qquad v_t = \\sqrt{\\frac{mg}{b}}, \\qquad E_{\\text{diss}} = mgh - \\frac{1}{2}mv_t^2',
     statement:
       'A rubber ball of mass $m$ is dropped from a cliff. As the ball falls, it is subject to air drag (a resistive force caused by the air). The drag force on the ball has magnitude $bv^2$, where $b$ is a constant drag coefficient and $v$ is the instantaneous speed of the ball. The drag coefficient $b$ is directly proportional to the cross-sectional area of the ball and the density of the air and does not depend on the mass of the ball. As the ball falls, its speed approaches a constant value called the terminal speed.',
     givenSummary: [
@@ -611,22 +614,34 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         id: 'c',
         label: '(c)',
         prompt:
-          'Write, but do NOT solve, a differential equation for the instantaneous speed $v$ of the ball in terms of time $t$, the given quantities, and fundamental constants.',
+          'Write Newton’s Second Law equation relating the ball’s instantaneous acceleration $a$ to its speed $v$, and evaluate $a$ at release ($v = 0$) and at half terminal speed ($v = \\frac{1}{2}v_t$).',
         steps: [
           {
             id: '3c-1',
             phase: 'Principle',
-            title: 'Substitute $a = \\frac{dv}{dt}$ into Newton’s Second Law',
+            title: 'Relate Instantaneous Acceleration $a$ to Speed $v$ via Newton’s Second Law',
             explanation:
-              'Acceleration is the time rate of change of velocity, $a = \\frac{dv}{dt}$. Replace $a$ in $ma = mg - bv^2$ to form the differential equation (the question says **do NOT solve**—stop here!):',
-            formula: 'F_{\\text{net}} = m a = m\\frac{dv}{dt}',
+              'Take downward as positive. Downward weight $+mg$ minus upward quadratic drag $-bv^2$ equals $ma$. Divide through by $m$ to express $a$ directly as a function of speed $v$:',
+            formula: 'F_{\\text{net}} = m a \\implies m a = mg - bv^2',
             equations: [
-              'm\\frac{dv}{dt} = mg - bv^2',
-              '\\text{or equivalently: } \\quad \\frac{dv}{dt} = g - \\frac{b}{m}v^2',
+              'm a = mg - bv^2',
+              'a = g - \\frac{b}{m}v^2',
+            ],
+          },
+          {
+            id: '3c-2',
+            phase: 'Evaluation',
+            title: 'Evaluate $a$ at Release ($v = 0$) and at Half Terminal Speed ($v = \\frac{1}{2}v_t$)',
+            explanation:
+              'At release ($v = 0$), drag is zero so $a = g$. At terminal speed $v_t$, drag balances weight ($b v_t^2 = mg$), so at $v = \\frac{1}{2}v_t$ the drag force is $b\\left(\\frac{1}{2}v_t\\right)^2 = \\frac{1}{4}b v_t^2 = \\frac{1}{4}mg$, leaving $a = \\frac{3}{4}g$:',
+            formula: 'b v_t^2 = mg \\implies b\\!\\left(\\frac{1}{2}v_t\\right)^2 = \\frac{1}{4}mg',
+            equations: [
+              '\\text{At } v = 0: \\quad a = g - \\frac{b}{m}(0)^2 = g',
+              '\\text{At } v = \\frac{1}{2}v_t: \\quad m a = mg - \\frac{1}{4}mg = \\frac{3}{4}mg \\implies a = \\frac{3}{4}g',
             ],
           },
         ],
-        finalAnswer: 'm\\frac{dv}{dt} = mg - bv^2',
+        finalAnswer: 'a = g - \\frac{b}{m}v^2; \\qquad a(0) = g, \\qquad a\\!\\left(\\tfrac{1}{2}v_t\\right) = \\tfrac{3}{4}g',
       },
       {
         id: 'd',
@@ -639,7 +654,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             phase: 'Principle',
             title: 'Set Net Force and Acceleration Equal to Zero at Terminal Speed',
             explanation:
-              'At terminal speed $v = v_t$, velocity stops changing ($a = \\frac{dv}{dt} = 0$). That means upward quadratic drag has grown until it exactly balances downward weight:',
+              'At terminal speed $v = v_t$, velocity becomes constant so acceleration drops to zero ($a = 0$). That means upward quadratic drag has grown until it exactly balances downward weight:',
             formula: 'F_{\\text{net}} = 0 \\implies F_{\\text{drag}} = F_{\\text{gravity}}',
             visual: 'p3-fbd-falling',
             equations: [
@@ -670,9 +685,9 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
           {
             id: '3e-1',
             phase: 'Principle',
-            title: 'Use IB SL Conservation of Energy (No Calculus Integral Needed!)',
+            title: 'Use IB SL Conservation of Energy Across Start and Finish',
             explanation:
-              'You do **not** need to integrate $bv^2$ over distance! Compare only the start (height $h$, speed $0$) and the bottom (height $0$, terminal speed $v_t$). Any missing mechanical energy was dissipated as heat into the air:',
+              'Comparing only the top (height $h$, speed $0$) and the bottom (height $0$, terminal speed $v_t$) via Conservation of Energy avoids needing to track the changing drag force along the path! Any missing mechanical energy was dissipated as heat into the air:',
             formula: 'E_{p,\\text{top}} = E_{k,\\text{bottom}} + E_{\\text{diss}} \\implies E_{\\text{diss}} = mgh - \\frac{1}{2}m v_t^2',
             visual: 'p3-energy-bar',
           },
@@ -734,7 +749,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         question: 'Why is conservation of energy so effective for finding drag energy loss in part (e)?',
         options: [
           'Because air drag is constant throughout the fall.',
-          'Because comparing total mechanical energy at the top ($mgh$) and bottom ($\\frac{1}{2}mv_t^2$) gives the loss directly without integrating $bv^2$.',
+          'Because comparing total mechanical energy at the top ($mgh$) and bottom ($\\frac{1}{2}mv_t^2$) gives the loss directly without needing to track the changing drag force along the path.',
           'Because terminal speed does not depend on $b$.',
           'Because constant-acceleration formulas give the exact distance to reach terminal speed.',
         ],
@@ -779,7 +794,7 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
     ibAlignmentSummary:
       'IB SL A.1 Average Acceleration ($\\Delta v / \\Delta t$), A.2 Impulse = Area Under $F$–$t$ Graph ($J = \\Delta p$), A.3 Kinetic Energy Loss.',
     calculusPreview:
-      'a_{\\text{avg}} = \\frac{v - u}{\\Delta t}, \\qquad |J| = \\text{Area} = \\int F\\,dt = m|\\Delta v|',
+      'a_{\\text{avg}} = \\frac{v - u}{\\Delta t}, \\qquad |J| = \\text{Area under } F\\text{–}t\\text{ graph} = m|\\Delta v|',
     statement:
       'A motion sensor and a force sensor record the motion of a cart along a track. The cart is given a push so that it moves toward the force sensor and then collides with it. The two sensors record velocity $v(t)$ and contact force magnitude $F(t)$ as functions of time $t$ from $0.30\\text{ s}$ to $0.40\\text{ s}$.',
     givenSummary: [
@@ -823,13 +838,13 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
             title: 'Impulse Equals the Area Under the Force–Time Graph',
             explanation:
               'By the IB SL impulse–momentum theorem, the magnitude of momentum change $|\\Delta p|$ equals the impulse $|J|$, which is the geometric area under the $F(t)$ pulse. Here the pulse is a symmetric triangle with base $\\Delta t = 0.37 - 0.33 = 0.04\\text{ s}$ and peak height $F_{\\max} = 40\\text{ N}$:',
-            formula: '|\\Delta p| = |J| = \\int_{t_1}^{t_2} F(t)\\,dt = \\text{Area}_{\\triangle} = \\frac{1}{2}\\times \\text{base} \\times \\text{height}',
+            formula: '|\\Delta p| = |J| = \\text{Area under } F\\text{–}t\\text{ graph} = \\text{Area}_{\\triangle} = \\frac{1}{2}\\times \\text{base} \\times \\text{height}',
             visual: 'p4-triangle-impulse',
             equations: [
               '|\\Delta p| = \\frac{1}{2}(0.04\\text{ s})(40\\text{ N})',
               '|\\Delta p| = (0.02)(40) = 0.80\\text{ N s} = 0.80\\text{ kg m s}^{-1}',
             ],
-            note: 'Notice how the integral $\\int F\\,dt$ is just a triangle area formula here!',
+            note: 'Because the force pulse is a triangle, impulse is found directly from the triangle area $\\frac{1}{2}\\times\\text{base}\\times\\text{height}$!',
           },
         ],
         finalAnswer: '|\\Delta p| = 0.80\\text{ N s} = 0.80\\text{ kg m s}^{-1}',
@@ -910,8 +925,8 @@ export const PROBLEMS_1_TO_5: ProblemData[] = [
         question: 'Which feature of the force–time graph gives the change in momentum $\\Delta p$?',
         options: [
           'The peak value $F_{\\max}$',
-          'The maximum slope $dF/dt$',
-          'The area under the $F(t)$ curve ($J = \\int F\\,dt$)',
+          'The steepest slope of the $F$–$t$ graph',
+          'The area under the $F$–$t$ graph',
           'The collision duration $\\Delta t$ alone',
         ],
         correctIndex: 2,

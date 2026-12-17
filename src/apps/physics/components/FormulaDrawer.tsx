@@ -46,7 +46,7 @@ export const FormulaDrawer: React.FC<Props> = ({ open, onClose }) => {
                 IB Physics SL Formula Sheet
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                IB Data Booklet Equations + Gentle Calculus Reference
+                IB Data Booklet Equations + Graph-Area Reference
               </p>
             </div>
           </div>
@@ -63,7 +63,7 @@ export const FormulaDrawer: React.FC<Props> = ({ open, onClose }) => {
         <div className="border-b border-slate-200 dark:border-slate-800 bg-violet-50/80 dark:bg-violet-500/10 px-5 py-2.5 flex items-center gap-2.5 text-xs text-violet-900 dark:text-violet-200">
           <ShieldAlert className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
           <span>
-            <strong>IB Physics SL + First-Principles Method (Zero SUVAT):</strong> Solutions use Conservation of Energy, Work–Energy (<MathInline tex="W_{\text{net}} = \Delta E_k" />), Impulse–Momentum (<MathInline tex="J = \Delta p" />), Forces, Orbits, and simple graph-area integrals (<MathInline tex="\int a\,dt" />, <MathInline tex="\int v\,dt" />)—never memorized SUVAT shortcuts.
+            <strong>IB Physics SL Method (Zero SUVAT, Zero Calculus):</strong> Solutions use Conservation of Energy, Work–Energy (<MathInline tex="W_{\text{net}} = \Delta E_k" />), Impulse–Momentum (<MathInline tex="J = \Delta p" />), Forces, Orbits, and motion graph geometry (gradients &amp; rectangle/triangle/trapezoid areas)—never memorized SUVAT shortcuts.
           </span>
         </div>
 

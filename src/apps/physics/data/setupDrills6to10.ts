@@ -334,11 +334,11 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     skillTag: 'Quadratic Spring Work',
     prompt:
       'A nonlinear buffer spring exerts a restoring force of magnitude $F(x) = A x^2$ (with $A = 450\\text{ N m}^{-2}$) when compressed by distance $x$ from equilibrium. An external pusher slowly compresses the spring from $x = 0$ to maximum compression $x_m = 0.20\\text{ m}$.',
-    question: 'Complete the evaluated power-rule integral giving the elastic work $W$ stored in the spring.',
-    segments: ['W = \\int_0^{x_m} A x^2\\,dx = ', '\\,A\\,', ''],
+    question: 'Complete the parabolic $F$–$x$ graph-area formula giving the elastic work $W$ stored in the spring.',
+    segments: ['W = \\text{Area under } F\\text{–}x = ', '\\,A\\,', ''],
     blanks: [
       {
-        label: 'Numerical fraction',
+        label: 'Parabolic area fraction',
         choices: ['\\frac{1}{2}', '\\frac{1}{3}', '1', '2'],
         correctIndex: 1,
       },
@@ -348,8 +348,8 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
         correctIndex: 2,
       },
     ],
-    hint: 'Apply the power rule $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1}$ with $n = 2$: raise the power to $3$ and divide by $3$.',
-    formulaUsed: 'W = \\int_0^{x_m} A x^2\\,dx = \\left[\\frac{1}{3}A x^3\\right]_0^{x_m} = \\frac{1}{3}A x_m^3',
+    hint: 'A parabola $F = A x^2$ sits below the straight Hooke’s-law line and fills $\\frac{1}{3}$ of its bounding rectangle (base $x_m$, height $A x_m^2$).',
+    formulaUsed: 'W = \\frac{1}{3}\\times\\text{base}\\times\\text{height} = \\frac{1}{3}\\,x_m\\,(A x_m^2) = \\frac{1}{3}A x_m^3',
     explanation:
       'Because the parabola $F(x) = Ax^2$ curves downward below a straight diagonal line, the area under the curve is $\\frac{1}{3}$ (not $\\frac{1}{2}$) of the bounding rectangle $F(x_m)\\,x_m = A x_m^3$.',
     trapNote:
@@ -387,29 +387,29 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Medium',
     kind: 'equation-builder',
-    skillTag: 'Cubic Bumper Stopping Speed',
+    skillTag: 'Parabolic Bumper Stopping Speed',
     prompt:
-      'A heavy dock bumper resists compression with a cubic force law $F(x) = B x^3$ (where $B = 2.0 \\times 10^4\\text{ N m}^{-3}$). A freight cart of mass $m = 50\\text{ kg}$ rolls along a frictionless horizontal track at unknown speed $v_0$, strikes the uncompressed bumper, and stops momentarily at maximum compression $x_m = 0.30\\text{ m}$.',
-    question: 'Assemble the energy conservation equation (after integrating $\\int_0^{x_m} B x^3\\,dx$) that solves for the cart’s pre-impact speed $v_0$.',
+      'A heavy dock bumper resists compression with a parabolic force law $F(x) = A x^2$ (where $A = 2.0 \\times 10^4\\text{ N m}^{-2}$), so the shaded area under its $F$–$x$ curve up to compression $x_m$ is $\\frac{1}{3}x_m F(x_m) = \\frac{1}{3}A x_m^3$. A freight cart of mass $m = 50\\text{ kg}$ rolls along a frictionless horizontal track at unknown speed $v_0$, strikes the uncompressed bumper, and stops momentarily at maximum compression $x_m = 0.30\\text{ m}$.',
+    question: 'Assemble the Conservation of Energy equation that solves for the cart’s pre-impact speed $v_0$.',
     tiles: [
       '\\frac{1}{2}m v_0^2',
       '=',
-      '\\frac{1}{4}B x_m^4',
-      '\\frac{1}{3}B x_m^3',
-      '\\frac{1}{2}B x_m^4',
-      '3B x_m^2',
+      '\\frac{1}{3}A x_m^3',
+      '\\frac{1}{2}A x_m^3',
+      '\\frac{1}{2}A x_m^2',
+      'A x_m^3',
     ],
     slotCount: 3,
     validSequences: [
       [0, 1, 2],
       [2, 1, 0],
     ],
-    hint: 'Apply the power rule $\\int_0^{x_m} B x^3\\,dx = \\left[\\frac{B x^4}{4}\\right]_0^{x_m}$, then equate the stored elastic energy to initial kinetic energy.',
-    formulaUsed: '\\frac{1}{2}m v_0^2 = \\int_0^{x_m} B x^3\\,dx = \\frac{1}{4}B x_m^4',
+    hint: 'Equate the cart’s initial kinetic energy $\\frac{1}{2}m v_0^2$ to the parabolic $F$–$x$ area $\\frac{1}{3}A x_m^3$ stored at full compression.',
+    formulaUsed: '\\frac{1}{2}m v_0^2 = \\text{Area}_{\\text{parabola}} = \\frac{1}{3}A x_m^3',
     explanation:
-      'Integrating $B x^3$ increases the exponent from $3$ to $4$ and divides by $4$, yielding $U(x_m) = \\frac{1}{4}B x_m^4 = \\frac{1}{2}m v_0^2$.',
+      'On a frictionless track, all initial kinetic energy converts into stored elastic energy, giving $\\frac{1}{2}m v_0^2 = \\frac{1}{3}A x_m^3$.',
     trapNote:
-      'Do not differentiate ($3B x_m^2$) when you need the area integral, and do not leave the linear-spring factor $\\frac{1}{2}$ in front of $x_m^4$.',
+      'Do not use the linear triangle factor $\\frac{1}{2}A x_m^3$ or the Hooke’s-law form $\\frac{1}{2}A x_m^2$—a parabola fills $\\frac{1}{3}$ of the rectangle $x_m(A x_m^2)$.',
   },
   {
     id: 'S065',
@@ -419,22 +419,22 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Medium',
     kind: 'sign-toggle',
-    skillTag: 'Force From Potential Energy',
+    skillTag: 'Vertical Spring Drop Energy Signs',
     prompt:
-      'A nonlinear elastic band stretched along the $+x$-axis stores elastic potential energy $U(x) = \\alpha x^4$, where $\\alpha = 120\\text{ J m}^{-4}$. You need the instantaneous restoring force $F(x)$ exerted **by the band** on an attached mass at stretch $x$.',
-    question: 'Set the calculus signs and exponent to recover the restoring force $F(x)$ from $U(x) = \\alpha x^4$.',
-    segments: ['F(x) = ', ' \\frac{dU}{dx} = ', ' 4\\alpha x^{', '}'],
+      'A block of mass $m = 1.2\\text{ kg}$ is attached to the bottom of a vertical Hooke’s-law spring (spring constant $k = 120\\text{ N m}^{-1}$) held at its unstretched natural length ($x = 0$). The block is released from rest and drops downward to its lowest momentary turning point at extension $x_{\\max}$ (where $v = 0$ again).',
+    question: 'Set the energy change signs and exponent in $\\Delta E_p + \\Delta E_H = 0$ between release and lowest point.',
+    segments: ['0 = ', ' m g x_{\\max} ', ' \\frac{1}{2} k x_{\\max}^{', '}'],
     toggles: [
-      { label: 'Sign in definition of conservative force', choices: ['+', '-'], correctIndex: 1 },
-      { label: 'Sign of restoring force', choices: ['+', '-'], correctIndex: 1 },
-      { label: 'Power of x after differentiating', choices: ['3', '4', '5'], correctIndex: 0 },
+      { label: 'Sign of gravitational PE change', choices: ['+', '-'], correctIndex: 1 },
+      { label: 'Sign of elastic PE change', choices: ['+', '-'], correctIndex: 0 },
+      { label: 'Exponent of Hooke’s-law stretch', choices: ['1', '2', '3'], correctIndex: 1 },
     ],
-    hint: 'Conservative force is the NEGATIVE derivative of potential energy ($F = -dU/dx$), and differentiating $x^4$ drops the exponent by $1$.',
-    formulaUsed: 'F(x) = -\\frac{dU}{dx} = -\\frac{d}{dx}(\\alpha x^4) = -4\\alpha x^3',
+    hint: 'As the block falls by $x_{\\max}$, gravitational potential energy DECREASES ($-mgx_{\\max}$) while elastic potential energy INCREASES ($+\\frac{1}{2}kx_{\\max}^2$)!',
+    formulaUsed: '\\Delta E_p + \\Delta E_H = 0 \\implies -m g x_{\\max} + \\frac{1}{2}k x_{\\max}^2 = 0 \\implies x_{\\max} = \\frac{2mg}{k}',
     explanation:
-      'Taking the negative slope $-dU/dx$ gives $F(x) = -4\\alpha x^3$; the minus sign confirms the band pulls back toward $x = 0$ whenever $x > 0$.',
+      'Because $v = 0$ at both release and the lowest turning point, $\\Delta E_k = 0$, so the lost gravitational energy $mgx_{\\max}$ equals the gained elastic energy $\\frac{1}{2}kx_{\\max}^2$ (giving $x_{\\max} = 2mg/k$, twice the static equilibrium stretch $mg/k$).',
     trapNote:
-      'Dividing $U(x)/x = \\alpha x^3$ gives only the average force over $[0, x]$, NOT the instantaneous force $-dU/dx$.',
+      'Do not set $kx_{\\max} = mg$ at the lowest point—at the bottom turning point the block is accelerating UPWARD, so $x_{\\max} = 2mg/k$, not $mg/k$!',
   },
   {
     id: 'S066',
@@ -450,16 +450,16 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     question: 'Select and order the EXACT 3 steps to go from the static $(x, F)$ data table to the cart’s launch speed $v_0$ (leave out any trap cards!).',
     cards: [
       'Plot $F$ against $x^2$ and measure the straight-line gradient to determine constant $A$',
-      'Integrate the force law $U(x_{\\max}) = \\int_0^{x_{\\max}} A x^2\\,dx = \\frac{1}{3}A x_{\\max}^3$ to find stored elastic energy',
+      'Use the parabolic $F$–$x$ graph area $U(x_{\\max}) = \\frac{1}{3}x_{\\max}F(x_{\\max}) = \\frac{1}{3}A x_{\\max}^3$ to find stored elastic energy',
       'Apply conservation of mechanical energy: $\\frac{1}{2}m v_0^2 = \\frac{1}{3}A x_{\\max}^3 \\implies v_0 = \\sqrt{\\frac{2 A x_{\\max}^3}{3 m}}$',
       'Compute stored elastic energy using the Hooke’s-law triangle formula $U = \\frac{1}{2}F(x_{\\max})\\,x_{\\max}$',
       'Plot $F$ against $x$ and take the average slope as the constant stiffness $k$',
     ],
     correctOrder: [0, 1, 2],
-    hint: 'Linearize first to extract $A$, integrate $Ax^2$ to get exact stored potential energy, and finally equate $E_k$ to $U$.',
+    hint: 'Linearize first to extract $A$, use the parabolic $F$–$x$ area ($\\frac{1}{3}$ of the bounding rectangle) for stored energy, and finally equate $E_k$ to $U$.',
     formulaUsed: 'A = \\text{slope}(F\\text{ vs. }x^2) \\;\\to\\; U = \\frac{1}{3}A x_{\\max}^3 \\;\\to\\; v_0 = \\sqrt{\\frac{2 A x_{\\max}^3}{3 m}}',
     explanation:
-      'Linearizing $F$ vs. $x^2$ isolates $A$, integrating gives the true parabolic area $\\frac{1}{3}Ax_{\\max}^3$, and energy conservation converts that energy directly into $v_0$.',
+      'Linearizing $F$ vs. $x^2$ isolates $A$, the parabolic graph area gives $\\frac{1}{3}Ax_{\\max}^3$, and energy conservation converts that energy directly into $v_0$.',
     trapNote:
       'Using $\\frac{1}{2}F(x_{\\max})x_{\\max}$ overestimates the stored energy by $50\\%$ because $Ax^2$ curves beneath the straight line.',
   },
@@ -503,23 +503,23 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Nonzero Integration Limits',
+    skillTag: 'Pre-Compressed Spring Trapezoid',
     prompt:
-      'A progressive vehicle shock absorber resists compression according to $F(x) = k x + A x^2$ (with $k = 500\\text{ N m}^{-1}$ and $A = 1200\\text{ N m}^{-2}$). Starting from an already-compressed position $x_1 = 0.10\\text{ m}$, a press compresses it further to $x_2 = 0.25\\text{ m}$.',
-    question: 'Which definite integral setup correctly gives the additional work $W$ required between $x_1$ and $x_2$?',
+      'A linear vehicle coil spring obeys Hooke’s law $F(x) = k x$ (with $k = 500\\text{ N m}^{-1}$). Starting from an already-compressed position $x_1 = 0.10\\text{ m}$ (where $F_1 = k x_1$), a hydraulic press compresses it further to $x_2 = 0.25\\text{ m}$ (where $F_2 = k x_2$).',
+    question: 'Which trapezoid $F$–$x$ area / elastic energy difference setup correctly gives the additional work $W$ required between $x_1$ and $x_2$?',
     options: [
-      '$W = \\frac{1}{2}k(x_2 - x_1)^2 + \\frac{1}{3}A(x_2 - x_1)^3$',
-      '$W = \\int_{x_1}^{x_2} (kx + Ax^2)\\,dx = \\left(\\frac{1}{2}k x_2^2 + \\frac{1}{3}A x_2^3\\right) - \\left(\\frac{1}{2}k x_1^2 + \\frac{1}{3}A x_1^3\\right)$',
-      '$W = \\frac{1}{2}k x_2^2 + \\frac{1}{3}A x_2^3$',
-      '$W = F(x_2)(x_2 - x_1)$',
+      '$W = \\frac{1}{2}k(x_2 - x_1)^2$',
+      '$W = \\text{Area}_{\\text{trap}} = \\frac{1}{2}(k x_1 + k x_2)(x_2 - x_1) = \\frac{1}{2}k x_2^2 - \\frac{1}{2}k x_1^2$',
+      '$W = \\frac{1}{2}k x_2^2$',
+      '$W = k x_2 (x_2 - x_1)$',
     ],
     correctIndex: 1,
-    hint: 'By the Fundamental Theorem of Calculus, evaluate the antiderivative $U(x) = \\frac{1}{2}kx^2 + \\frac{1}{3}Ax^3$ at $x_2$ and subtract $U(x_1)$—never substitute $(x_2 - x_1)$ into the powers!',
-    formulaUsed: 'W = \\int_{x_1}^{x_2} (kx + Ax^2)\\,dx = \\left[\\frac{1}{2}kx^2 + \\frac{1}{3}Ax^3\\right]_{x_1}^{x_2}',
+    hint: 'Between $x_1$ and $x_2$, the region under the straight line $F = kx$ is a TRAPEZOID of heights $kx_1$ and $kx_2$ and width $(x_2 - x_1)$—equivalently $E_H(x_2) - E_H(x_1)$!',
+    formulaUsed: 'W = \\text{Area}_{\\text{trap}} = \\frac{1}{2}(F_1 + F_2)(x_2 - x_1) = \\frac{1}{2}k x_2^2 - \\frac{1}{2}k x_1^2',
     explanation:
-      'Evaluating $U(x_2) - U(x_1)$ properly accounts for the preload force already present at $x_1$, whereas $x_2^2 - x_1^2 \\neq (x_2 - x_1)^2$ and $x_2^3 - x_1^3 \\neq (x_2 - x_1)^3$.',
+      'Evaluating the trapezoid area (or $E_H(x_2) - E_H(x_1)$) properly accounts for the preload force $k x_1$ already pushing back at $x_1$, whereas $x_2^2 - x_1^2 \\neq (x_2 - x_1)^2$.',
     trapNote:
-      'Plugging $(x_2 - x_1)$ into $\\frac{1}{2}k\\Delta x^2 + \\frac{1}{3}A\\Delta x^3$ pretends the shock absorber started relaxed at $x_1$!',
+      'Plugging $(x_2 - x_1)$ into $\\frac{1}{2}k(\\Delta x)^2$ pretends the spring started relaxed with zero force at $x_1$!',
   },
   {
     id: 'S069',
@@ -555,23 +555,23 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Fractional Power Integral',
+    skillTag: 'Piecewise-Linear F–x Area',
     prompt:
-      'A softening crash-pad foam resists compression according to the square-root force law $F(x) = c\\,x^{1/2}$ (with $c = 800\\text{ N m}^{-1/2}$). A test weight compresses the pad from $x = 0$ to maximum depth $x_m = 0.16\\text{ m}$.',
-    question: 'Which power-rule work integral correctly computes the energy $W$ absorbed by the foam pad?',
+      'A crushable safety foam pad resists compression in two linear stages: from $x = 0$ to $x = d = 0.06\\text{ m}$, the resistive force rises linearly from $0$ to plateau force $F_0 = 400\\text{ N}$; from $x = d$ to maximum crush depth $x_m = 0.16\\text{ m}$, the foam crushes at constant force $F_0 = 400\\text{ N}$.',
+    question: 'Which $F$–$x$ graph-area decomposition correctly computes the total energy $W$ absorbed by the foam pad?',
     options: [
-      '$W = \\int_0^{x_m} c\\,x^{1/2}\\,dx = \\frac{2}{3} c\\,x_m^{3/2}$',
-      '$W = \\frac{1}{2} c\\,x_m^{3/2}$',
-      '$W = \\frac{1}{2} c\\,x_m^{-1/2}$',
-      '$W = \\frac{3}{2} c\\,x_m^{3/2}$',
+      '$W = \\text{Area}_{\\triangle} + \\text{Area}_{\\square} = \\frac{1}{2}F_0 d + F_0(x_m - d)$',
+      '$W = \\frac{1}{2}F_0 x_m$',
+      '$W = F_0 x_m$',
+      '$W = \\frac{1}{2}F_0 d + F_0 x_m$',
     ],
     correctIndex: 0,
-    hint: 'Use $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1}$ with $n = \\frac{1}{2}$: the new exponent is $\\frac{3}{2}$, and dividing by $\\frac{3}{2}$ equals multiplying by $\\frac{2}{3}$!',
-    formulaUsed: 'W = \\int_0^{x_m} c\\,x^{1/2}\\,dx = c\\left[\\frac{x^{3/2}}{3/2}\\right]_0^{x_m} = \\frac{2}{3} c\\,x_m^{3/2}',
+    hint: 'Split the $F$–$x$ graph at $x = d$: the first part ($0$ to $d$) is a right triangle of area $\\frac{1}{2}F_0 d$, and the second part ($d$ to $x_m$) is a rectangle of width $(x_m - d)$ and height $F_0$!',
+    formulaUsed: 'W = \\text{Area under } F\\text{–}x = \\frac{1}{2}F_0 d + F_0(x_m - d)',
     explanation:
-      'Because $x^{1/2}$ arches UPWARD above a straight triangle, its area is $\\frac{2}{3}$ (larger than $\\frac{1}{2}$) of the bounding rectangle $c x_m^{1/2} \\cdot x_m$.',
+      'Adding the initial ramp triangle ($\\frac{1}{2}F_0 d$) and the flat plateau rectangle ($F_0(x_m - d)$) gives the exact area under the two-stage force–compression graph.',
     trapNote:
-      'Multiplying by the new exponent $\\frac{3}{2}$ instead of dividing by it gives $\\frac{3}{2}c x_m^{3/2}$, which exceeds the entire bounding rectangle!',
+      'Using $F_0 x_m$ for the rectangle double-counts the region $[0, d]$ where the force has not yet reached $F_0$!',
   },
 
   // =========================================================================
@@ -764,16 +764,16 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     question: 'Select and order the EXACT 3 physics steps needed to predict the landing distance $x$ (leave out any trap cards!).',
     cards: [
       'Apply energy conservation on the ramp: $M g(L\\sin\\theta) = \\frac{1}{2}M v^2$ to find horizontal launch speed $v$',
-      'Integrate vertical free-fall velocity $v_y(\\tau) = g\\tau$ over time to get fall distance $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}g t^2$ for fall time $t$',
+      'Use the vertical $v_y$–$t$ triangle area ($v_y = gt$) to relate drop height $H = \\frac{1}{2}\\,t\\,(gt) = \\frac{1}{2}g t^2$ to fall time $t$',
       'Use constant horizontal velocity during flight ($a_x = 0$) to compute horizontal landing range $x = v\\,t$',
       'Equate ramp potential energy to table drop energy: $M g L = M g H$ to find $x$',
       'Use $H = v\\,t$ to find the time of flight directly from the horizontal launch speed $v$',
     ],
     correctOrder: [0, 1, 2],
     hint: 'Find the table-edge launch speed $v$ from ramp energy first, then find fall time $t$ from vertical free fall alone, and finally multiply $x = v\\,t$!',
-    formulaUsed: 'v = \\sqrt{2gL\\sin\\theta} \\;\\to\\; H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}g t^2 \\;\\to\\; x = v\\,t',
+    formulaUsed: 'v = \\sqrt{2gL\\sin\\theta} \\;\\to\\; H = \\text{Area}_{\\triangle}(v_y\\text{–}t) = \\frac{1}{2}g t^2 \\;\\to\\; x = v\\,t',
     explanation:
-      'Ramp energy sets horizontal exit speed $v$, independent vertical integration gives fall time $t = \\sqrt{2H/g}$, and constant horizontal flight gives $x = v\\,t$.',
+      'Ramp energy sets horizontal exit speed $v$, the independent vertical $v_y$–$t$ triangle area gives fall time $t = \\sqrt{2H/g}$, and constant horizontal flight gives $x = v\\,t$.',
     trapNote:
       'Horizontal speed $v$ has zero influence on vertical fall time $t$, which depends solely on tabletop height $H$ and $g$.',
   },
@@ -787,7 +787,7 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     kind: 'mcq',
     skillTag: 'Gravity-Free Range Check',
     prompt:
-      'A frictionless block slides from rest down a ramp of slant length $L$ and angle $\\theta$, smoothly curves onto a horizontal table of height $H$ above the floor, and flies horizontally off the edge. Energy conservation gives launch speed $v = \\sqrt{2gL\\sin\\theta}$, and vertical integration $H = \\int_0^t g\\tau\\,d\\tau = \\frac{1}{2}gt^2$ gives fall time $t = \\sqrt{2H/g}$. The identical apparatus is transported to the Moon, where $g_{\\text{Moon}} = g / 6$.',
+      'A frictionless block slides from rest down a ramp of slant length $L$ and angle $\\theta$, smoothly curves onto a horizontal table of height $H$ above the floor, and flies horizontally off the edge. Energy conservation gives launch speed $v = \\sqrt{2gL\\sin\\theta}$, and the vertical $v_y$–$t$ triangle area $H = \\frac{1}{2}t(gt) = \\frac{1}{2}gt^2$ gives fall time $t = \\sqrt{2H/g}$. The identical apparatus is transported to the Moon, where $g_{\\text{Moon}} = g / 6$.',
     question: 'Which combined expression simplifies the horizontal range $x = v\\,t$ and predicts how $x$ changes on the Moon?',
     options: [
       '$x = \\frac{2\\sqrt{HL\\sin\\theta}}{g}$ ($6\\times$ farther on the Moon)',
@@ -814,18 +814,18 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     skillTag: 'Angled Launch Off Cliff',
     prompt:
       'A steel ball is fired at initial speed $v = 18\\text{ m s}^{-1}$ at launch angle $\\alpha = 35^\\circ$ **above** the horizontal from the edge of a coastal cliff of height $H = 25\\text{ m}$ above the ocean. Take **upward as positive**, with $y(0) = 0$ at the launch point and the ocean surface at $y = -H$. Ignore air resistance.',
-    question: 'Which first-principles vertical integration setup correctly yields the total flight time $t$ until splashdown?',
+    question: 'Which $v_y$–$t$ graph-area setup correctly yields the total flight time $t$ until splashdown?',
     options: [
       '$+H = (v\\sin\\alpha)t + \\frac{1}{2}g t^2$',
-      '$-H = \\int_0^t (v\\sin\\alpha - g\\tau)\\,d\\tau = (v\\sin\\alpha)t - \\frac{1}{2}g t^2$',
+      '$-H = \\frac{v_{y,0} + v_y(t)}{2}\\,t = (v\\sin\\alpha)t - \\frac{1}{2}g t^2$',
       '$-H = (v\\cos\\alpha)t - \\frac{1}{2}g t^2$',
       '$0 = (v\\sin\\alpha)t - \\frac{1}{2}g t^2$',
     ],
     correctIndex: 1,
-    hint: 'With upward positive, initial vertical velocity is $+v\\sin\\alpha$, vertical velocity at time $\\tau$ is $v_y(\\tau) = v\\sin\\alpha - g\\tau$, and landing below the cliff gives net displacement $\\Delta y = -H$.',
-    formulaUsed: 'v_y(\\tau) = v\\sin\\alpha - g\\tau \\implies \\Delta y = -H = \\int_0^t (v\\sin\\alpha - g\\tau)\\,d\\tau = (v\\sin\\alpha)t - \\frac{1}{2}g t^2',
+    hint: 'With upward positive, vertical velocity decreases linearly from $v_{y,0} = +v\\sin\\alpha$ to $v_y(t) = v\\sin\\alpha - gt$, so the signed $v_y$–$t$ area $\\frac{v_{y,0} + v_y(t)}{2}\\,t$ equals net vertical displacement $\\Delta y = -H$.',
+    formulaUsed: 'v_y(t) = v\\sin\\alpha - g t \\implies \\Delta y = -H = \\frac{v_{y,0} + v_y(t)}{2}\\,t = (v\\sin\\alpha)t - \\frac{1}{2}g t^2',
     explanation:
-      'Integrating $v_y(\\tau) = v\\sin\\alpha - g\\tau$ from $0$ to $t$ gives net vertical displacement $(v\\sin\\alpha)t - \\frac{1}{2}gt^2$, which equals $-H$ when the ball reaches the water $H$ meters below.',
+      'Taking the average vertical velocity $\\frac{1}{2}(v_{y,0} + v_y(t))$ times flight time $t$ (the signed area under the straight $v_y$–$t$ line) gives $(v\\sin\\alpha)t - \\frac{1}{2}gt^2$, which equals $-H$ at the water below.',
     trapNote:
       'Setting $\\Delta y = +H$ solves for when the ball is $H$ meters ABOVE the cliff top rather than at the sea below!',
   },
@@ -837,23 +837,23 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.3'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Rolling Hoop Derivative',
+    skillTag: 'Rolling Hoop Torque & N2L',
     prompt:
-      'A thin circular hoop of mass $M = 0.60\\text{ kg}$, radius $R = 0.15\\text{ m}$, and moment of inertia $I = M R^2$ rolls without slipping ($\\omega = v/R$) from rest down a ramp inclined at angle $\\theta = 25^\\circ$. After rolling distance $s$ along the ramp, conservation of mechanical energy gives $M g(s\\sin\\theta) = \\frac{1}{2}M v^2 + \\frac{1}{2}(M R^2)(v/R)^2 = M v^2$, which simplifies to $v^2 = (g\\sin\\theta)s$.',
-    question: 'Which gentle calculus step extracts the hoop’s downhill linear acceleration $a = \\frac{dv}{dt}$ directly from $v^2 = (g\\sin\\theta)s$?',
+      'A thin circular hoop of mass $M = 0.60\\text{ kg}$, radius $R = 0.15\\text{ m}$, and moment of inertia $I = M R^2$ rolls without slipping ($\\alpha = a/R$) from rest down a rough ramp inclined at angle $\\theta = 25^\\circ$. Static friction $f_s$ acts up the ramp to provide the torque that spins the hoop.',
+    question: 'Which Newton’s 2nd Law + Torque setup correctly extracts the hoop’s downhill linear acceleration $a$?',
     options: [
-      'Differentiate both sides with respect to $t$: $2v\\frac{dv}{dt} = (g\\sin\\theta)\\frac{ds}{dt} \\implies 2va = (g\\sin\\theta)v \\implies a = \\frac{1}{2}g\\sin\\theta$',
-      'Divide both sides by $s$ and drop the square: $a = g\\sin\\theta$',
-      'Integrate both sides with respect to $s$: $a = 2g\\sin\\theta$',
-      'Differentiate with respect to $s$ without the factor of $2$: $a = g\\sin\\theta$',
+      '$M g\\sin\\theta - f_s = M a$ and $f_s R = (M R^2)\\frac{a}{R} \\implies f_s = M a \\implies 2 M a = M g\\sin\\theta \\implies a = \\frac{1}{2}g\\sin\\theta$',
+      '$M g\\sin\\theta = M a \\implies a = g\\sin\\theta$ (static friction does not affect acceleration)',
+      '$M g\\sin\\theta + f_s = M a$ and $f_s = M a \\implies a = 2g\\sin\\theta$',
+      '$f_s R = M R^2 a \\implies a = \\frac{g\\sin\\theta}{R}$',
     ],
     correctIndex: 0,
-    hint: 'Apply the chain rule $\\frac{d}{dt}(v^2) = 2v\\frac{dv}{dt} = 2va$ on the left and substitute $\\frac{ds}{dt} = v$ on the right!',
-    formulaUsed: '\\frac{d}{dt}\\bigl(v^2\\bigr) = \\frac{d}{dt}\\bigl(g\\sin\\theta\\cdot s\\bigr) \\implies 2v\\,a = (g\\sin\\theta)\\,v \\implies a = \\frac{1}{2}g\\sin\\theta',
+    hint: 'Write linear Newton’s 2nd Law down the ramp ($Mg\\sin\\theta - f_s = Ma$) and rotational torque about the center ($\\tau = f_s R = I\\alpha = (MR^2)(a/R)$), then eliminate $f_s$!',
+    formulaUsed: 'M g\\sin\\theta - f_s = M a, \\quad f_s R = (M R^2)\\frac{a}{R} \\implies f_s = M a \\implies a = \\frac{1}{2}g\\sin\\theta',
     explanation:
-      'Differentiating the energy relation with respect to time cancels $v$ from both sides and immediately yields $a = \\frac{1}{2}g\\sin\\theta$—exactly half the acceleration of a frictionless sliding block.',
+      'Torque from static friction gives $f_s = Ma$; substituting into $Mg\\sin\\theta - f_s = Ma$ yields $2Ma = Mg\\sin\\theta \\implies a = \\frac{1}{2}g\\sin\\theta$, exactly half the acceleration of a frictionless sliding block.',
     trapNote:
-      'Omitting the chain-rule factor of $2$ in $\\frac{d}{dt}(v^2) = 2v\\frac{dv}{dt}$ misses the crucial $\\frac{1}{2}$ factor.',
+      'Do not omit up-ramp static friction $f_s$ from the linear force equation—it reduces $a$ while simultaneously supplying the torque that rotates the hoop.',
   },
 
   // =========================================================================
@@ -1079,23 +1079,23 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.2'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Optimal Pull Angle (Calculus)',
+    skillTag: 'Pull Up vs. Push Down Comparison',
     prompt:
-      'A sled of mass $m = 15\\text{ kg}$ is dragged at **constant velocity** ($a = 0$) across a rough snow field (kinetic friction coefficient $\\mu_k = 0.25$) by a tow rope angled at $\\theta$ above the horizontal. Solving the coupled horizontal and vertical force equations gives the required pull tension $F(\\theta) = \\frac{\\mu_k m g}{\\cos\\theta + \\mu_k\\sin\\theta}$.',
-    question: 'Which calculus condition finds the optimal pull angle $\\theta^*$ that **minimizes** the required pulling force $F(\\theta)$?',
+      'A sled of mass $m = 15\\text{ kg}$ is moved at **constant velocity** ($a = 0$) across a rough snow field (kinetic friction coefficient $\\mu_k = 0.25$) in two separate trials: first by **pulling upward** at angle $\\theta = 30^\\circ$ above the horizontal with force $F_{\\text{pull}}$, and second by **pushing downward** at the same angle $\\theta = 30^\\circ$ below the horizontal with force $F_{\\text{push}}$.',
+    question: 'Which pair of equilibrium force setups correctly compares $F_{\\text{pull}}$ and $F_{\\text{push}}$?',
     options: [
-      'Set $\\theta^* = 0^\\circ$ (pulling strictly horizontally always minimizes $F$)',
-      'Set $N = 0 \\implies \\sin\\theta^* = \\mu_k$',
-      'Maximize denominator $D(\\theta) = \\cos\\theta + \\mu_k\\sin\\theta$: $\\frac{dD}{d\\theta} = -\\sin\\theta^* + \\mu_k\\cos\\theta^* = 0 \\implies \\tan\\theta^* = \\mu_k$',
-      'Set the horizontal component equal to friction: $\\cos\\theta^* = \\mu_k$',
+      '$F_{\\text{pull}} = \\frac{\\mu_k m g}{\\cos\\theta} \\quad\\text{and}\\quad F_{\\text{push}} = \\frac{\\mu_k m g}{\\cos\\theta}$ (equal magnitudes)',
+      '$F_{\\text{pull}} = \\frac{\\mu_k m g}{\\cos\\theta - \\mu_k\\sin\\theta} \\quad\\text{and}\\quad F_{\\text{push}} = \\frac{\\mu_k m g}{\\cos\\theta + \\mu_k\\sin\\theta}$',
+      '$F_{\\text{pull}} = \\frac{\\mu_k m g}{\\cos\\theta + \\mu_k\\sin\\theta} \\quad\\text{and}\\quad F_{\\text{push}} = \\frac{\\mu_k m g}{\\cos\\theta - \\mu_k\\sin\\theta}$ ($F_{\\text{pull}} < F_{\\text{push}}$)',
+      '$F_{\\text{pull}} = \\mu_k m g\\cos\\theta \\quad\\text{and}\\quad F_{\\text{push}} = \\mu_k m g\\sin\\theta$',
     ],
     correctIndex: 2,
-    hint: 'Because the numerator $\\mu_k m g$ is constant, minimizing the fraction $F(\\theta)$ is equivalent to MAXIMIZING its denominator $D(\\theta) = \\cos\\theta + \\mu_k\\sin\\theta$ by setting $dD/d\\theta = 0$!',
-    formulaUsed: '\\frac{d}{d\\theta}(\\cos\\theta + \\mu_k\\sin\\theta) = 0 \\implies -\\sin\\theta^* + \\mu_k\\cos\\theta^* = 0 \\implies \\tan\\theta^* = \\mu_k',
+    hint: 'Pulling upward REDUCES normal force ($N = mg - F\\sin\\theta$), making the denominator LARGER ($\\cos\\theta + \\mu_k\\sin\\theta$); pushing downward INCREASES normal force ($N = mg + F\\sin\\theta$), shrinking the denominator to $(\\cos\\theta - \\mu_k\\sin\\theta)$!',
+    formulaUsed: 'F_{\\text{pull}} = \\frac{\\mu_k m g}{\\cos\\theta + \\mu_k\\sin\\theta}, \\qquad F_{\\text{push}} = \\frac{\\mu_k m g}{\\cos\\theta - \\mu_k\\sin\\theta}',
     explanation:
-      'Tilting the rope slightly upward sacrifices a tiny amount of horizontal pull in exchange for a larger reduction in normal force and friction, minimizing effort precisely where $\\tan\\theta^* = \\mu_k$.',
+      'Pulling upward lightens the sled on the snow and shrinks friction, so $F_{\\text{pull}}$ has a larger denominator and requires strictly less force than pushing downward at the same angle.',
     trapNote:
-      'Pulling strictly horizontally ($\\theta = 0^\\circ$) is optimal ONLY on a frictionless surface ($\\mu_k = 0$).',
+      'Swapping the $+$ and $-$ signs in the denominator reverses the physics—pushing downward can even jam completely if $\\mu_k\\sin\\theta \\ge \\cos\\theta$!',
   },
   {
     id: 'S089',
@@ -1105,19 +1105,19 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ibTopics: ['A.1'],
     difficulty: 'Hard',
     kind: 'mcq',
-    skillTag: 'Motion Graphs by Integration',
+    skillTag: 'Motion Graphs by Graph Area',
     prompt:
       'A laboratory block of mass $m = 2.0\\text{ kg}$ starts from rest ($v(0) = 0$) at position $x(0) = 0$ and moves along a horizontal track under a constant net horizontal force that produces constant acceleration $a_1 = 2.5\\text{ m s}^{-2}$.',
-    question: 'Which first-principles integration setup derives BOTH $v(t)$ and $x(t)$ directly from $a(t) = a_1$ for sketching motion graphs?',
+    question: 'Which motion-graph area setup derives BOTH $v(t)$ and $x(t)$ directly from the flat $a(t) = a_1$ graph?',
     options: [
-      '$v(t) = \\frac{da_1}{dt} = 0 \\quad\\text{and}\\quad x(t) = a_1 t$',
-      '$v(t) = \\int_0^t a_1\\,d\\tau = a_1 t \\quad\\text{and}\\quad x(t) = \\int_0^t a_1\\tau\\,d\\tau = \\frac{1}{2}a_1 t^2$',
+      '$v(t) = a_1\\text{ (constant)} \\quad\\text{and}\\quad x(t) = a_1 t$',
+      '$v(t) = \\text{Area}_{\\square}(a\\text{–}t) = a_1 t \\quad\\text{and}\\quad x(t) = \\text{Area}_{\\triangle}(v\\text{–}t) = \\frac{1}{2}\\,t\\,(a_1 t) = \\frac{1}{2}a_1 t^2$',
       '$v(t) = a_1 t^2 \\quad\\text{and}\\quad x(t) = a_1 t$',
       '$v(t) = \\frac{1}{2}a_1 t^2 \\quad\\text{and}\\quad x(t) = a_1 t$',
     ],
     correctIndex: 1,
-    hint: 'Velocity is the area integral of acceleration $a(\\tau)$, and position is the area integral of velocity $v(\\tau)$!',
-    formulaUsed: 'v(t) = \\int_0^t a_1\\,d\\tau = a_1 t, \\qquad x(t) = \\int_0^t v(\\tau)\\,d\\tau = \\frac{1}{2}a_1 t^2',
+    hint: 'Velocity change is the rectangular area under the flat $a$–$t$ graph, and displacement is the triangular area under the straight-line $v$–$t$ graph!',
+    formulaUsed: 'v(t) = \\text{Area}_{\\square}(a\\text{–}t) = a_1 t, \\qquad x(t) = \\text{Area}_{\\triangle}(v\\text{–}t) = \\frac{1}{2}a_1 t^2',
     explanation:
       'The rectangular area under constant $a_1$ yields linear $v(t) = a_1 t$, and the triangular area under $v(t)$ yields parabolic $x(t) = \\frac{1}{2}a_1 t^2$ with zero initial gradient at $t = 0$.',
     trapNote:
@@ -1143,7 +1143,7 @@ export const SETUP_DRILLS_6_TO_10: SetupQuestion[] = [
     ],
     correctIndex: 3,
     hint: 'Impulse $F_{\\text{net}} T = \\Delta p = m v(T)$ gives the final speed, and because $v(t)$ rises linearly from $0$ to $v(T)$, the displacement is the triangle area under the $v$–$t$ line!',
-    formulaUsed: 'J = F_{\\text{net}} T = m v(T), \\qquad s = \\int_0^T v(t)\\,dt = \\frac{1}{2}\\,T\\,v(T)',
+    formulaUsed: 'J = F_{\\text{net}} T = m v(T), \\qquad s = \\text{Area}_{\\triangle}(v\\text{–}t) = \\frac{1}{2}\\,T\\,v(T)',
     explanation:
       'Combining Impulse–Momentum ($F_{\\text{net}}T = m v(T)$) with the geometric triangle area $\\frac{1}{2} T v(T)$ determines both final speed and displacement directly from first principles.',
     trapNote:

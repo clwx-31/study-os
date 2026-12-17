@@ -55,7 +55,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
-            AP Calculus AB study guide and IB Physics SL calculus mechanics lab unified into one
+            AP Calculus AB study guide and IB Physics SL mechanics lab unified into one
             calm, inspectable workspace synced directly on your device.
           </p>
 
@@ -114,7 +114,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Final Exam Workspace
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Full IB Physics SL interactive final prep suite with 60fps calculus mechanics
+                Full IB Physics SL interactive final prep suite with 60fps mechanics
                 simulations, worksheets, and on-device mastery tracking.
               </p>
 
@@ -136,7 +136,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       IB Physics SL
                     </div>
                     <div className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                      10 Calculus Mechanics Labs • 60fps Sims • Worksheets • Flashcards
+                      10 IB SL Mechanics Labs • 60fps Sims • 200 Setup Drills • Flashcards
                     </div>
                   </div>
 

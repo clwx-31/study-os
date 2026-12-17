@@ -5,7 +5,7 @@ export type IBTopicId = 'A.1' | 'A.2' | 'A.3' | 'D.1';
 export type StepPhase =
   | 'Principle'
   | 'Substitution'
-  | 'Integral Setup'
+  | 'Graph Area'
   | 'Evaluation'
   | 'Result'
   | 'Concept'

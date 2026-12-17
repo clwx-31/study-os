@@ -170,7 +170,7 @@ export const Sim3QuadraticDrag: React.FC<Props> = ({ isDark }) => {
             xMax: tMax,
             yMin: 0,
             yMax: vt * 1.2,
-            title: 'Speed v(t) → Asymptote v_t (Tangent Slope = dv/dt = a)',
+            title: 'Speed v(t) → Asymptote v_t (Graph Gradient = a)',
             xLabel: 'Time t (s)',
             yLabel: 'v (m/s)',
           };
@@ -191,7 +191,7 @@ export const Sim3QuadraticDrag: React.FC<Props> = ({ isDark }) => {
           ctx.fillText(`v_t = ${vt.toFixed(1)} m/s`, pV.x + pV.w - 88, yVt - 4);
 
           if (st.history.length > 1) {
-            // Shaded displacement integral ∫v dt
+            // Shaded displacement area under v(t)
             ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.14)' : 'rgba(79, 70, 229, 0.1)';
             ctx.beginPath();
             const [s0x, s0y] = mapPoint(pV, 0, 0);
